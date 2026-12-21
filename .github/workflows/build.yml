@@ -57,7 +57,7 @@ jobs:
           "path=$installer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Upload installer artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: MEI-PC-Assistant-Setup
           path: |
