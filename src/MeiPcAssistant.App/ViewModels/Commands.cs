@@ -53,9 +53,9 @@ public sealed class AsyncRelayCommand<T> : ICommand
         {
             await _execute((T?)parameter);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Логирование — на стороне сервисов.
+            Serilog.Log.Error(ex, "Async command execution failed");
         }
         finally
         {

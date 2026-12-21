@@ -29,7 +29,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
         }
         else
         {
-            _http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+            _http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
             _http.DefaultRequestHeaders.UserAgent.ParseAdd("MeiPcAssistant/0.1");
             _http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         }
@@ -39,12 +39,14 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
     {
         var L = LocalizationManager.Instance;
         var current = GitHubReleaseParser.NormalizeVersion(currentVersion);
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeoutCts.CancelAfter(TimeSpan.FromSeconds(20));
         try
         {
             using var response = await _http.GetAsync(
                 ApplicationLinks.ReleasesApi,
                 HttpCompletionOption.ResponseHeadersRead,
-                ct).ConfigureAwait(false);
+                timeoutCts.Token).ConfigureAwait(false);
 
             if (response.StatusCode == HttpStatusCode.NotFound)
             {
@@ -69,7 +71,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
                 };
             }
 
-            var json = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            var json = await response.Content.ReadAsStringAsync(timeoutCts.Token).ConfigureAwait(false);
             return GitHubReleaseParser.ParseReleaseJson(json, current);
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -103,6 +105,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
         CancellationToken ct = default)
     {
         var L = LocalizationManager.Instance;
+        string? temp = null;
         try
         {
             if (update is null || !update.Succeeded || !update.IsUpdateAvailable)
@@ -136,10 +139,13 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
             var dir = Path.Combine(AppPaths.DataDirectory, "updates");
             Directory.CreateDirectory(dir);
             var target = Path.Combine(dir, fileName);
-            var temp = target + ".download";
+            temp = target + ".download";
+            using var downloadCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            downloadCts.CancelAfter(TimeSpan.FromMinutes(30));
+            var downloadToken = downloadCts.Token;
 
             using var response = await _http.GetAsync(
-                uri, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+                uri, HttpCompletionOption.ResponseHeadersRead, downloadToken).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
                 return Fail(L.Format("Update_ErrorHttp", (int)response.StatusCode), "");
 
@@ -147,7 +153,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
             if (total > MaxInstallerBytes)
                 return Fail(L.Get("Update_ErrorDownload"), "");
 
-            using var input = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+            using var input = await response.Content.ReadAsStreamAsync(downloadToken).ConfigureAwait(false);
             using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             await using (var output = new FileStream(
                 temp, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true))
@@ -155,7 +161,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
                 var buffer = new byte[81920];
                 long readTotal = 0;
                 int read;
-                while ((read = await input.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+                while ((read = await input.ReadAsync(buffer, downloadToken).ConfigureAwait(false)) > 0)
                 {
                     readTotal += read;
                     if (readTotal > MaxInstallerBytes)
@@ -165,7 +171,7 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
                         return Fail(L.Get("Update_ErrorDownload"), "");
                     }
                     hash.AppendData(buffer, 0, read);
-                    await output.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
+                    await output.WriteAsync(buffer.AsMemory(0, read), downloadToken).ConfigureAwait(false);
                     if (total > 0) progress?.Report((double)readTotal / total);
                 }
             }
@@ -198,15 +204,17 @@ public sealed class GitHubAppUpdateService : IAppUpdateService
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            TryDelete(Path.Combine(AppPaths.DataDirectory, "updates", "MEI-PC-Assistant-Setup.exe.download"));
+            if (temp is not null) TryDelete(temp);
             return Fail(L.Get("Update_ErrorTimeout"), "");
         }
         catch (OperationCanceledException)
         {
+            if (temp is not null) TryDelete(temp);
             throw;
         }
         catch (Exception ex)
         {
+            if (temp is not null) TryDelete(temp);
             _logger.Warning(ex, "App update download failed");
             return Fail(L.Format("Update_ErrorDownloadDetail", ex.Message), "");
         }

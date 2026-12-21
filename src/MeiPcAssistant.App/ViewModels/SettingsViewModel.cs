@@ -16,7 +16,6 @@ public sealed class SettingsViewModel : ViewModelBase
     private readonly ISettingsService _settingsService;
     private readonly IAppUpdateService _updateService;
     private readonly IExternalLinkService _links;
-    private readonly AppSettings _settings;
     private readonly string _version;
     private LanguageOption _selectedLanguage;
     private AppUpdateCheckResult? _lastUpdate;
@@ -41,8 +40,9 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             if (!SetProperty(ref _selectedLanguage, value) || value is null) return;
             LocalizationManager.Instance.SetLanguage(value.Code);
-            _settings.Language = value.Code;
-            _settingsService.Save(_settings);
+            var settings = _settingsService.Load();
+            settings.Language = value.Code;
+            _settingsService.Save(settings);
             App.SyncInstallerLanguage(value.Code);
         }
     }
@@ -95,10 +95,10 @@ public sealed class SettingsViewModel : ViewModelBase
         _settingsService = settingsService;
         _updateService = updateService;
         _links = links;
-        _settings = settingsService.Load();
-        var code = string.IsNullOrWhiteSpace(_settings.Language)
+        var settings = settingsService.Load();
+        var code = string.IsNullOrWhiteSpace(settings.Language)
             ? LocalizationManager.Instance.CurrentLanguage
-            : LocalizationManager.NormalizeLanguageCode(_settings.Language);
+            : LocalizationManager.NormalizeLanguageCode(settings.Language);
         _selectedLanguage = Languages.First(l => l.Code == code);
         _version = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
 
@@ -107,10 +107,10 @@ public sealed class SettingsViewModel : ViewModelBase
         OpenReleasePageCommand = new RelayCommand(OpenReleasePage);
         OpenReleasesPageCommand = new RelayCommand(() => OpenLink(ApplicationLinks.ReleasesPage));
 
-        if (_settings.LastUpdateResult == "failed")
-            SetUpdateStatus("Update_LastInstallFailed", _settings.LastUpdateVersion);
-        else if (_settings.LastUpdateResult == "installed")
-            SetUpdateStatus("Update_LastInstallInstalled", _settings.LastUpdateVersion);
+        if (settings.LastUpdateResult == "failed")
+            SetUpdateStatus("Update_LastInstallFailed", settings.LastUpdateVersion);
+        else if (settings.LastUpdateResult == "installed")
+            SetUpdateStatus("Update_LastInstallInstalled", settings.LastUpdateVersion);
     }
 
     private async Task CheckUpdateAsync()
@@ -187,6 +187,7 @@ public sealed class SettingsViewModel : ViewModelBase
         if (confirm != MessageBoxResult.Yes) return;
 
         IsUpdateBusy = true;
+        var pendingSaved = false;
         try
         {
             SetUpdateStatus("Update_Downloading", 0);
@@ -232,18 +233,22 @@ public sealed class SettingsViewModel : ViewModelBase
                 return;
             }
 
-            _settings.PendingUpdateVersion = _lastUpdate.LatestVersion;
-            _settings.PendingUpdateInstallerPath = downloaded.InstallerPath;
-            _settings.PendingUpdateStartedUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            _settings.LastUpdateResult = "";
-            _settings.LastUpdateVersion = _lastUpdate.LatestVersion;
-            _settingsService.Save(_settings);
+            var settings = _settingsService.Load();
+            settings.PendingUpdateVersion = _lastUpdate.LatestVersion;
+            settings.PendingUpdateInstallerPath = downloaded.InstallerPath;
+            settings.PendingUpdateStartedUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            settings.LastUpdateResult = "";
+            settings.LastUpdateVersion = _lastUpdate.LatestVersion;
+            _settingsService.Save(settings);
+            pendingSaved = true;
 
             if (!_updateService.LaunchInstaller(downloaded.InstallerPath, out var error))
             {
-                _settings.PendingUpdateVersion = "";
-                _settings.PendingUpdateInstallerPath = "";
-                _settingsService.Save(_settings);
+                settings.PendingUpdateVersion = "";
+                settings.PendingUpdateInstallerPath = "";
+                settings.PendingUpdateStartedUnix = 0;
+                _settingsService.Save(settings);
+                pendingSaved = false;
                 SetUpdateStatus("Update_InstallFailed", error);
                 return;
             }
@@ -253,6 +258,21 @@ public sealed class SettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            if (pendingSaved)
+            {
+                try
+                {
+                    var settings = _settingsService.Load();
+                    settings.PendingUpdateVersion = "";
+                    settings.PendingUpdateInstallerPath = "";
+                    settings.PendingUpdateStartedUnix = 0;
+                    _settingsService.Save(settings);
+                }
+                catch
+                {
+                    // Ошибка сохранения уже будет отражена статусом ниже.
+                }
+            }
             SetUpdateStatus("Update_InstallFailed", ex.Message);
         }
         finally

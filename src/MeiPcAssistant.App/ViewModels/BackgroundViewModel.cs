@@ -32,7 +32,6 @@ public sealed class BackgroundViewModel : ViewModelBase
     private readonly ISettingsService _settingsService;
     private readonly ISchedulerService _scheduler;
     private readonly IStartupRegistrationService _startup;
-    private readonly AppSettings _settings;
 
     private bool _autoMonitoringEnabled;
     private bool _pauseMonitoring;
@@ -135,21 +134,21 @@ public sealed class BackgroundViewModel : ViewModelBase
         _settingsService = settingsService;
         _scheduler = scheduler;
         _startup = startup;
-        _settings = settingsService.Load();
+        var settings = settingsService.Load();
 
-        _autoMonitoringEnabled = _settings.AutoMonitoringEnabled;
-        _pauseMonitoring = _settings.PauseMonitoring;
-        _runCheckOnLogon = _settings.RunCheckOnLogon;
-        _autoStartWithWindows = _settings.AutoStartWithWindows;
-        _closeToTray = _settings.CloseToTray;
-        _startTime = SchedulerCommandBuilder.IsValidTime(_settings.ScheduleStartTime)
-            ? _settings.ScheduleStartTime
+        _autoMonitoringEnabled = settings.AutoMonitoringEnabled;
+        _pauseMonitoring = settings.PauseMonitoring;
+        _runCheckOnLogon = settings.RunCheckOnLogon;
+        _autoStartWithWindows = settings.AutoStartWithWindows;
+        _closeToTray = settings.CloseToTray;
+        _startTime = SchedulerCommandBuilder.IsValidTime(settings.ScheduleStartTime)
+            ? settings.ScheduleStartTime
             : "12:00";
-        _endTime = SchedulerCommandBuilder.IsValidTime(_settings.ScheduleEndTime)
-            ? _settings.ScheduleEndTime
+        _endTime = SchedulerCommandBuilder.IsValidTime(settings.ScheduleEndTime)
+            ? settings.ScheduleEndTime
             : _startTime;
 
-        var days = SchedulerCommandBuilder.NormalizeDays(_settings.ScheduleDays).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var days = SchedulerCommandBuilder.NormalizeDays(settings.ScheduleDays).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _monday = days.Contains("Mon");
         _tuesday = days.Contains("Tue");
         _wednesday = days.Contains("Wed");
@@ -161,7 +160,7 @@ public sealed class BackgroundViewModel : ViewModelBase
         foreach (var code in new[] { "off", "daily", "1h", "3h", "6h", "12h", "custom" })
             ScheduleModes.Add(new ScheduleModeOption(code));
 
-        var mode = SchedulerCommandBuilder.NormalizeMode(_settings.ScheduleMode);
+        var mode = SchedulerCommandBuilder.NormalizeMode(settings.ScheduleMode);
         _selectedMode = ScheduleModes.First(m => m.Code == mode);
         ApplyCommand = new AsyncRelayCommand(ApplyAsync, () => !IsApplying);
     }
@@ -191,19 +190,20 @@ public sealed class BackgroundViewModel : ViewModelBase
         SetStatus("Schedule_Applying");
         try
         {
-            _settings.AutoMonitoringEnabled = AutoMonitoringEnabled;
-            _settings.PauseMonitoring = PauseMonitoring;
-            _settings.RunCheckOnLogon = RunCheckOnLogon;
-            _settings.AutoStartWithWindows = AutoStartWithWindows;
-            _settings.CloseToTray = CloseToTray;
-            _settings.ScheduleMode = SelectedScheduleMode.Code;
-            _settings.ScheduleStartTime = StartTime.Trim();
-            _settings.ScheduleEndTime = EndTime.Trim();
-            _settings.ScheduleDays = GetSelectedDays().ToList();
-            _settingsService.Save(_settings);
+            var settings = _settingsService.Load();
+            settings.AutoMonitoringEnabled = AutoMonitoringEnabled;
+            settings.PauseMonitoring = PauseMonitoring;
+            settings.RunCheckOnLogon = RunCheckOnLogon;
+            settings.AutoStartWithWindows = AutoStartWithWindows;
+            settings.CloseToTray = CloseToTray;
+            settings.ScheduleMode = SelectedScheduleMode.Code;
+            settings.ScheduleStartTime = StartTime.Trim();
+            settings.ScheduleEndTime = EndTime.Trim();
+            settings.ScheduleDays = GetSelectedDays().ToList();
+            _settingsService.Save(settings);
 
-            var schedulerResult = await _scheduler.ApplyAsync(_settings);
-            var startupResult = _startup.Apply(_settings);
+            var schedulerResult = await _scheduler.ApplyAsync(settings);
+            var startupResult = _startup.Apply(settings);
             if (!schedulerResult.Succeeded)
                 SetStatus("Schedule_ErrorScheduler", schedulerResult.Error);
             else if (!startupResult.Succeeded)

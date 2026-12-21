@@ -131,7 +131,106 @@ public class RegistryTweakServiceTests
         Assert.Contains("не найдена", r.Message ?? "");
     }
 
-    private static RegistryTweakService NewService(FakeBackupService backup, object recommendedValue)
+    [Fact]
+    public async Task ApplyGroup_reports_partial_failure()
+    {
+        var backup = new FakeBackupService { FailRecord = true };
+        var svc = NewService(backup, 1);
+
+        var r = await svc.ApplyGroupAsync(new[] { "value" });
+
+        Assert.False(r.Success);
+        Assert.False(r.Verified);
+        Assert.Contains("ошибок: 1", r.Message ?? "");
+    }
+
+    [Fact]
+    public async Task RevertGroup_reports_partial_failure()
+    {
+        var backup = new FakeBackupService();
+        backup.Seed(new AppliedChange
+        {
+            ChangeKey = "tweak:value",
+            Description = "Test",
+            TargetKind = "Registry",
+            TargetKey = @"UNKNOWN\Path",
+            ValueName = "value",
+            ValueKind = "DWord",
+            OriginalValue = "i:0",
+            AppliedAt = DateTime.Now
+        });
+        var svc = NewService(backup, 1);
+
+        var r = await svc.RevertGroupAsync(new[] { "value" });
+
+        Assert.False(r.Success);
+        Assert.Contains("ошибок: 1", r.Message ?? "");
+    }
+
+    [Fact]
+    public async Task Revert_reports_history_failure_after_restore()
+    {
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            using (var k = Registry.CurrentUser.CreateSubKey(TestPath, true))
+                k.SetValue("value", 5, RegistryValueKind.DWord);
+            var backup = new FakeBackupService();
+            var svc = NewService(backup, 1);
+            Assert.True((await svc.ApplyAsync("value")).Success);
+
+            backup.FailMarkReverted = true;
+            var r = await svc.RevertAsync("value");
+
+            Assert.False(r.Success);
+            Assert.Contains("запись в историю", r.Message ?? "");
+            Assert.Equal(5, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+        }
+        finally
+        {
+            CleanKey();
+        }
+    }
+
+    [Fact]
+    public async Task Unknown_hive_is_rejected_without_write()
+    {
+        var svc = NewService(new FakeBackupService(), 1, "UNKNOWN");
+
+        var r = await svc.ApplyAsync("value");
+        var states = await svc.GetStatesAsync();
+
+        Assert.False(r.Success);
+        Assert.Contains("Неизвестный корень реестра", r.Message ?? "");
+        Assert.False(states.Single().IsRecommended);
+    }
+
+    [Fact]
+    public async Task Revert_rejects_corrupted_backup_before_writing()
+    {
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            var backup = new FakeBackupService();
+            var svc = NewService(backup, 1);
+            Assert.True((await svc.ApplyAsync("value")).Success);
+            backup.OverrideOriginalValue = "garbage";
+
+            var r = await svc.RevertAsync("value");
+
+            Assert.False(r.Success);
+            Assert.Contains("резервное значение повреждено", r.Message ?? "");
+            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+        }
+        finally
+        {
+            CleanKey();
+        }
+    }
+
+    private static RegistryTweakService NewService(FakeBackupService backup, object recommendedValue, string root = "HKCU")
     {
         var def = new TweakDefinition
         {
@@ -139,7 +238,7 @@ public class RegistryTweakServiceTests
             Title = "Test value",
             Description = "test",
             Category = TweakCategory.Safe,
-            RegistryRoot = "HKCU",
+            RegistryRoot = root,
             RegistryPath = TestPath,
             ValueName = "value",
             ValueKind = "DWord",
@@ -181,13 +280,13 @@ public class RegistryTweakServiceTests
         private long _nextId = 1;
 
         public bool FailRecord { get; init; }
+        public bool FailMarkReverted { get; set; }
+        public string? OverrideOriginalValue { get; set; }
         public int Count => _records.Count;
         public AppliedChange? LastRecord => _records.LastOrDefault();
 
-        public Task<OperationResult> RecordAsync(AppliedChange change, CancellationToken ct = default)
+        public void Seed(AppliedChange change)
         {
-            if (FailRecord)
-                return Task.FromResult(OperationResult.Fail("Не удалось сохранить резервную копию: simulated failure"));
             var withId = new AppliedChange
             {
                 Id = _nextId++,
@@ -205,11 +304,36 @@ public class RegistryTweakServiceTests
             };
             _records.Add(withId);
             _reverted[withId.Id] = false;
+        }
+
+        public Task<OperationResult> RecordAsync(AppliedChange change, CancellationToken ct = default)
+        {
+            if (FailRecord)
+                return Task.FromResult(OperationResult.Fail("Не удалось сохранить резервную копию: simulated failure"));
+            var withId = new AppliedChange
+            {
+                Id = _nextId++,
+                ChangeKey = change.ChangeKey,
+                Description = change.Description,
+                TargetKind = change.TargetKind,
+                TargetKey = change.TargetKey,
+                ValueName = change.ValueName,
+                ValueKind = change.ValueKind,
+                OriginalValue = OverrideOriginalValue ?? change.OriginalValue,
+                NewValue = change.NewValue,
+                GroupId = change.GroupId,
+                RequiresElevation = change.RequiresElevation,
+                AppliedAt = change.AppliedAt
+            };
+            _records.Add(withId);
+            _reverted[withId.Id] = false;
             return Task.FromResult(OperationResult.Ok("Резервная копия сохранена.", verified: true));
         }
 
         public Task<OperationResult> MarkRevertedAsync(long changeId, CancellationToken ct = default)
         {
+            if (FailMarkReverted)
+                return Task.FromResult(OperationResult.Fail("Не удалось записать откат: simulated failure"));
             if (_reverted.ContainsKey(changeId)) _reverted[changeId] = true;
             return Task.FromResult(OperationResult.Ok("Откат записан в историю.", verified: true));
         }

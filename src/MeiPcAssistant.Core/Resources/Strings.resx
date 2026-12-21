@@ -1631,4 +1631,28 @@ Actual result:</value>
   <data name="Support_OpenFailed" xml:space="preserve">
     <value>Could not open the link.</value>
   </data>
+  <data name="Tweak_GroupPartialFailure" xml:space="preserve">
+    <value>Settings applied: {0} of {1}; failed: {2}; unverified: {3}; skipped: {4}.</value>
+  </data>
+  <data name="Tweak_GroupRevertPartial" xml:space="preserve">
+    <value>Settings reverted: {0} of {1}; failed: {2}.</value>
+  </data>
+  <data name="Tweak_RevertHistoryFailed" xml:space="preserve">
+    <value>The value was restored, but the history entry could not be updated: {0}</value>
+  </data>
+  <data name="Tweak_ReadError" xml:space="preserve">
+    <value>Could not read the registry value: {0}</value>
+  </data>
+  <data name="Tweak_BackupCorrupted" xml:space="preserve">
+    <value>The stored backup value is corrupted: {0}</value>
+  </data>
+  <data name="Tweak_UnknownHive" xml:space="preserve">
+    <value>Unknown registry root: {0}</value>
+  </data>
+  <data name="Opt_OperationError" xml:space="preserve">
+    <value>Operation failed: {0}</value>
+  </data>
+  <data name="Backup_ChangeNotFound" xml:space="preserve">
+    <value>Change record {0} was not found.</value>
+  </data>
 </root>

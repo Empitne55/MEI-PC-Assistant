@@ -1631,4 +1631,28 @@ Windows: {1}
   <data name="Support_OpenFailed" xml:space="preserve">
     <value>Не удалось открыть ссылку.</value>
   </data>
+  <data name="Tweak_GroupPartialFailure" xml:space="preserve">
+    <value>Применено настроек: {0} из {1}; ошибок: {2}; не подтверждено: {3}; пропущено: {4}.</value>
+  </data>
+  <data name="Tweak_GroupRevertPartial" xml:space="preserve">
+    <value>Откачено настроек: {0} из {1}; ошибок: {2}.</value>
+  </data>
+  <data name="Tweak_RevertHistoryFailed" xml:space="preserve">
+    <value>Значение восстановлено, но запись в историю не удалось обновить: {0}</value>
+  </data>
+  <data name="Tweak_ReadError" xml:space="preserve">
+    <value>Не удалось прочитать значение реестра: {0}</value>
+  </data>
+  <data name="Tweak_BackupCorrupted" xml:space="preserve">
+    <value>Сохранённое резервное значение повреждено: {0}</value>
+  </data>
+  <data name="Tweak_UnknownHive" xml:space="preserve">
+    <value>Неизвестный корень реестра: {0}</value>
+  </data>
+  <data name="Opt_OperationError" xml:space="preserve">
+    <value>Операция не выполнена: {0}</value>
+  </data>
+  <data name="Backup_ChangeNotFound" xml:space="preserve">
+    <value>Запись об изменении {0} не найдена.</value>
+  </data>
 </root>

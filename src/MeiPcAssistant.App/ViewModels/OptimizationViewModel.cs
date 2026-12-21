@@ -30,16 +30,30 @@ public sealed class OptimizationViewModel : ViewModelBase
         ApplyTweakCommand = new AsyncRelayCommand<TweakState>(async t =>
         {
             if (t == null) return;
-            var r = await _tweaks.ApplyAsync(t.Definition.Id);
-            Status = r.Message ?? "";
-            await LoadAsync();
+            try
+            {
+                var r = await _tweaks.ApplyAsync(t.Definition.Id);
+                Status = r.Message ?? "";
+                await LoadAsync();
+            }
+            catch (Exception ex)
+            {
+                SetOperationError(ex);
+            }
         });
         RevertTweakCommand = new AsyncRelayCommand<TweakState>(async t =>
         {
             if (t == null) return;
-            var r = await _tweaks.RevertAsync(t.Definition.Id);
-            Status = r.Message ?? "";
-            await LoadAsync();
+            try
+            {
+                var r = await _tweaks.RevertAsync(t.Definition.Id);
+                Status = r.Message ?? "";
+                await LoadAsync();
+            }
+            catch (Exception ex)
+            {
+                SetOperationError(ex);
+            }
         });
         ApplyAllSafeCommand = new AsyncRelayCommand(async () =>
             await ApplyAllSafeAsync());
@@ -67,27 +81,47 @@ public sealed class OptimizationViewModel : ViewModelBase
     /// <summary>Применяет все применимые безопасные настройки, которые ещё не совпадают с рекомендуемыми.</summary>
     public async Task ApplyAllSafeAsync()
     {
-        var ids = Tweaks
-            .Where(x => x.Definition.Category == TweakCategory.Safe && x.IsApplicable && !x.IsRecommended)
-            .Select(x => x.Definition.Id)
-            .ToList();
-        if (ids.Count == 0)
+        try
         {
-            Status = LocalizationManager.Instance.Get("Opt_NothingToApply");
-            return;
+            var ids = Tweaks
+                .Where(x => x.Definition.Category == TweakCategory.Safe && x.IsApplicable && !x.IsRecommended)
+                .Select(x => x.Definition.Id)
+                .ToList();
+            if (ids.Count == 0)
+            {
+                Status = LocalizationManager.Instance.Get("Opt_NothingToApply");
+                return;
+            }
+            var r = await _tweaks.ApplyGroupAsync(ids);
+            Status = r.Message ?? "";
+            await LoadAsync();
         }
-        var r = await _tweaks.ApplyGroupAsync(ids);
-        Status = r.Message ?? "";
-        await LoadAsync();
+        catch (Exception ex)
+        {
+            SetOperationError(ex);
+        }
     }
 
     /// <summary>Откатывает все изменения приложения, для которых есть резервные копии.</summary>
     public async Task RevertAllAsync()
     {
-        var ids = Tweaks.Select(x => x.Definition.Id).ToList();
-        var r = await _tweaks.RevertGroupAsync(ids);
-        Status = r.Message ?? "";
-        await LoadAsync();
+        try
+        {
+            var ids = Tweaks.Select(x => x.Definition.Id).ToList();
+            var r = await _tweaks.RevertGroupAsync(ids);
+            Status = r.Message ?? "";
+            await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            SetOperationError(ex);
+        }
+    }
+
+    private void SetOperationError(Exception ex)
+    {
+        Serilog.Log.Error(ex, "Optimization operation failed");
+        Status = LocalizationManager.Instance.Format("Opt_OperationError", ex.Message);
     }
 
     private void BuildGroups()

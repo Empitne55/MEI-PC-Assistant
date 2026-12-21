@@ -27,6 +27,7 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | App updates via GitHub Releases (check, SHA-256, Authenticode, confirmed install) | implemented (stage 7) |
 | Community (Telegram templates) and developer support (DonateX) | implemented (stage 7) |
 | GitHub CI | workflow files updated locally (stage 9: input validation, exact artifacts, split permissions; Actions not executed yet) |
+| Final QA stabilization | completed (stage 10: fixed partial apply/rollback errors, stale settings, exception handling, SQLite and update issues; 78 passed / 0 failed / 6 skipped; installer rebuilt; installer runtime is environment-limited — see `docs/14-qa-report.md`) |
 
 GPU overclocking/undervolting is out of scope for v1. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
 
@@ -93,5 +94,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
 - [App update and integrations (stage 7)](docs/11-app-update-and-integrations.md)
 - [Installer and GitHub CI (stage 8)](docs/12-installer-and-ci.md)
 - [Stabilization before v1 (stage 9)](docs/13-stage9-stabilization.md)
+- [Final QA stabilization (stage 10)](docs/14-qa-report.md)
 - [Official links](docs/links.md)
 - [Third-party components and licenses](THIRD-PARTY-NOTICES.md)

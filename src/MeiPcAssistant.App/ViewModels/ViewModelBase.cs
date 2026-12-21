@@ -90,9 +90,9 @@ public sealed class AsyncRelayCommand : ICommand
         {
             await _execute();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Исключения логируются в сервисах; UI не должен падать.
+            Serilog.Log.Error(ex, "Async command execution failed");
         }
         finally
         {

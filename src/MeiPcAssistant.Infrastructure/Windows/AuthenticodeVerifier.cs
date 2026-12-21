@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using System.Security.Cryptography.X509Certificates;
 using MeiPcAssistant.Core.Enums;
 
 namespace MeiPcAssistant.Infrastructure.Windows;
@@ -23,7 +22,7 @@ public static class AuthenticodeVerifier
     private struct WinTrustFileInfo
     {
         public uint CbStruct;
-        [MarshalAs(UnmanagedType.LPWStr)] public string FilePath;
+        public IntPtr FilePath;
         public IntPtr FileHandle;
         public IntPtr KnownSubject;
     }
@@ -59,13 +58,13 @@ public static class AuthenticodeVerifier
 
         var fileInfoSize = Marshal.SizeOf<WinTrustFileInfo>();
         var fileInfoPtr = Marshal.AllocHGlobal(fileInfoSize);
-        var dataPtr = IntPtr.Zero;
+        var filePathPtr = Marshal.StringToHGlobalUni(filePath);
         try
         {
             var fileInfo = new WinTrustFileInfo
             {
                 CbStruct = (uint)fileInfoSize,
-                FilePath = filePath,
+                FilePath = filePathPtr,
                 FileHandle = IntPtr.Zero,
                 KnownSubject = IntPtr.Zero
             };
@@ -107,7 +106,7 @@ public static class AuthenticodeVerifier
         finally
         {
             Marshal.FreeHGlobal(fileInfoPtr);
-            if (dataPtr != IntPtr.Zero) Marshal.FreeHGlobal(dataPtr);
+            Marshal.FreeHGlobal(filePathPtr);
         }
     }
 }

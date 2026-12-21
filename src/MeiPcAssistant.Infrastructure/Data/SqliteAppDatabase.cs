@@ -1,4 +1,5 @@
 using MeiPcAssistant.Core;
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Enums;
@@ -10,6 +11,9 @@ namespace MeiPcAssistant.Infrastructure.Data;
 /// <summary>Локальная SQLite-база: история сканирований и журнал изменений.</summary>
 public sealed class SqliteAppDatabase : IAppDatabase
 {
+    private const string ChangeColumns =
+        "Id, ChangeKey, Description, TargetKind, TargetKey, ValueName, ValueKind, OriginalValue, NewValue, GroupId, RequiresElevation, AppliedAt, Reverted, RevertedAt";
+
     private readonly string _connectionString;
 
     public SqliteAppDatabase(string? dataDir = null)
@@ -79,6 +83,7 @@ public sealed class SqliteAppDatabase : IAppDatabase
 
     public async Task<List<HistoryRecord>> GetHistoryAsync(int limit = 100, CancellationToken ct = default)
     {
+        limit = Math.Clamp(limit, 1, 10000);
         var list = new List<HistoryRecord>();
         await using var conn = Open();
         await using var cmd = conn.CreateCommand();
@@ -90,7 +95,7 @@ public sealed class SqliteAppDatabase : IAppDatabase
             list.Add(new HistoryRecord
             {
                 Id = reader.GetInt64(0),
-                ScannedAt = DateTime.Parse(reader.GetString(1)),
+                ScannedAt = ParseStoredDate(reader.GetString(1)),
                 FindingsCount = reader.GetInt32(2),
                 CriticalCount = reader.GetInt32(3),
                 ImportantCount = reader.GetInt32(4),
@@ -133,7 +138,10 @@ public sealed class SqliteAppDatabase : IAppDatabase
         cmd.CommandText = "UPDATE applied_changes SET Reverted = 1, RevertedAt = $rt WHERE Id = $id;";
         cmd.Parameters.AddWithValue("$rt", DateTime.Now.ToString("o"));
         cmd.Parameters.AddWithValue("$id", id);
-        await cmd.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
+        var affected = await cmd.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
+        if (affected == 0)
+            throw new InvalidOperationException(
+                LocalizationManager.Instance.Format("Backup_ChangeNotFound", id));
     }
 
     public async Task<List<AppliedChange>> GetAppliedChangesAsync(CancellationToken ct = default)
@@ -141,7 +149,7 @@ public sealed class SqliteAppDatabase : IAppDatabase
         var list = new List<AppliedChange>();
         await using var conn = Open();
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT * FROM applied_changes ORDER BY Id DESC;";
+        cmd.CommandText = "SELECT " + ChangeColumns + " FROM applied_changes ORDER BY Id DESC;";
         await using var reader = await cmd.ExecuteReaderAsync(ct).ConfigureAwait(false);
         while (await reader.ReadAsync(ct).ConfigureAwait(false))
             list.Add(ReadChange(reader));
@@ -152,7 +160,7 @@ public sealed class SqliteAppDatabase : IAppDatabase
     {
         await using var conn = Open();
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT * FROM applied_changes WHERE ChangeKey = $ck ORDER BY Id DESC LIMIT 1;";
+        cmd.CommandText = "SELECT " + ChangeColumns + " FROM applied_changes WHERE ChangeKey = $ck ORDER BY Id DESC LIMIT 1;";
         cmd.Parameters.AddWithValue("$ck", changeKey);
         await using var reader = await cmd.ExecuteReaderAsync(ct).ConfigureAwait(false);
         return await reader.ReadAsync(ct).ConfigureAwait(false) ? ReadChange(reader) : null;
@@ -176,10 +184,14 @@ public sealed class SqliteAppDatabase : IAppDatabase
         NewValue = reader.IsDBNull(8) ? null : reader.GetString(8),
         GroupId = reader.IsDBNull(9) ? null : reader.GetString(9),
         RequiresElevation = reader.GetInt32(10) != 0,
-        AppliedAt = DateTime.Parse(reader.GetString(11)),
+        AppliedAt = ParseStoredDate(reader.GetString(11)),
         Reverted = reader.GetInt32(12) != 0,
-        RevertedAt = reader.IsDBNull(13) ? null : DateTime.Parse(reader.GetString(13))
+        RevertedAt = reader.IsDBNull(13) ? null : DateTime.Parse(
+            reader.GetString(13), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind)
     };
+
+    private static DateTime ParseStoredDate(string value)
+        => DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
 
     private SqliteConnection Open()
     {

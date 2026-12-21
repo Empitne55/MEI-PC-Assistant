@@ -41,14 +41,17 @@ public sealed class RegistryTweakService : ITweakService
         var result = new List<TweakState>();
         foreach (var def in GetCatalog())
         {
-            var (current, currentText) = ReadCurrent(def);
+            var readOk = TryReadCurrent(def, out var current, out var readError);
+            var currentText = readOk
+                ? current?.ToString() ?? LocalizationManager.Instance.Get("Tweak_NotSet")
+                : readError;
             var applied = await _backup.GetLatestForAsync("tweak:" + def.Id, ct).ConfigureAwait(false);
             result.Add(new TweakState
             {
                 Definition = def,
                 CurrentValue = current,
                 CurrentValueText = currentText,
-                IsRecommended = ValuesEqual(current, def.RecommendedValue),
+                IsRecommended = readOk && ValuesEqual(current, def.RecommendedValue),
                 IsApplicable = IsApplicable(def),
                 AppliedByMe = applied != null && !applied.Reverted,
                 RequiresElevationUnmet = def.RequiresElevation && !IsElevated()
@@ -79,12 +82,18 @@ public sealed class RegistryTweakService : ITweakService
     {
         var groupId = Guid.NewGuid().ToString("N");
         var applied = 0;
+        var failed = 0;
+        var unverified = 0;
         var skippedElevated = 0;
         var skippedNotApplicable = 0;
         foreach (var id in tweakIds)
         {
             var def = GetCatalog().FirstOrDefault(t => t.Id == id);
-            if (def == null) continue;
+            if (def == null)
+            {
+                failed++;
+                continue;
+            }
             if (!IsApplicable(def))
             {
                 skippedNotApplicable++;
@@ -96,9 +105,18 @@ public sealed class RegistryTweakService : ITweakService
                 continue;
             }
             var r = await ApplyCoreAsync(def, groupId, ct).ConfigureAwait(false);
-            if (r.Success) applied++;
+            if (r.Success && r.Verified) applied++;
+            else if (r.Success) unverified++;
+            else failed++;
         }
         var skippedTotal = skippedElevated + skippedNotApplicable;
+        if (failed + unverified > 0)
+        {
+            var failureMessage = LocalizationManager.Instance.Format(
+                "Tweak_GroupPartialFailure", applied, tweakIds.Count, failed, unverified, skippedTotal);
+            _logger.Warning("Tweak group {Group}: partial failure: {Message}", groupId, failureMessage);
+            return OperationResult.Fail(failureMessage);
+        }
         var message = skippedTotal > 0
             ? LocalizationManager.Instance.Format("Tweak_GroupAppliedWithSkippedTotal", applied, tweakIds.Count, skippedTotal)
             : LocalizationManager.Instance.Format("Tweak_GroupApplied", applied, tweakIds.Count);
@@ -108,20 +126,29 @@ public sealed class RegistryTweakService : ITweakService
     public async Task<OperationResult> RevertGroupAsync(IReadOnlyList<string> tweakIds, CancellationToken ct = default)
     {
         var reverted = 0;
+        var failed = 0;
         foreach (var id in tweakIds)
         {
             var change = await _backup.GetLatestForAsync("tweak:" + id, ct).ConfigureAwait(false);
             if (change == null || change.Reverted) continue;
             var r = await RevertCoreAsync(change, ct).ConfigureAwait(false);
-            if (r.Success) reverted++;
+            if (r.Success && r.Verified) reverted++;
+            else failed++;
         }
+        if (failed > 0)
+            return OperationResult.Fail(
+                LocalizationManager.Instance.Format("Tweak_GroupRevertPartial", reverted, tweakIds.Count, failed));
         return OperationResult.Ok(
             LocalizationManager.Instance.Format("Tweak_GroupReverted", reverted, tweakIds.Count), verified: true);
     }
 
     private async Task<OperationResult> ApplyCoreAsync(TweakDefinition def, string? groupId, CancellationToken ct)
     {
-        var (original, _) = ReadCurrent(def);
+        if (!TryReadCurrent(def, out var original, out var readError))
+        {
+            _logger.Error("Tweak {Id}: не удалось прочитать исходное значение: {Error}", def.Id, readError);
+            return OperationResult.Fail(readError);
+        }
 
         // 1. Резервная копия ДО изменения: без неё изменение не выполняется.
         var change = new AppliedChange
@@ -160,7 +187,11 @@ public sealed class RegistryTweakService : ITweakService
         }
 
         // 3. Проверка результата.
-        var (after, _) = ReadCurrent(def);
+        if (!TryReadCurrent(def, out var after, out var verifyReadError))
+        {
+            _logger.Warning("Tweak {Id}: не удалось прочитать значение после записи: {Error}", def.Id, verifyReadError);
+            return OperationResult.Ok(verifyReadError, verified: false);
+        }
         var verified = ValuesEqual(after, def.RecommendedValue);
 
         _logger.Information("Tweak {Id}: applied, verified={Verified}", def.Id, verified);
@@ -175,6 +206,17 @@ public sealed class RegistryTweakService : ITweakService
         var root = idx < 0 ? change.TargetKey : change.TargetKey[..idx];
         var path = idx < 0 ? "" : change.TargetKey[(idx + 1)..];
 
+        object? expected;
+        try
+        {
+            expected = ValueSerializer.Deserialize(change.OriginalValue);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("Rollback {Key}: повреждённое резервное значение: {Error}", change.ChangeKey, ex.Message);
+            return OperationResult.Fail(LocalizationManager.Instance.Format("Tweak_BackupCorrupted", ex.Message));
+        }
+
         var (writeOk, error) = await WriteValueAsync(
             root, path, change.ValueName, change.ValueKind,
             change.OriginalValue, change.RequiresElevation, ct).ConfigureAwait(false);
@@ -186,15 +228,24 @@ public sealed class RegistryTweakService : ITweakService
         }
 
         // Проверка восстановления исходного значения.
-        var expected = ValueSerializer.Deserialize(change.OriginalValue);
-        var actual = ReadValue(root, path, change.ValueName);
+        if (!TryReadValue(root, path, change.ValueName, out var actual, out var verifyError))
+        {
+            _logger.Warning("Rollback {Key}: проверка чтения не удалась: {Error}", change.ChangeKey, verifyError);
+            return OperationResult.Fail(verifyError);
+        }
         if (!ValuesEqual(actual, expected))
         {
             _logger.Warning("Rollback {Key}: проверка не подтвердила восстановление", change.ChangeKey);
             return OperationResult.Fail(LocalizationManager.Instance.Get("Tweak_RevertVerifyFailed"));
         }
 
-        await _backup.MarkRevertedAsync(change.Id, ct).ConfigureAwait(false);
+        var markResult = await _backup.MarkRevertedAsync(change.Id, ct).ConfigureAwait(false);
+        if (!markResult.Success)
+        {
+            _logger.Error("Rollback {Key}: значение восстановлено, но история не обновлена: {Error}", change.ChangeKey, markResult.Message);
+            return OperationResult.Fail(
+                LocalizationManager.Instance.Format("Tweak_RevertHistoryFailed", markResult.Message));
+        }
         _logger.Information("Rollback {Key}: done", change.ChangeKey);
         return OperationResult.Ok(LocalizationManager.Instance.Get("Tweak_Reverted"), verified: true);
     }
@@ -204,7 +255,11 @@ public sealed class RegistryTweakService : ITweakService
     {
         var latest = await _backup.GetLatestForAsync("tweak:" + tweakId, ct).ConfigureAwait(false);
         if (latest != null)
-            await _backup.MarkRevertedAsync(latest.Id, ct).ConfigureAwait(false);
+        {
+            var markResult = await _backup.MarkRevertedAsync(latest.Id, ct).ConfigureAwait(false);
+            if (!markResult.Success)
+                _logger.Warning("Tweak {Id}: не удалось пометить фиктивную копию откаченной: {Error}", tweakId, markResult.Message);
+        }
     }
 
     /// <summary>Записывает значение напрямую или через привилегированный модуль (UAC).</summary>
@@ -221,35 +276,56 @@ public sealed class RegistryTweakService : ITweakService
                 ? (true, "")
                 : (false, LocalizationManager.Instance.Get("Tweak_ElevationFailed"));
         }
-        return TryWriteRaw(root, path, name, kind, ValueSerializer.Deserialize(serialized), out var error)
-            ? (true, "")
-            : (false, error);
-    }
-
-    private static (object? value, string text) ReadCurrent(TweakDefinition def)
-    {
-        var v = ReadValue(def.RegistryRoot, def.RegistryPath, def.ValueName);
-        return (v, v?.ToString() ?? LocalizationManager.Instance.Get("Tweak_NotSet"));
-    }
-
-    private static object? ReadValue(string root, string path, string name)
-    {
+        object? value;
         try
         {
-            return Registry.GetValue(root + "\\" + path, name, null);
+            value = ValueSerializer.Deserialize(serialized);
         }
-        catch
+        catch (Exception ex)
         {
-            return null;
+            return (false, LocalizationManager.Instance.Format("Tweak_BackupCorrupted", ex.Message));
+        }
+        return TryWriteRaw(root, path, name, kind, value, out var error) ? (true, "") : (false, error);
+    }
+
+    private static bool TryReadCurrent(TweakDefinition def, out object? value, out string error)
+        => TryReadValue(def.RegistryRoot, def.RegistryPath, def.ValueName, out value, out error);
+
+    private static bool TryReadValue(string root, string path, string name, out object? value, out string error)
+    {
+        value = null;
+        error = "";
+        if (!TryGetHive(root, out var hive))
+        {
+            error = LocalizationManager.Instance.Format("Tweak_UnknownHive", root);
+            return false;
+        }
+        try
+        {
+            using var key = RegistryKey.OpenBaseKey(hive, RegistryView.Registry64).OpenSubKey(path, writable: false);
+            if (key == null)
+                return true;
+            value = key.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = LocalizationManager.Instance.Format("Tweak_ReadError", ex.Message);
+            return false;
         }
     }
 
     private static bool TryWriteRaw(string root, string path, string name, string kind, object? value, out string error)
     {
         error = "";
+        if (!TryGetHive(root, out var hive))
+        {
+            error = LocalizationManager.Instance.Format("Tweak_UnknownHive", root);
+            return false;
+        }
         try
         {
-            using var key = RegistryKey.OpenBaseKey(GetHive(root), RegistryView.Registry64).CreateSubKey(path, true);
+            using var key = RegistryKey.OpenBaseKey(hive, RegistryView.Registry64).CreateSubKey(path, true);
             if (value == null)
             {
                 try { key.DeleteValue(name, false); }
@@ -273,15 +349,30 @@ public sealed class RegistryTweakService : ITweakService
         }
     }
 
-    private static RegistryHive GetHive(string root) => root.ToUpperInvariant() switch
+    private static bool TryGetHive(string root, out RegistryHive hive)
     {
-        "HKLM" => RegistryHive.LocalMachine,
-        "HKCU" => RegistryHive.CurrentUser,
-        "HKCR" => RegistryHive.ClassesRoot,
-        "HKU" => RegistryHive.Users,
-        "HKCC" => RegistryHive.CurrentConfig,
-        _ => RegistryHive.CurrentUser
-    };
+        hive = RegistryHive.CurrentUser;
+        switch (root.ToUpperInvariant())
+        {
+            case "HKLM":
+                hive = RegistryHive.LocalMachine;
+                return true;
+            case "HKCU":
+                hive = RegistryHive.CurrentUser;
+                return true;
+            case "HKCR":
+                hive = RegistryHive.ClassesRoot;
+                return true;
+            case "HKU":
+                hive = RegistryHive.Users;
+                return true;
+            case "HKCC":
+                hive = RegistryHive.CurrentConfig;
+                return true;
+            default:
+                return false;
+        }
+    }
 
     private static RegistryValueKind GetKind(string kind) => kind switch
     {
