@@ -1,0 +1,47 @@
+using Microsoft.Extensions.DependencyInjection;
+using MeiPcAssistant.Core.Contracts;
+using MeiPcAssistant.Infrastructure.Autostart;
+using MeiPcAssistant.Infrastructure.Backup;
+using MeiPcAssistant.Infrastructure.Data;
+using MeiPcAssistant.Infrastructure.Hardware;
+using MeiPcAssistant.Infrastructure.Logging;
+using MeiPcAssistant.Infrastructure.Monitoring;
+using MeiPcAssistant.Infrastructure.Optimization;
+using MeiPcAssistant.Infrastructure.Recommendations;
+using MeiPcAssistant.Infrastructure.Reports;
+using MeiPcAssistant.Infrastructure.Scanning;
+using MeiPcAssistant.Infrastructure.Settings;
+using MeiPcAssistant.Infrastructure.Windows;
+
+namespace MeiPcAssistant.Infrastructure;
+
+/// <summary>Композиция зависимостей приложения (UI работает с минимальными правами).</summary>
+public static class MeiServices
+{
+    public static IServiceProvider CreateServiceProvider()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton(LogConfig.CreateLogger());
+
+        services.AddSingleton<IAppDatabase>(_ =>
+        {
+            var db = new SqliteAppDatabase();
+            db.Initialize();
+            return db;
+        });
+
+        services.AddSingleton<IBackupService, BackupService>();
+        services.AddSingleton<ISettingsService, JsonSettingsService>();
+        services.AddSingleton<IElevationService, ElevationService>();
+        services.AddSingleton<IHardwareInfoService, WmiHardwareInfoService>();
+        services.AddSingleton<IWindowsInfoService, WmiWindowsInfoService>();
+        services.AddSingleton<IAutostartService, AutostartService>();
+        services.AddSingleton<IMonitoringService, LibreHardwareMonitorService>();
+        services.AddSingleton<ITweakService, RegistryTweakService>();
+        services.AddSingleton<IRecommendationService, RecommendationService>();
+        services.AddSingleton<IReportService, ReportService>();
+        services.AddSingleton<IScanService, ScanService>();
+
+        return services.BuildServiceProvider();
+    }
+}

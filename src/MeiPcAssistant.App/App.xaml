@@ -1,0 +1,45 @@
+<Application x:Class="MeiPcAssistant.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MeiPcAssistant.App.ViewModels"
+             xmlns:views="clr-namespace:MeiPcAssistant.App.Views"
+             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Colors.xaml"/>
+                <ResourceDictionary Source="Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Локализация: конвертеры для enum/форматированных строк -->
+            <loc:SeverityTextConverter x:Key="SeverityText"/>
+            <loc:SensorTypeTextConverter x:Key="SensorTypeText"/>
+            <loc:AutostartSourceTextConverter x:Key="AutostartSourceText"/>
+            <loc:LocalizedFormatConverter x:Key="LocalizedFormat"/>
+
+            <!-- Маппинг ViewModel -> View -->
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomePage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
+                <views:DiagnosticsPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:OptimizationViewModel}">
+                <views:OptimizationPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MonitoringViewModel}">
+                <views:MonitoringPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AutostartViewModel}">
+                <views:AutostartPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+                <views:HistoryPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsPage/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

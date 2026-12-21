@@ -1,6 +1,8 @@
-# MEI GAMING OPTIMIZER — Архитектура и план интеграции
+# MEI PC ASSISTANT — Архитектура и план интеграции
 
 > Версия: 1.0 (этап 1). Дата: 2026-12-14. Статус: утверждена к реализации MVP.
+>
+> **Актуальное примечание (2026-12-21):** документ фиксирует исходную архитектуру MVP и результаты исследования репозиториев на 2026-12-14. По обновлённому ТЗ продукт переименован в MEI PC Assistant, а GPU Tuning / undervolting / разгон исключены из v1. Актуальный статус реализации и объём следующих этапов см. в `README.md` и `docs/05-localization.md`.
 
 ## 1. Цель и принципы
 
@@ -20,7 +22,7 @@
 | SQLite | Microsoft.Data.Sqlite + SQLitePCLRaw.bundle_e_sqlite3 (MIT) | Локальная история/профили/бэкапы |
 | Логирование | Serilog + Serilog.Sinks.File (Apache-2.0) | Структурные логи |
 | Тесты | xUnit | Unit-тесты ядра и отката |
-| Привилегированный модуль | Отдельный процесс `MeiGamingOptimizer.Elevated` (net10.0-windows, WPF/консоль) с манифестом `requireAdministrator` + UAC | Least privilege |
+| Привилегированный модуль | Отдельный процесс `MeiPcAssistant.Elevated` (net10.0-windows, WPF/консоль) с манифестом `requireAdministrator` + UAC | Least privilege |
 
 Проверено в этом окружении: `dotnet new wpf` + `dotnet build` (Release, `net10.0-windows`) — **0 ошибок / 0 предупреждений**, EXE формируется. ОС машины — `10.0.26300` (совпадает с эталонной конфигурацией ТЗ).
 
@@ -62,19 +64,19 @@
 ## 4. Структура решения
 
 ```
-mei-gaming-optimizer/
-├── MeiGamingOptimizer.sln
+mei-pc-assistant/
+├── MeiPcAssistant.sln
 ├── Directory.Build.props            # единые TFM/langversion/nullable
 ├── global.json                      # SDK 10.0.x, rollForward latestFeature
 ├── THIRD-PARTY-NOTICES.md
 ├── docs/01-architecture.md
 ├── src/
-│   ├── MeiGamingOptimizer.Core/               # домен: модели, enum, контракты, утилиты
-│   ├── MeiGamingOptimizer.Infrastructure/     # сервисы: WMI, реестр, LHM, SQLite, твики, бэкап
-│   ├── MeiGamingOptimizer.App/                # WPF: Views/ViewModels/Resources/Styles (точка входа)
-│   └── MeiGamingOptimizer.Elevated/           # привилегированный модуль (UAC) — заготовка MVP
+│   ├── MeiPcAssistant.Core/               # домен: модели, enum, контракты, утилиты
+│   ├── MeiPcAssistant.Infrastructure/     # сервисы: WMI, реестр, LHM, SQLite, твики, бэкап
+│   ├── MeiPcAssistant.App/                # WPF: Views/ViewModels/Resources/Styles (точка входа)
+│   └── MeiPcAssistant.Elevated/           # привилегированный модуль (UAC) — заготовка MVP
 └── tests/
-    └── MeiGamingOptimizer.Core.Tests/         # xUnit
+    └── MeiPcAssistant.Core.Tests/         # xUnit
 ```
 
 ## 5. Слои и сервисы
@@ -102,7 +104,7 @@ mei-gaming-optimizer/
 ## 6. Безопасность и права
 
 - UI-процесс `App` запускается без администратора.
-- Записи в системный реестр, требующие прав, выполняет `MeiGamingOptimizer.Elevated` (манифест `requestedExecutionLevel=requireAdministrator`, UAC, запуск по запросу). В MVP — заготовка с протоколом команд (stdin/файл команд) и минимальным набором операций.
+- Записи в системный реестр, требующие прав, выполняет `MeiPcAssistant.Elevated` (манифест `requestedExecutionLevel=requireAdministrator`, UAC, запуск по запросу). В MVP — заготовка с протоколом команд (stdin/файл команд) и минимальным набором операций.
 - Никогда не отключаются: Defender, Firewall, Windows Update, DNS/DHCP Client, RPC, Plug and Play, службы хранения, SysMain/Поиск без согласия, Prefetch, файл подкачки, TRIM, VBS/HVCI, службы AMD/NVIDIA. Сетевые параметры (DNS/MTU/TCP/LSO/Nagle) не меняются автоматически.
 - Каждое изменение: резерв исходного значения + время + описание + проверка восстановимости. Нельзя показывать «успешно» без подтверждения.
 

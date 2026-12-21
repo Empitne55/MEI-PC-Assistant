@@ -1,57 +1,81 @@
-# MEI GAMING OPTIMIZER
+# MEI PC ASSISTANT
 
-Настольное приложение для диагностики и безопасной оптимизации игровых ПК на Windows 10/11 x64.
+**Your PC. Your Control.**
+
+Настольное приложение для диагностики и безопасной оптимизации ПК на Windows 10/11 x64.
 
 - **Стек:** C# / .NET 10 / WPF / MVVM / SQLite / WMI / LibreHardwareMonitor.
-- **Принцип:** максимальная производительность без нарушения стабильности Windows, сети, безопасности и внешнего вида системы. Откат любого изменения. Без фиктивных результатов.
+- **Лицензия:** MIT (см. `LICENSE`).
+- **Принцип:** максимум пользы без нарушения стабильности Windows, сети, безопасности и внешнего вида системы. Каждое изменение обратимо и подтверждается пользователем. Никаких фиктивных результатов и пустых кнопок.
 
 ## Статус
 
 | Модуль | Статус |
 |---|---|
+| Локализация RU/EN, переключение языка без перезапуска | реализовано (этап 1) |
 | Диагностика ПК (железо + Windows) | реализовано (MVP) |
 | Мониторинг CPU/GPU/RAM | реализовано (MVP) |
-| Автозагрузка | реализовано (MVP) |
+| Автозагрузка (чтение и анализ) | реализовано (MVP) |
 | Оптимизация Windows (безопасные твики) | реализовано (MVP) |
 | Резервирование и откат | реализовано (MVP) |
 | Отчёт о состоянии ПК | реализовано (MVP) |
-| GPU Tuning / undervolting / NVIDIA-профили | запланировано (Release 2) |
-| Сеть и интернет (расширенно) | запланировано |
-| Gaming Optimization (автодетект игр, FPS) | запланировано |
+| Инвентаризация устройств и драйверов | запланировано (этап 2) |
+| Проверка обновлений драйверов | запланировано (этап 2) |
+| Установщик Inno Setup с выбором языка RU/EN | запланировано |
+| Фоновое сканирование, планировщик, уведомления | запланировано |
+| Каталог программ | запланировано |
+| Сообщество, поддержка разработчика, GitHub CI | запланировано |
+
+GPU-разгон/undervolting не входит в v1. Windows 10 поддерживается на уровне совместимых API; полноценная физическая проверка на Windows 10 ещё не проводилась.
 
 ## Сборка
 
-Требуется .NET 10 SDK. Приложение собирается в self-contained (автономный exe — не требует установленного .NET на целевой машине).
+Требуется .NET 10 SDK. Приложение собирается в self-contained (автономный exe, не требует установленного .NET на целевой машине).
 
 ```powershell
-dotnet build MeiGamingOptimizer.slnx -c Release
+dotnet build MeiPcAssistant.slnx -c Release
 ```
 
 Запуск:
 
 ```powershell
-dotnet run --project src/MeiGamingOptimizer.App/MeiGamingOptimizer.App.csproj
-# или готовый exe: src/MeiGamingOptimizer.App/bin/Release/net10.0-windows/win-x64/MeiGamingOptimizer.App.exe
+dotnet run --project src/MeiPcAssistant.App/MeiPcAssistant.App.csproj
+# или готовый exe: src/MeiPcAssistant.App/bin/Release/net10.0-windows/win-x64/MeiPcAssistant.App.exe
+```
+
+Язык можно задать явно:
+
+```powershell
+MeiPcAssistant.App.exe --lang ru
+MeiPcAssistant.App.exe --lang en
 ```
 
 Тесты:
 
 ```powershell
-dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiGamingOptimizer.Core.Tests/bin/Debug/net10.0-windows/win-x64/MeiGamingOptimizer.Core.Tests.dll
+dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiPcAssistant.Core.Tests/bin/Debug/net10.0-windows/win-x64/MeiPcAssistant.Core.Tests.dll
 ```
 
 ## Структура
 
-- `src/MeiGamingOptimizer.Core` — доменные модели, контракты, перечисления.
-- `src/MeiGamingOptimizer.Infrastructure` — сервисы (WMI, реестр, LHM, SQLite, твики, бэкап, отчёт).
-- `src/MeiGamingOptimizer.App` — WPF-интерфейс (MVVM).
-- `src/MeiGamingOptimizer.Elevated` — привилегированный модуль (UAC).
-- `tests/MeiGamingOptimizer.Core.Tests` — unit-тесты.
+- `src/MeiPcAssistant.Core` — доменные модели, контракты, перечисления, локализация.
+- `src/MeiPcAssistant.Infrastructure` — сервисы (WMI, реестр, LHM, SQLite, твики, бэкап, отчёт, настройки).
+- `src/MeiPcAssistant.App` — WPF-интерфейс (MVVM).
+- `src/MeiPcAssistant.Elevated` — привилегированный модуль (UAC).
+- `tests/MeiPcAssistant.Core.Tests` — unit-тесты.
+- `tools/TestRunner` — резервный раннер тестов для окружений, где `dotnet test` заблокирован.
+
+## Официальные ссылки
+
+- GitHub: https://github.com/Empitne55/MEI-PC-Assistant
+- Telegram-сообщество: https://t.me/meipcassis
+- Поддержать разработчика: https://donatex.gg/donate/emp1
 
 ## Документация
 
 - [Архитектура и план интеграции](docs/01-architecture.md)
 - [Аудит безопасности](docs/02-security-audit.md)
 - [Валидация мониторинга](docs/03-monitoring-validation.md)
-- [План GPU Tuning](docs/04-gpu-tuning-plan.md)
+- [Локализация RU/EN](docs/05-localization.md)
+- [Официальные ссылки](docs/links.md)
 - [Сторонние компоненты и лицензии](THIRD-PARTY-NOTICES.md)

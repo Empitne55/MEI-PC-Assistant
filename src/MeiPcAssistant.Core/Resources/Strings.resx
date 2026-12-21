@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Brand_Name" xml:space="preserve"><value>MEI</value></data>
+  <data name="Brand_Product" xml:space="preserve"><value>PC Assistant</value></data>
+  <data name="Brand_Slogan" xml:space="preserve"><value>Your PC. Your Control.</value></data>
+  <data name="Footer_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Diagnostics" xml:space="preserve"><value>PC Diagnostics</value></data>
+  <data name="Nav_Optimization" xml:space="preserve"><value>Windows Optimization</value></data>
+  <data name="Nav_Monitoring" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="Nav_Autostart" xml:space="preserve"><value>Startup</value></data>
+  <data name="Nav_History" xml:space="preserve"><value>Change History</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>MEI PC Assistant</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>PC diagnostics and safe optimization. No fake results — real measurements only.</value></data>
+  <data name="Home_Scan_Title" xml:space="preserve"><value>Full PC scan</value></data>
+  <data name="Home_Scan_Description" xml:space="preserve"><value>We will detect your hardware, Windows status, startup items, and system settings, then provide tailored recommendations.</value></data>
+  <data name="Home_Scan_Button" xml:space="preserve"><value>Scan computer</value></data>
+  <data name="Home_Features_Title" xml:space="preserve"><value>Application features</value></data>
+  <data name="Home_Feature_Scan" xml:space="preserve"><value>▸ Hardware and Windows scanning</value></data>
+  <data name="Home_Feature_Monitoring" xml:space="preserve"><value>▸ CPU / GPU / RAM monitoring</value></data>
+  <data name="Home_Feature_Autostart" xml:space="preserve"><value>▸ Startup analysis</value></data>
+  <data name="Home_Feature_Tweaks" xml:space="preserve"><value>▸ Safe Windows tweaks with rollback</value></data>
+  <data name="Home_Feature_Report" xml:space="preserve"><value>▸ PC health report</value></data>
+  <data name="Home_LastScan_None" xml:space="preserve"><value>No scan has been performed yet.</value></data>
+  <data name="Home_LastScan_Format" xml:space="preserve"><value>Last scan: {0:g} &#183; {1}</value></data>
+  <data name="Home_HistoryUnavailable" xml:space="preserve"><value>History is unavailable.</value></data>
+  <data name="Diag_Title" xml:space="preserve"><value>PC Diagnostics</value></data>
+  <data name="Diag_WindowsFormat" xml:space="preserve"><value>{0} {1} (build {2})</value></data>
+  <data name="Diag_ScanButton" xml:space="preserve"><value>Scan</value></data>
+  <data name="Diag_ExportButton" xml:space="preserve"><value>Export report</value></data>
+  <data name="Diag_Section_Hardware" xml:space="preserve"><value>Hardware</value></data>
+  <data name="Diag_Processor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Diag_Gpu" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="Diag_Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Diag_Motherboard" xml:space="preserve"><value>Motherboard</value></data>
+  <data name="Diag_Section_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Diag_GameMode" xml:space="preserve"><value>Game Mode</value></data>
+  <data name="Diag_Hags" xml:space="preserve"><value>HAGS (hardware-accelerated GPU scheduling)</value></data>
+  <data name="Diag_Defender" xml:space="preserve"><value>Windows Defender</value></data>
+  <data name="Diag_Trim" xml:space="preserve"><value>TRIM</value></data>
+  <data name="Diag_PowerPlan" xml:space="preserve"><value>Power plan</value></data>
+  <data name="Diag_Findings" xml:space="preserve"><value>Findings</value></data>
+  <data name="Diag_Status_Initial" xml:space="preserve"><value>Click “Scan computer” to begin.</value></data>
+  <data name="Diag_Status_ScanDone" xml:space="preserve"><value>Scan completed: {0} findings.</value></data>
+  <data name="Diag_Status_ScanError" xml:space="preserve"><value>Scan error: {0}</value></data>
+  <data name="Diag_Status_ReportSaved" xml:space="preserve"><value>Report saved: {0}</value></data>
+  <data name="Diag_Bool_Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Diag_Bool_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Diag_Bool_Unknown" xml:space="preserve"><value>Not determined</value></data>
+  <data name="Severity_Critical" xml:space="preserve"><value>Critical</value></data>
+  <data name="Severity_Important" xml:space="preserve"><value>Important</value></data>
+  <data name="Severity_Check" xml:space="preserve"><value>Check recommended</value></data>
+  <data name="Severity_Ok" xml:space="preserve"><value>No changes needed</value></data>
+  <data name="Severity_NotSupported" xml:space="preserve"><value>Not supported by this hardware</value></data>
+  <data name="Opt_Title" xml:space="preserve"><value>Windows Optimization</value></data>
+  <data name="Opt_ApplyAllSafe" xml:space="preserve"><value>Apply safe</value></data>
+  <data name="Opt_RevertAll" xml:space="preserve"><value>Revert all</value></data>
+  <data name="Opt_CurrentState" xml:space="preserve"><value>Current state</value></data>
+  <data name="Opt_ProposedState" xml:space="preserve"><value>Proposed</value></data>
+  <data name="Opt_AppliedByMe" xml:space="preserve"><value>✓ Applied by this app</value></data>
+  <data name="Opt_RequiresElevation" xml:space="preserve"><value>⚠ Requires administrator rights</value></data>
+  <data name="Opt_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Opt_Revert" xml:space="preserve"><value>Revert</value></data>
+  <data name="Opt_LoadError" xml:space="preserve"><value>Failed to read settings: {0}</value></data>
+  <data name="Tweak_State_Disabled" xml:space="preserve"><value>0 (disabled)</value></data>
+  <data name="Tweak_State_RestrictionEnabled" xml:space="preserve"><value>1 (restriction enabled)</value></data>
+  <data name="Tweak_NotSet" xml:space="preserve"><value>&lt;not set&gt;</value></data>
+  <data name="Monitor_Title" xml:space="preserve"><value>Hardware Monitoring</value></data>
+  <data name="Monitor_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Monitor_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Monitor_Subtitle" xml:space="preserve"><value>Sensors are read via LibreHardwareMonitor. Only actually available values are shown.</value></data>
+  <data name="SensorType_Voltage" xml:space="preserve"><value>Voltage</value></data>
+  <data name="SensorType_Current" xml:space="preserve"><value>Current</value></data>
+  <data name="SensorType_Power" xml:space="preserve"><value>Power</value></data>
+  <data name="SensorType_Clock" xml:space="preserve"><value>Clock</value></data>
+  <data name="SensorType_Temperature" xml:space="preserve"><value>Temperature</value></data>
+  <data name="SensorType_Load" xml:space="preserve"><value>Load</value></data>
+  <data name="SensorType_Frequency" xml:space="preserve"><value>Frequency</value></data>
+  <data name="SensorType_Fan" xml:space="preserve"><value>Fan</value></data>
+  <data name="SensorType_Flow" xml:space="preserve"><value>Flow</value></data>
+  <data name="SensorType_Control" xml:space="preserve"><value>Control</value></data>
+  <data name="SensorType_Level" xml:space="preserve"><value>Level</value></data>
+  <data name="SensorType_Factor" xml:space="preserve"><value>Factor</value></data>
+  <data name="SensorType_Data" xml:space="preserve"><value>Data</value></data>
+  <data name="SensorType_SmallData" xml:space="preserve"><value>Small data</value></data>
+  <data name="SensorType_Throughput" xml:space="preserve"><value>Throughput</value></data>
+  <data name="SensorType_TimeSpan" xml:space="preserve"><value>Time span</value></data>
+  <data name="SensorType_Energy" xml:space="preserve"><value>Energy</value></data>
+  <data name="SensorType_Noise" xml:space="preserve"><value>Noise</value></data>
+  <data name="SensorType_Humidity" xml:space="preserve"><value>Humidity</value></data>
+  <data name="SensorType_Conductivity" xml:space="preserve"><value>Conductivity</value></data>
+  <data name="SensorType_AirPressure" xml:space="preserve"><value>Air pressure</value></data>
+  <data name="Auto_Title" xml:space="preserve"><value>Startup Management</value></data>
+  <data name="Auto_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Auto_Status_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Auto_Status_Loaded" xml:space="preserve"><value>Startup entries: {0}</value></data>
+  <data name="Auto_Status_LoadError" xml:space="preserve"><value>Failed to read startup items: {0}</value></data>
+  <data name="AutostartSource_Registry" xml:space="preserve"><value>Registry</value></data>
+  <data name="AutostartSource_StartupFolder" xml:space="preserve"><value>Startup folder</value></data>
+  <data name="AutostartSource_ScheduledTask" xml:space="preserve"><value>Scheduled task</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Change History</value></data>
+  <data name="History_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="History_RevertAll" xml:space="preserve"><value>Revert all changes</value></data>
+  <data name="History_Section_Changes" xml:space="preserve"><value>Applied changes</value></data>
+  <data name="History_Section_Scans" xml:space="preserve"><value>Scan history</value></data>
+  <data name="History_RevertedSuffix" xml:space="preserve"><value> (reverted)</value></data>
+  <data name="History_LoadError" xml:space="preserve"><value>Failed to read history: {0}</value></data>
+  <data name="History_NoChanges" xml:space="preserve"><value>There are no changes to revert.</value></data>
+  <data name="History_FindingsCount" xml:space="preserve"><value>Findings: {0}</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Application Settings</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_LanguageLabel" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Settings_VersionLabel" xml:space="preserve"><value>Version</value></data>
+  <data name="Settings_DatabaseLabel" xml:space="preserve"><value>Database</value></data>
+  <data name="Settings_LogsLabel" xml:space="preserve"><value>Logs</value></data>
+  <data name="Settings_Section_Security" xml:space="preserve"><value>Security</value></data>
+  <data name="Settings_SecurityText1" xml:space="preserve"><value>The application runs with the minimum necessary privileges. Operations that require administrator rights are performed by a separate module with a UAC prompt.</value></data>
+  <data name="Settings_SecurityText2" xml:space="preserve"><value>No data is sent without your consent. Third-party dependencies have been license-checked (see THIRD-PARTY-NOTICES).</value></data>
+  <data name="Language_Russian" xml:space="preserve"><value>Русский</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Tweak_disable_start_suggestions_Title" xml:space="preserve"><value>Disable Start menu suggestions</value></data>
+  <data name="Tweak_disable_start_suggestions_Description" xml:space="preserve"><value>Removes promotional and suggested apps from the Start menu.</value></data>
+  <data name="Tweak_disable_start_suggestions_Reason" xml:space="preserve"><value>Reduces background activity of ContentDeliveryManager.</value></data>
+  <data name="Tweak_disable_start_suggestions_ExpectedEffect" xml:space="preserve"><value>Cleaner Start menu, fewer background requests.</value></data>
+  <data name="Tweak_disable_start_suggestions_Risks" xml:space="preserve"><value>None. Cosmetic and suggestions only.</value></data>
+  <data name="Tweak_disable_ads_explorer_Title" xml:space="preserve"><value>Disable ads in File Explorer</value></data>
+  <data name="Tweak_disable_ads_explorer_Description" xml:space="preserve"><value>Turns off OneDrive notifications and tips in File Explorer.</value></data>
+  <data name="Tweak_disable_ads_explorer_Reason" xml:space="preserve"><value>File Explorer should not show ads.</value></data>
+  <data name="Tweak_disable_ads_explorer_ExpectedEffect" xml:space="preserve"><value>Fewer intrusive notifications.</value></data>
+  <data name="Tweak_disable_ads_explorer_Risks" xml:space="preserve"><value>None.</value></data>
+  <data name="Tweak_disable_tailored_experiences_Title" xml:space="preserve"><value>Disable tailored experiences</value></data>
+  <data name="Tweak_disable_tailored_experiences_Description" xml:space="preserve"><value>Prevents diagnostic data from being used for personalized advertising.</value></data>
+  <data name="Tweak_disable_tailored_experiences_Reason" xml:space="preserve"><value>Reduces telemetry and advertising recommendations.</value></data>
+  <data name="Tweak_disable_tailored_experiences_ExpectedEffect" xml:space="preserve"><value>Fewer personalized suggestions.</value></data>
+  <data name="Tweak_disable_tailored_experiences_Risks" xml:space="preserve"><value>None.</value></data>
+  <data name="Tweak_disable_content_delivery_Title" xml:space="preserve"><value>Disable promotional content delivery</value></data>
+  <data name="Tweak_disable_content_delivery_Description" xml:space="preserve"><value>Globally blocks delivery of promotional and suggested content.</value></data>
+  <data name="Tweak_disable_content_delivery_Reason" xml:space="preserve"><value>Reduces background network activity.</value></data>
+  <data name="Tweak_disable_content_delivery_ExpectedEffect" xml:space="preserve"><value>Fewer background requests to Microsoft servers.</value></data>
+  <data name="Tweak_disable_content_delivery_Risks" xml:space="preserve"><value>None.</value></data>
+  <data name="Tweak_disable_silent_installed_apps_Title" xml:space="preserve"><value>Disable silent installation of suggested apps</value></data>
+  <data name="Tweak_disable_silent_installed_apps_Description" xml:space="preserve"><value>Prevents Windows from silently installing suggested apps.</value></data>
+  <data name="Tweak_disable_silent_installed_apps_Reason" xml:space="preserve"><value>Stops Windows from installing unwanted apps without asking.</value></data>
+  <data name="Tweak_disable_silent_installed_apps_ExpectedEffect" xml:space="preserve"><value>Fewer unwanted apps.</value></data>
+  <data name="Tweak_disable_silent_installed_apps_Risks" xml:space="preserve"><value>None.</value></data>
+  <data name="Tweak_disable_consumer_experiences_Title" xml:space="preserve"><value>Disable consumer experiences (requires elevation)</value></data>
+  <data name="Tweak_disable_consumer_experiences_Description" xml:space="preserve"><value>Disables Consumer Experiences for the user (HKLM).</value></data>
+  <data name="Tweak_disable_consumer_experiences_Reason" xml:space="preserve"><value>Disables pre-installation of consumer apps.</value></data>
+  <data name="Tweak_disable_consumer_experiences_ExpectedEffect" xml:space="preserve"><value>Fewer pre-installed apps.</value></data>
+  <data name="Tweak_disable_consumer_experiences_Risks" xml:space="preserve"><value>None. Applied through the privileged module (UAC).</value></data>
+  <data name="Tweak_disable_bing_search_Title" xml:space="preserve"><value>Disable Bing web results in search</value></data>
+  <data name="Tweak_disable_bing_search_Description" xml:space="preserve"><value>Removes internet results from Start menu search.</value></data>
+  <data name="Tweak_disable_bing_search_Reason" xml:space="preserve"><value>Local search is faster and more private.</value></data>
+  <data name="Tweak_disable_bing_search_ExpectedEffect" xml:space="preserve"><value>Instant local search without network requests.</value></data>
+  <data name="Tweak_disable_bing_search_Risks" xml:space="preserve"><value>Web results in Start search will be gone.</value></data>
+  <data name="Tweak_disable_lock_screen_tips_Title" xml:space="preserve"><value>Disable lock screen tips</value></data>
+  <data name="Tweak_disable_lock_screen_tips_Description" xml:space="preserve"><value>Disables “fun facts” and ads on the lock screen.</value></data>
+  <data name="Tweak_disable_lock_screen_tips_Reason" xml:space="preserve"><value>Lock screen without ads.</value></data>
+  <data name="Tweak_disable_lock_screen_tips_ExpectedEffect" xml:space="preserve"><value>Fewer background requests.</value></data>
+  <data name="Tweak_disable_lock_screen_tips_Risks" xml:space="preserve"><value>None.</value></data>
+  <data name="Tweak_NotFound" xml:space="preserve"><value>Setting &#39;{0}&#39; was not found.</value></data>
+  <data name="Tweak_NoBackup" xml:space="preserve"><value>No saved backup exists for this setting.</value></data>
+  <data name="Tweak_AlreadyReverted" xml:space="preserve"><value>The setting has already been reverted.</value></data>
+  <data name="Tweak_GroupApplied" xml:space="preserve"><value>Settings applied: {0} of {1}.</value></data>
+  <data name="Tweak_GroupAppliedWithSkipped" xml:space="preserve"><value>Settings applied: {0} of {1}; {2} requiring elevation were skipped (apply them separately).</value></data>
+  <data name="Tweak_GroupReverted" xml:space="preserve"><value>Settings reverted: {0} of {1}.</value></data>
+  <data name="Tweak_BackupRequiredFailed" xml:space="preserve"><value>Change was not applied — failed to save a backup: {0}</value></data>
+  <data name="Tweak_VerifiedFalse" xml:space="preserve"><value>The value was written, but verification did not confirm the change.</value></data>
+  <data name="Tweak_AppliedVerified" xml:space="preserve"><value>Applied and verified.</value></data>
+  <data name="Tweak_RevertVerifyFailed" xml:space="preserve"><value>Rollback was written, but verification did not confirm restoration of the original value.</value></data>
+  <data name="Tweak_Reverted" xml:space="preserve"><value>Reverted.</value></data>
+  <data name="Tweak_ElevationFailed" xml:space="preserve"><value>The privileged operation was not performed (the UAC request was declined or the module is unavailable).</value></data>
+  <data name="Tweak_NoRegistryRights" xml:space="preserve"><value>No permission to write to the registry (elevation is required).</value></data>
+  <data name="Tweak_WriteError" xml:space="preserve"><value>Write error: {0}</value></data>
+  <data name="Backup_Saved" xml:space="preserve"><value>Backup saved.</value></data>
+  <data name="Backup_RecordFailed" xml:space="preserve"><value>Failed to save backup: {0}</value></data>
+  <data name="Backup_Reverted" xml:space="preserve"><value>Rollback recorded in history.</value></data>
+  <data name="Backup_RevertFailed" xml:space="preserve"><value>Failed to record rollback: {0}</value></data>
+  <data name="ValueSerializer_UnsupportedType" xml:space="preserve"><value>Unsupported value type for backup: {0}. Supported types are int, long, ulong, string, and null.</value></data>
+  <data name="ValueSerializer_Corrupted" xml:space="preserve"><value>Corrupted value backup: &#39;{0}&#39;.</value></data>
+  <data name="Scan_Stage_Hardware" xml:space="preserve"><value>Collecting hardware information</value></data>
+  <data name="Scan_Stage_Windows" xml:space="preserve"><value>Collecting Windows information</value></data>
+  <data name="Scan_Stage_Autostart" xml:space="preserve"><value>Analyzing startup items</value></data>
+  <data name="Scan_Stage_Tweaks" xml:space="preserve"><value>Analyzing system settings</value></data>
+  <data name="Scan_Stage_Recommendations" xml:space="preserve"><value>Building recommendations</value></data>
+  <data name="Scan_Stage_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="PowerPlan_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="PowerPlan_HighPerformance" xml:space="preserve"><value>High performance</value></data>
+  <data name="PowerPlan_PowerSaver" xml:space="preserve"><value>Power saver</value></data>
+  <data name="PowerPlan_Ultimate" xml:space="preserve"><value>Ultimate performance</value></data>
+  <data name="Rec_CpuMissing_Title" xml:space="preserve"><value>Processor not detected</value></data>
+  <data name="Rec_CpuMissing_Desc" xml:space="preserve"><value>WMI did not return processor data.</value></data>
+  <data name="Rec_CpuMissing_Rec" xml:space="preserve"><value>Check that the WMI service is available.</value></data>
+  <data name="Rec_RamLow_Title" xml:space="preserve"><value>Not enough RAM for modern games</value></data>
+  <data name="Rec_RamLow_Desc" xml:space="preserve"><value>{0:F1} GB installed.</value></data>
+  <data name="Rec_RamLow_Rec" xml:space="preserve"><value>At least 16 GB is recommended for gaming.</value></data>
+  <data name="Rec_RamBorder_Title" xml:space="preserve"><value>RAM is at the low end for gaming</value></data>
+  <data name="Rec_RamBorder_Desc" xml:space="preserve"><value>{0:F1} GB installed.</value></data>
+  <data name="Rec_RamBorder_Rec" xml:space="preserve"><value>Consider upgrading to 16 GB for comfortable gaming.</value></data>
+  <data name="Rec_GpuMissing_Title" xml:space="preserve"><value>Graphics card not detected</value></data>
+  <data name="Rec_GpuMissing_Desc" xml:space="preserve"><value>WMI did not return graphics card data.</value></data>
+  <data name="Rec_GpuMissing_Rec" xml:space="preserve"><value>Check the drivers and the WMI service.</value></data>
+  <data name="Rec_IntegratedGpu_Title" xml:space="preserve"><value>Integrated graphics in use</value></data>
+  <data name="Rec_IntegratedGpu_Desc" xml:space="preserve"><value>Detected graphics: {0}.</value></data>
+  <data name="Rec_IntegratedGpu_Rec" xml:space="preserve"><value>A discrete graphics card is recommended for gaming.</value></data>
+  <data name="Rec_TrimOff_Title" xml:space="preserve"><value>TRIM is disabled</value></data>
+  <data name="Rec_TrimOff_Desc" xml:space="preserve"><value>TRIM is disabled at the system level — this slows down SSDs over time.</value></data>
+  <data name="Rec_TrimOff_Rec" xml:space="preserve"><value>Enable TRIM. Do not disable it for dubious tweaks.</value></data>
+  <data name="Rec_DefenderOff_Title" xml:space="preserve"><value>Windows Defender is disabled</value></data>
+  <data name="Rec_DefenderOff_Desc" xml:space="preserve"><value>Antivirus protection was found to be disabled.</value></data>
+  <data name="Rec_DefenderOff_Rec" xml:space="preserve"><value>Enable Windows Defender. Do not disable protection for performance gains.</value></data>
+  <data name="Rec_GameModeOff_Title" xml:space="preserve"><value>Game Mode is disabled</value></data>
+  <data name="Rec_GameModeOff_Desc" xml:space="preserve"><value>Windows Game Mode is disabled.</value></data>
+  <data name="Rec_GameModeOff_Rec" xml:space="preserve"><value>Enable Game Mode in Windows settings.</value></data>
+  <data name="Rec_HagsOff_Title" xml:space="preserve"><value>HAGS is disabled</value></data>
+  <data name="Rec_HagsOff_Desc" xml:space="preserve"><value>Hardware-accelerated GPU scheduling (HAGS) is disabled.</value></data>
+  <data name="Rec_HagsOff_Rec" xml:space="preserve"><value>HAGS can be enabled; it helps on some systems and not on others. Test it individually.</value></data>
+  <data name="Rec_ManyAutostart_Title" xml:space="preserve"><value>Many startup programs</value></data>
+  <data name="Rec_ManyAutostart_Desc" xml:space="preserve"><value>{0} startup entries detected.</value></data>
+  <data name="Rec_ManyAutostart_Rec" xml:space="preserve"><value>Disable unused programs to speed up startup and reduce background load.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>MEI PC Assistant — PC health report</value></data>
+  <data name="Report_Generated" xml:space="preserve"><value>Generated: {0:yyyy-MM-dd HH:mm:ss}</value></data>
+  <data name="Report_Section_Hardware" xml:space="preserve"><value>Hardware</value></data>
+  <data name="Report_Cpu" xml:space="preserve"><value>CPU: {0}</value></data>
+  <data name="Report_Gpu" xml:space="preserve"><value>GPU: {0} (driver {1})</value></data>
+  <data name="Report_Ram" xml:space="preserve"><value>RAM: {0}</value></data>
+  <data name="Report_Motherboard" xml:space="preserve"><value>Motherboard: {0}</value></data>
+  <data name="Report_Section_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Report_GameMode" xml:space="preserve"><value>Game Mode: {0}</value></data>
+  <data name="Report_Hags" xml:space="preserve"><value>HAGS: {0}</value></data>
+  <data name="Report_Defender" xml:space="preserve"><value>Defender: {0}</value></data>
+  <data name="Report_Trim" xml:space="preserve"><value>TRIM: {0}</value></data>
+  <data name="Report_PowerPlan" xml:space="preserve"><value>Power plan: {0}</value></data>
+  <data name="Report_Section_Findings" xml:space="preserve"><value>Findings</value></data>
+  <data name="Report_NoFindings" xml:space="preserve"><value>No issues found.</value></data>
+  <data name="Report_FindingFormat" xml:space="preserve"><value>- [{0}] {1}: {2} Recommendation: {3}</value></data>
+  <data name="Report_Section_Autostart" xml:space="preserve"><value>Startup</value></data>
+  <data name="Report_AutostartEmpty" xml:space="preserve"><value>Empty.</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>MEI report</value></data>
+  <data name="Report_Bool_Unknown" xml:space="preserve"><value>not determined</value></data>
+  <data name="Report_Bool_Enabled" xml:space="preserve"><value>enabled</value></data>
+  <data name="Report_Bool_Disabled" xml:space="preserve"><value>disabled</value></data>
+  <data name="Unit_GB" xml:space="preserve"><value>GB</value></data>
+</root>

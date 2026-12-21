@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeiPcAssistant.App/MeiPcAssistant.App.csproj" />
+    <Project Path="src/MeiPcAssistant.Core/MeiPcAssistant.Core.csproj" />
+    <Project Path="src/MeiPcAssistant.Elevated/MeiPcAssistant.Elevated.csproj" />
+    <Project Path="src/MeiPcAssistant.Infrastructure/MeiPcAssistant.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeiPcAssistant.Core.Tests/MeiPcAssistant.Core.Tests.csproj" />
+  </Folder>
+</Solution>

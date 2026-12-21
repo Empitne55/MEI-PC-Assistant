@@ -1,0 +1,35 @@
+<UserControl x:Class="MeiPcAssistant.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization">
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Settings_Title}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Settings_Section_General}"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Settings_LanguageLabel}"/>
+                    <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                              DisplayMemberPath="DisplayName" HorizontalAlignment="Left" MinWidth="180" Margin="0,4,0,8"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Settings_VersionLabel}"/>
+                    <TextBlock Text="{Binding Version}" Margin="0,0,0,8"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Settings_DatabaseLabel}"/>
+                    <TextBlock Text="{Binding DatabasePath}" TextTrimming="CharacterEllipsis" Margin="0,0,0,8"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Settings_LogsLabel}"/>
+                    <TextBlock Text="{Binding LogPath}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Settings_Section_Security}"/>
+                    <TextBlock Style="{StaticResource Secondary}"
+                               Text="{loc:Loc Settings_SecurityText1}"/>
+                    <TextBlock Style="{StaticResource Secondary}" Margin="0,8,0,0"
+                               Text="{loc:Loc Settings_SecurityText2}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

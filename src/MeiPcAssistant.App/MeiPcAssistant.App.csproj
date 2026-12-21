@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MeiPcAssistant.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>MeiPcAssistant.App.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MeiPcAssistant.Core\MeiPcAssistant.Core.csproj" />
+    <ProjectReference Include="..\MeiPcAssistant.Infrastructure\MeiPcAssistant.Infrastructure.csproj" />
+    <ProjectReference Include="..\MeiPcAssistant.Elevated\MeiPcAssistant.Elevated.csproj" />
+  </ItemGroup>
+</Project>

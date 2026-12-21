@@ -7,7 +7,7 @@
 Для проверки без графического интерфейса добавлен headless-режим приложения:
 
 ```
-MeiGamingOptimizer.App.exe --self-test-monitoring
+MeiPcAssistant.App.exe --self-test-monitoring
 ```
 
 Он до создания окна запускает `LibreHardwareMonitorService` (обёртка над LibreHardwareMonitorLib 0.9.6), ждёт 4 секунды, снимает снимок всех датчиков и пишет сгруппированный по устройствам отчёт в `monitoring-self-test.log`, затем корректно завершается (процесс выходит сам, утечки/зависания нет).

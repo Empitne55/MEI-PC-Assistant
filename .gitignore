@@ -32,6 +32,7 @@ packages/
 *.db-shm
 mei-data/
 app-data/
+app-reports/
 
 # Логи и сгенерированные артефакты
 *.log

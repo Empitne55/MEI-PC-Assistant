@@ -1,0 +1,85 @@
+using System.ComponentModel;
+using System.Collections.ObjectModel;
+using Microsoft.Extensions.DependencyInjection;
+using MeiPcAssistant.Core.Contracts;
+using MeiPcAssistant.Core.Localization;
+
+namespace MeiPcAssistant.App.ViewModels;
+
+public sealed class NavItem : INotifyPropertyChanged
+{
+    public NavItem(string titleKey, string glyph, ViewModelBase page)
+    {
+        TitleKey = titleKey;
+        Glyph = glyph;
+        Page = page;
+        LocalizationManager.Instance.LanguageChanged += (_, _) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
+    }
+
+    public string TitleKey { get; }
+    public string Glyph { get; }
+    public ViewModelBase Page { get; }
+    public string Title => LocalizationManager.Instance.Get(TitleKey);
+    public event PropertyChangedEventHandler? PropertyChanged;
+}
+
+public sealed class MainViewModel : ViewModelBase
+{
+    private NavItem _selected = null!;
+    private object _currentPage = null!;
+
+    public ObservableCollection<NavItem> NavItems { get; } = new();
+
+    public string FooterVersion =>
+        LocalizationManager.Instance.Format(
+            "Footer_Version",
+            typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.0");
+
+    public object CurrentPage
+    {
+        get => _currentPage;
+        private set => SetProperty(ref _currentPage, value);
+    }
+
+    public NavItem Selected
+    {
+        get => _selected;
+        set
+        {
+            if (SetProperty(ref _selected, value) && value != null)
+                CurrentPage = value.Page;
+        }
+    }
+
+    public MainViewModel(IServiceProvider services)
+    {
+        var scan = services.GetRequiredService<IScanService>();
+        var report = services.GetRequiredService<IReportService>();
+        var db = services.GetRequiredService<IAppDatabase>();
+        var recommendations = services.GetRequiredService<IRecommendationService>();
+        var settings = services.GetRequiredService<ISettingsService>();
+        var tweaks = services.GetRequiredService<ITweakService>();
+        var monitor = services.GetRequiredService<IMonitoringService>();
+        var autostart = services.GetRequiredService<IAutostartService>();
+
+        var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
+        var home = new HomeViewModel(diagnostics, db);
+        home.OpenDiagnostics = () => Selected = NavItems[1];
+
+        NavItems.Add(new NavItem("Nav_Home", "⌂", home));
+        NavItems.Add(new NavItem("Nav_Diagnostics", "▣", diagnostics));
+        NavItems.Add(new NavItem("Nav_Optimization", "⚙", new OptimizationViewModel(tweaks)));
+        NavItems.Add(new NavItem("Nav_Monitoring", "◉", new MonitoringViewModel(monitor)));
+        NavItems.Add(new NavItem("Nav_Autostart", "▶", new AutostartViewModel(autostart)));
+        NavItems.Add(new NavItem("Nav_History", "↺", new HistoryViewModel(db, tweaks)));
+        NavItems.Add(new NavItem("Nav_Settings", "☰", new SettingsViewModel(settings)));
+
+        Selected = NavItems[0];
+    }
+
+    protected override void OnLanguageChanged()
+    {
+        OnPropertyChanged(nameof(FooterVersion));
+    }
+}
