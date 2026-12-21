@@ -1,21 +1,20 @@
 # MEI PC Assistant: заметки для продолжения работы
 
-Дата: 2026-12-21
-Версия: **1.0.1**
+Дата: 2026-12-22
+Версия: **0.1.1**
 
 ## Текущее состояние
 
 - Репозиторий: `Empitne55/MEI-PC-Assistant` (публичный, MIT).
-- Текущий публичный релиз: `v1.0.1`; тег указывает на коммит
-  `b25897ed29c0ac278994befd0de5489e7bbeb129`.
+- Текущий публичный релиз: `v0.1.1` (исправление ошибочной нумерации 1.0.1).
 - Предыдущий публичный релиз: `v0.1.0`.
-- Ветка подготовки релиза 1.0.1: `release/1.0.1`; `main` обновлена.
+- Ветка подготовки исправления: `release/0.1.2`.
 - Локальная резервная копия вне репозитория:
   `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-1.0.1-20261221-204347`.
 - Реализованы: диагностика ПК, мониторинг LibreHardwareMonitor, 17 обратимых
   настроек Windows, автозагрузка, фоновый планировщик, каталог программ,
   обновление приложения через GitHub Releases, темы, RU/EN, установщик Inno Setup.
-- В 1.0.1 добавлен драйверный центр: Windows Update, NVIDIA, AMD, ASUS,
+- В 0.1.1 (ранее ошибочно 1.0.1) добавлен драйверный центр: Windows Update, NVIDIA, AMD, ASUS,
   проверка SHA-256/Authenticode/CAT/HWID, очередь, прогресс, отмена, SQLite-
   история, Markdown-отчёт, UAC-помощник.
 
@@ -66,13 +65,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1 -Configu
 ## Где смотреть детали
 
 - `docs/16-driver-center.md` — драйверный центр и протоколы проверки.
-- `docs/17-release-1.0.1-final-report.md` — итоги QA и релиза 1.0.1.
+- `docs/17-release-0.1.1-final-report.md` — итоги QA и релиза 0.1.1.
 - `docs/14-qa-report.md`, `docs/15-design-system.md` — предыдущие этапы.
 - `docs/12-installer-and-ci.md` — установщик и CI.
 - `docs/10-background-monitoring.md`, `docs/11-app-update-and-integrations.md` —
   планировщик и обновления.
 
-## Идеи следующего этапа (не входит в 1.0.1)
+## Идеи следующего этапа (не входит в 0.1.1)
 
 - Продолжить GPU Tuning: NVIDIA voltage/frequency curve, undervolting с
   проверкой стабильности, профили Stock/Eco/Balanced/Performance (только после
