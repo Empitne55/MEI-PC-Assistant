@@ -278,4 +278,30 @@
   <data name="Rec_DeviceProblem_Title" xml:space="preserve"><value>{0}: problem code {1}</value></data>
   <data name="Rec_DeviceProblem_Desc" xml:space="preserve"><value>Windows reports problem code {0} for device "{1}" (class {2}).</value></data>
   <data name="Rec_DeviceProblem_Rec" xml:space="preserve"><value>Open Device Manager, check the device connection and install an official driver from the PC or device manufacturer if needed.</value></data>
+  <data name="Nav_Drivers" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Drivers_Title" xml:space="preserve"><value>Drivers</value></data>
+  <data name="Drivers_Subtitle" xml:space="preserve"><value>Device inventory based on Plug and Play data and driver update search through Windows Update. No changes are made on this page.</value></data>
+  <data name="Drivers_DevicesSection" xml:space="preserve"><value>Devices and drivers</value></data>
+  <data name="Drivers_RefreshDevices" xml:space="preserve"><value>Refresh devices</value></data>
+  <data name="Drivers_OpenSource" xml:space="preserve"><value>Official page</value></data>
+  <data name="Drivers_DevicesInitial" xml:space="preserve"><value>Device list has not been loaded yet.</value></data>
+  <data name="Drivers_DevicesLoading" xml:space="preserve"><value>Loading devices...</value></data>
+  <data name="Drivers_DevicesEmpty" xml:space="preserve"><value>No devices detected.</value></data>
+  <data name="Drivers_DevicesLoaded" xml:space="preserve"><value>Devices: {0}, with problems: {1}</value></data>
+  <data name="Drivers_DevicesLoadFailed" xml:space="preserve"><value>Could not load the device list: {0}</value></data>
+  <data name="Drivers_OpenLinkFailed" xml:space="preserve"><value>Could not open the link: {0}</value></data>
+  <data name="Drivers_UpdatesSection" xml:space="preserve"><value>Driver updates (Windows Update)</value></data>
+  <data name="Drivers_UpdatesHint" xml:space="preserve"><value>This only checks for available driver updates through Windows Update. Nothing is downloaded or installed automatically. Installation is planned for a later stage.</value></data>
+  <data name="Drivers_CheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Drivers_OpenWindowsUpdate" xml:space="preserve"><value>Open Windows Update</value></data>
+  <data name="Drivers_UpdateStatus_NotChecked" xml:space="preserve"><value>Driver updates have not been checked yet.</value></data>
+  <data name="Drivers_CheckInProgress" xml:space="preserve"><value>Checking Windows Update...</value></data>
+  <data name="Drivers_NoUpdatesFound" xml:space="preserve"><value>No driver updates found in Windows Update.</value></data>
+  <data name="Drivers_UpdatesFound" xml:space="preserve"><value>Found driver updates: {0}</value></data>
+  <data name="Drivers_CheckFailed" xml:space="preserve"><value>Could not check Windows Update: {0}</value></data>
+  <data name="Drivers_CheckedAtFormat" xml:space="preserve"><value>checked at {0:g}</value></data>
+  <data name="Drivers_CandidateSummary" xml:space="preserve"><value>{0} · {1} · {2} · driver date {3} · HWID: {4}</value></data>
+  <data name="Drivers_UnknownValue" xml:space="preserve"><value>unknown</value></data>
+  <data name="Drivers_InstructionsTitle" xml:space="preserve"><value>How installation is planned</value></data>
+  <data name="Drivers_InstructionsText" xml:space="preserve"><value>At this stage the app only shows devices, driver versions and available Windows Update driver updates. Driver installation is not automated yet: it will be added in a later stage only through safe Windows mechanisms or an official manufacturer download page with clear instructions.</value></data>
 </root>

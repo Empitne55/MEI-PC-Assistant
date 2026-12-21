@@ -25,6 +25,9 @@
             <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
                 <views:DiagnosticsPage/>
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DriversViewModel}">
+                <views:DriversPage/>
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:OptimizationViewModel}">
                 <views:OptimizationPage/>
             </DataTemplate>

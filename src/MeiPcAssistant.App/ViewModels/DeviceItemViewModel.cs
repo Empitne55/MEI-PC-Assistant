@@ -1,3 +1,4 @@
+using MeiPcAssistant.Core.Drivers;
 using MeiPcAssistant.Core.Localization;
 using MeiPcAssistant.Core.Models;
 
@@ -8,6 +9,7 @@ public sealed class DeviceItemViewModel
 {
     public DeviceItemViewModel(DeviceInfo device)
     {
+        Device = device;
         var L = LocalizationManager.Instance;
         Name = string.IsNullOrWhiteSpace(device.Name) ? "—" : device.Name;
         CategoryText = L.Get("DeviceCategory_" + device.Category);
@@ -31,8 +33,13 @@ public sealed class DeviceItemViewModel
         HardwareIdText = string.IsNullOrWhiteSpace(device.HardwareId)
             ? ""
             : L.Format("Device_HardwareIdFormat", device.HardwareId);
+
+        var source = OfficialDriverSources.Resolve(device);
+        SourceName = source.Name;
+        SourceUrl = source.Url;
     }
 
+    public DeviceInfo Device { get; }
     public string Name { get; }
     public string CategoryText { get; }
     public string Manufacturer { get; }
@@ -40,4 +47,6 @@ public sealed class DeviceItemViewModel
     public string StateText { get; }
     public string HardwareIdText { get; }
     public bool IsProblem { get; }
+    public string SourceName { get; }
+    public string SourceUrl { get; }
 }

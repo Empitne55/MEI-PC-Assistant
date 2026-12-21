@@ -278,4 +278,30 @@
   <data name="Rec_DeviceProblem_Title" xml:space="preserve"><value>{0}: код проблемы {1}</value></data>
   <data name="Rec_DeviceProblem_Desc" xml:space="preserve"><value>Windows сообщает код проблемы {0} для устройства «{1}» (класс {2}).</value></data>
   <data name="Rec_DeviceProblem_Rec" xml:space="preserve"><value>Откройте Диспетчер устройств, проверьте подключение устройства и при необходимости установите официальный драйвер производителя ПК или устройства.</value></data>
+  <data name="Nav_Drivers" xml:space="preserve"><value>Драйверы</value></data>
+  <data name="Drivers_Title" xml:space="preserve"><value>Драйверы</value></data>
+  <data name="Drivers_Subtitle" xml:space="preserve"><value>Инвентаризация устройств по данным Plug and Play и поиск обновлений драйверов через Windows Update. На этой странице изменения не вносятся.</value></data>
+  <data name="Drivers_DevicesSection" xml:space="preserve"><value>Устройства и драйверы</value></data>
+  <data name="Drivers_RefreshDevices" xml:space="preserve"><value>Обновить устройства</value></data>
+  <data name="Drivers_OpenSource" xml:space="preserve"><value>Официальная страница</value></data>
+  <data name="Drivers_DevicesInitial" xml:space="preserve"><value>Список устройств ещё не загружен.</value></data>
+  <data name="Drivers_DevicesLoading" xml:space="preserve"><value>Загрузка устройств...</value></data>
+  <data name="Drivers_DevicesEmpty" xml:space="preserve"><value>Устройства не обнаружены.</value></data>
+  <data name="Drivers_DevicesLoaded" xml:space="preserve"><value>Устройств: {0}, с проблемами: {1}</value></data>
+  <data name="Drivers_DevicesLoadFailed" xml:space="preserve"><value>Не удалось загрузить список устройств: {0}</value></data>
+  <data name="Drivers_OpenLinkFailed" xml:space="preserve"><value>Не удалось открыть ссылку: {0}</value></data>
+  <data name="Drivers_UpdatesSection" xml:space="preserve"><value>Обновления драйверов (Windows Update)</value></data>
+  <data name="Drivers_UpdatesHint" xml:space="preserve"><value>Здесь выполняется только поиск доступных обновлений драйверов через Windows Update. Ничего не скачивается и не устанавливается автоматически. Установка — отдельный следующий этап.</value></data>
+  <data name="Drivers_CheckUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="Drivers_OpenWindowsUpdate" xml:space="preserve"><value>Открыть Windows Update</value></data>
+  <data name="Drivers_UpdateStatus_NotChecked" xml:space="preserve"><value>Проверка обновлений драйверов ещё не выполнялась.</value></data>
+  <data name="Drivers_CheckInProgress" xml:space="preserve"><value>Проверка Windows Update...</value></data>
+  <data name="Drivers_NoUpdatesFound" xml:space="preserve"><value>В Windows Update не найдено обновлений драйверов.</value></data>
+  <data name="Drivers_UpdatesFound" xml:space="preserve"><value>Найдено обновлений драйверов: {0}</value></data>
+  <data name="Drivers_CheckFailed" xml:space="preserve"><value>Не удалось проверить Windows Update: {0}</value></data>
+  <data name="Drivers_CheckedAtFormat" xml:space="preserve"><value>проверено {0:g}</value></data>
+  <data name="Drivers_CandidateSummary" xml:space="preserve"><value>{0} · {1} · {2} · дата драйвера {3} · HWID: {4}</value></data>
+  <data name="Drivers_UnknownValue" xml:space="preserve"><value>неизвестно</value></data>
+  <data name="Drivers_InstructionsTitle" xml:space="preserve"><value>Как будет выполняться установка</value></data>
+  <data name="Drivers_InstructionsText" xml:space="preserve"><value>На этом этапе приложение только показывает устройства, версии драйверов и доступные обновления драйверов Windows Update. Установка драйверов пока не автоматизирована: она появится на следующем этапе и будет выполняться только штатными и безопасными механизмами Windows или через официальную страницу загрузки производителя с понятной инструкцией.</value></data>
 </root>

@@ -18,6 +18,7 @@ public partial class App : Application
 
     private static bool _selfTest;
     private static bool _selfTestMonitoring;
+    private static bool _selfTestDrivers;
     private static string? _languageArg;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -37,6 +38,12 @@ public partial class App : Application
         if (_selfTestMonitoring)
         {
             RunSelfTestMonitoring();
+            return;
+        }
+
+        if (_selfTestDrivers)
+        {
+            RunSelfTestDrivers(Services);
             return;
         }
 
@@ -64,6 +71,9 @@ public partial class App : Application
                     break;
                 case "--self-test-monitoring":
                     _selfTestMonitoring = true;
+                    break;
+                case "--self-test-drivers":
+                    _selfTestDrivers = true;
                     break;
                 case "--lang" when i + 1 < args.Length:
                     _languageArg = args[++i];
@@ -149,6 +159,45 @@ public partial class App : Application
             exitCode = 1;
             File.WriteAllText(
                 Path.Combine(AppContext.BaseDirectory, "self-test.log"),
+                "FAIL" + Environment.NewLine + ex);
+        }
+        Shutdown(exitCode);
+    }
+
+    /// <summary>Головная проверка драйверов: инвентаризация и поиск обновлений Windows Update.</summary>
+    private void RunSelfTestDrivers(IServiceProvider sp)
+    {
+        var exitCode = 0;
+        try
+        {
+            var inventory = sp.GetRequiredService<IDeviceInventoryService>();
+            var updateService = sp.GetRequiredService<IDriverUpdateService>();
+            var devices = inventory.GetDevicesAsync().GetAwaiter().GetResult();
+            var result = updateService.CheckWindowsUpdateAsync().GetAwaiter().GetResult();
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"devices={devices.Count}");
+            sb.AppendLine($"update_check_succeeded={result.Succeeded}");
+            sb.AppendLine($"updates={result.Updates.Count}");
+            if (!result.Succeeded)
+                sb.AppendLine("error=" + result.Error);
+            foreach (var update in result.Updates)
+            {
+                sb.AppendLine(
+                    $"  - {update.Title} | {update.DriverClass} | {update.Manufacturer} | {update.Model} | " +
+                    $"{update.DriverDate:yyyy-MM-dd} | {update.HardwareIdText}");
+            }
+            File.WriteAllText(
+                Path.Combine(AppContext.BaseDirectory, "drivers-self-test.log"),
+                sb.ToString());
+            if (!result.Succeeded)
+                exitCode = 1;
+        }
+        catch (Exception ex)
+        {
+            exitCode = 1;
+            File.WriteAllText(
+                Path.Combine(AppContext.BaseDirectory, "drivers-self-test.log"),
                 "FAIL" + Environment.NewLine + ex);
         }
         Shutdown(exitCode);

@@ -3,6 +3,7 @@ using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Infrastructure.Autostart;
 using MeiPcAssistant.Infrastructure.Backup;
 using MeiPcAssistant.Infrastructure.Data;
+using MeiPcAssistant.Infrastructure.Drivers;
 using MeiPcAssistant.Infrastructure.Hardware;
 using MeiPcAssistant.Infrastructure.Logging;
 using MeiPcAssistant.Infrastructure.Monitoring;
@@ -35,6 +36,8 @@ public static class MeiServices
         services.AddSingleton<IElevationService, ElevationService>();
         services.AddSingleton<IHardwareInfoService, WmiHardwareInfoService>();
         services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();
+        services.AddSingleton<IDriverUpdateService, WindowsUpdateDriverService>();
+        services.AddSingleton<IExternalLinkService, ExternalLinkService>();
         services.AddSingleton<IWindowsInfoService, WmiWindowsInfoService>();
         services.AddSingleton<IAutostartService, AutostartService>();
         services.AddSingleton<IMonitoringService, LibreHardwareMonitorService>();

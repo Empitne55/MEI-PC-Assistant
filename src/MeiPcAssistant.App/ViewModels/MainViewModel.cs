@@ -62,6 +62,9 @@ public sealed class MainViewModel : ViewModelBase
         var tweaks = services.GetRequiredService<ITweakService>();
         var monitor = services.GetRequiredService<IMonitoringService>();
         var autostart = services.GetRequiredService<IAutostartService>();
+        var deviceInventory = services.GetRequiredService<IDeviceInventoryService>();
+        var driverUpdates = services.GetRequiredService<IDriverUpdateService>();
+        var links = services.GetRequiredService<IExternalLinkService>();
 
         var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
         var home = new HomeViewModel(diagnostics, db);
@@ -69,6 +72,8 @@ public sealed class MainViewModel : ViewModelBase
 
         NavItems.Add(new NavItem("Nav_Home", "⌂", home));
         NavItems.Add(new NavItem("Nav_Diagnostics", "▣", diagnostics));
+        NavItems.Add(new NavItem("Nav_Drivers", "⤓",
+            new DriversViewModel(deviceInventory, driverUpdates, links)));
         NavItems.Add(new NavItem("Nav_Optimization", "⚙", new OptimizationViewModel(tweaks)));
         NavItems.Add(new NavItem("Nav_Monitoring", "◉", new MonitoringViewModel(monitor)));
         NavItems.Add(new NavItem("Nav_Autostart", "▶", new AutostartViewModel(autostart)));
