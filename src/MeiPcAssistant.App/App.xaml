@@ -17,6 +17,7 @@
             <loc:SensorTypeTextConverter x:Key="SensorTypeText"/>
             <loc:AutostartSourceTextConverter x:Key="AutostartSourceText"/>
             <loc:LocalizedFormatConverter x:Key="LocalizedFormat"/>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
 
             <!-- Маппинг ViewModel -> View -->
             <DataTemplate DataType="{x:Type vm:HomeViewModel}">
@@ -27,6 +28,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:DriversViewModel}">
                 <views:DriversPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SoftwareCatalogViewModel}">
+                <views:SoftwareCatalogPage/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:OptimizationViewModel}">
                 <views:OptimizationPage/>

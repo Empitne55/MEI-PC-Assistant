@@ -304,4 +304,55 @@
   <data name="Drivers_UnknownValue" xml:space="preserve"><value>unknown</value></data>
   <data name="Drivers_InstructionsTitle" xml:space="preserve"><value>How installation is planned</value></data>
   <data name="Drivers_InstructionsText" xml:space="preserve"><value>At this stage the app only shows devices, driver versions and available Windows Update driver updates. Driver installation is not automated yet: it will be added in a later stage only through safe Windows mechanisms or an official manufacturer download page with clear instructions.</value></data>
+  <data name="Nav_Catalog" xml:space="preserve"><value>Catalog</value></data>
+  <data name="Software_Title" xml:space="preserve"><value>Software catalog</value></data>
+  <data name="Software_Subtitle" xml:space="preserve"><value>Popular programs with official sources. Select a program, check its details and confirm installation. Size and version are shown only when provided by the source; otherwise they are marked as unknown.</value></data>
+  <data name="Software_CatalogSection" xml:space="preserve"><value>Catalog and filters</value></data>
+  <data name="Software_SearchLabel" xml:space="preserve"><value>Search</value></data>
+  <data name="Software_CategoryLabel" xml:space="preserve"><value>Category</value></data>
+  <data name="Software_Refresh" xml:space="preserve"><value>Refresh catalog</value></data>
+  <data name="Software_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Software_OpenSite" xml:space="preserve"><value>Open website</value></data>
+  <data name="Software_CatalogLoading" xml:space="preserve"><value>Loading catalog...</value></data>
+  <data name="Software_WingetChecking" xml:space="preserve"><value>Checking WinGet availability...</value></data>
+  <data name="Software_ItemsCountFormat" xml:space="preserve"><value>Shown: {0} of {1}</value></data>
+  <data name="Software_CatalogLoadFailed" xml:space="preserve"><value>Could not load the catalog: {0}</value></data>
+  <data name="Software_CatalogRefreshing" xml:space="preserve"><value>Refreshing catalog...</value></data>
+  <data name="Software_CatalogRefreshFailed" xml:space="preserve"><value>Could not update the catalog: {0}. The last valid version is kept.</value></data>
+  <data name="Software_CatalogUnavailable" xml:space="preserve"><value>Catalog is unavailable.</value></data>
+  <data name="Software_CatalogBuiltIn" xml:space="preserve"><value>Built-in catalog, version {0}</value></data>
+  <data name="Software_CatalogCached" xml:space="preserve"><value>Cached catalog, version {0}</value></data>
+  <data name="Software_CatalogRefreshed" xml:space="preserve"><value>Catalog updated, version {0}</value></data>
+  <data name="Software_WingetAvailable" xml:space="preserve"><value>WinGet: {0}</value></data>
+  <data name="Software_WingetUnavailable" xml:space="preserve"><value>WinGet is unavailable: {0}. Only official websites are available.</value></data>
+  <data name="Software_UnknownError" xml:space="preserve"><value>unknown error</value></data>
+  <data name="Software_Installing" xml:space="preserve"><value>Installing: {0}...</value></data>
+  <data name="Software_InstallSuccess" xml:space="preserve"><value>{0}: installation completed and was verified via WinGet.</value></data>
+  <data name="Software_InstallUnverified" xml:space="preserve"><value>{0}: WinGet finished, but installation could not be verified.</value></data>
+  <data name="Software_InstallFailed" xml:space="preserve"><value>{0}: installation failed — {1}</value></data>
+  <data name="Software_LinkFailed" xml:space="preserve"><value>Could not open link: {0}</value></data>
+  <data name="Software_ConfirmTitle" xml:space="preserve"><value>Confirm installation</value></data>
+  <data name="Software_ConfirmInstall" xml:space="preserve"><value>Install "{0}" via WinGet? Package: {1}. MEI PC Assistant does not download files itself and uses the official WinGet source.</value></data>
+  <data name="Software_VersionUnknown" xml:space="preserve"><value>version unknown</value></data>
+  <data name="Software_SizeUnknown" xml:space="preserve"><value>size unknown</value></data>
+  <data name="Software_LicenseUnknown" xml:space="preserve"><value>not specified</value></data>
+  <data name="Software_SizeGBFormat" xml:space="preserve"><value>{0:F2} GB</value></data>
+  <data name="Software_SizeMBFormat" xml:space="preserve"><value>{0:F1} MB</value></data>
+  <data name="Software_SizeKBFormat" xml:space="preserve"><value>{0:F0} KB</value></data>
+  <data name="Software_SizeBytesFormat" xml:space="preserve"><value>{0} B</value></data>
+  <data name="Software_Compat_Win10And11" xml:space="preserve"><value>Windows 10/11</value></data>
+  <data name="Software_Compat_Win10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="Software_Compat_Win11" xml:space="preserve"><value>Windows 11</value></data>
+  <data name="Software_Compat_Unsupported" xml:space="preserve"><value>no declared support</value></data>
+  <data name="Software_Method_Winget" xml:space="preserve"><value>WinGet</value></data>
+  <data name="Software_Method_OfficialLink" xml:space="preserve"><value>official website</value></data>
+  <data name="SoftwareCategory_All" xml:space="preserve"><value>All categories</value></data>
+  <data name="SoftwareCategory_Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="SoftwareCategory_Archives" xml:space="preserve"><value>Archives</value></data>
+  <data name="SoftwareCategory_Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="SoftwareCategory_Multimedia" xml:space="preserve"><value>Multimedia</value></data>
+  <data name="SoftwareCategory_Communication" xml:space="preserve"><value>Communication</value></data>
+  <data name="SoftwareCategory_Office" xml:space="preserve"><value>Office</value></data>
+  <data name="SoftwareCategory_Utilities" xml:space="preserve"><value>Utilities</value></data>
+  <data name="SoftwareCategory_Runtimes" xml:space="preserve"><value>Runtimes</value></data>
 </root>

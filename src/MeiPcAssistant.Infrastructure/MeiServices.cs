@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Infrastructure.Autostart;
 using MeiPcAssistant.Infrastructure.Backup;
+using MeiPcAssistant.Infrastructure.Catalog;
 using MeiPcAssistant.Infrastructure.Data;
 using MeiPcAssistant.Infrastructure.Drivers;
 using MeiPcAssistant.Infrastructure.Hardware;
@@ -38,6 +39,8 @@ public static class MeiServices
         services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();
         services.AddSingleton<IDriverUpdateService, WindowsUpdateDriverService>();
         services.AddSingleton<IExternalLinkService, ExternalLinkService>();
+        services.AddSingleton<ISoftwareCatalogService, SoftwareCatalogService>();
+        services.AddSingleton<ISoftwareInstallService, SoftwareInstallService>();
         services.AddSingleton<IWindowsInfoService, WmiWindowsInfoService>();
         services.AddSingleton<IAutostartService, AutostartService>();
         services.AddSingleton<IMonitoringService, LibreHardwareMonitorService>();

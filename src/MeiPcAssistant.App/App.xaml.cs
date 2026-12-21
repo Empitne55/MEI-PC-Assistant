@@ -19,6 +19,7 @@ public partial class App : Application
     private static bool _selfTest;
     private static bool _selfTestMonitoring;
     private static bool _selfTestDrivers;
+    private static bool _selfTestCatalog;
     private static string? _languageArg;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -44,6 +45,12 @@ public partial class App : Application
         if (_selfTestDrivers)
         {
             RunSelfTestDrivers(Services);
+            return;
+        }
+
+        if (_selfTestCatalog)
+        {
+            RunSelfTestCatalog(Services);
             return;
         }
 
@@ -74,6 +81,9 @@ public partial class App : Application
                     break;
                 case "--self-test-drivers":
                     _selfTestDrivers = true;
+                    break;
+                case "--self-test-catalog":
+                    _selfTestCatalog = true;
                     break;
                 case "--lang" when i + 1 < args.Length:
                     _languageArg = args[++i];
@@ -199,6 +209,42 @@ public partial class App : Application
             File.WriteAllText(
                 Path.Combine(AppContext.BaseDirectory, "drivers-self-test.log"),
                 "FAIL" + Environment.NewLine + ex);
+        }
+        Shutdown(exitCode);
+    }
+
+    /// <summary>Головная проверка каталога программ и доступности WinGet (без установки).</summary>
+    private void RunSelfTestCatalog(IServiceProvider sp)
+    {
+        var logPath = Path.Combine(AppContext.BaseDirectory, "catalog-self-test.log");
+        var exitCode = 0;
+        try
+        {
+            var catalog = sp.GetRequiredService<ISoftwareCatalogService>();
+            var install = sp.GetRequiredService<ISoftwareInstallService>();
+            var snapshot = catalog.LoadAsync().GetAwaiter().GetResult();
+            var winget = install.CheckWingetAsync().GetAwaiter().GetResult();
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"version={snapshot.Version}");
+            sb.AppendLine($"is_built_in={snapshot.IsBuiltIn}");
+            sb.AppendLine($"is_from_cache={snapshot.IsFromCache}");
+            sb.AppendLine($"items={snapshot.Items.Count}");
+            sb.AppendLine($"winget_available={winget.Available}");
+            sb.AppendLine($"winget_version={winget.Version}");
+            if (!string.IsNullOrWhiteSpace(winget.Error))
+                sb.AppendLine("winget_error=" + winget.Error);
+            foreach (var item in snapshot.Items)
+                sb.AppendLine($"  - {item.Id} | {item.PackageId} | {item.InstallMethod} | {item.Version}");
+
+            File.WriteAllText(logPath, sb.ToString());
+            if (snapshot.Items.Count == 0)
+                exitCode = 1;
+        }
+        catch (Exception ex)
+        {
+            exitCode = 1;
+            File.WriteAllText(logPath, "FAIL" + Environment.NewLine + ex);
         }
         Shutdown(exitCode);
     }

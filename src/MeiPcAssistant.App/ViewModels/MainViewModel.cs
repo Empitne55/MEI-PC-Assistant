@@ -65,6 +65,8 @@ public sealed class MainViewModel : ViewModelBase
         var deviceInventory = services.GetRequiredService<IDeviceInventoryService>();
         var driverUpdates = services.GetRequiredService<IDriverUpdateService>();
         var links = services.GetRequiredService<IExternalLinkService>();
+        var catalog = services.GetRequiredService<ISoftwareCatalogService>();
+        var softwareInstall = services.GetRequiredService<ISoftwareInstallService>();
 
         var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
         var home = new HomeViewModel(diagnostics, db);
@@ -74,6 +76,8 @@ public sealed class MainViewModel : ViewModelBase
         NavItems.Add(new NavItem("Nav_Diagnostics", "▣", diagnostics));
         NavItems.Add(new NavItem("Nav_Drivers", "⤓",
             new DriversViewModel(deviceInventory, driverUpdates, links)));
+        NavItems.Add(new NavItem("Nav_Catalog", "▦",
+            new SoftwareCatalogViewModel(catalog, softwareInstall, links)));
         NavItems.Add(new NavItem("Nav_Optimization", "⚙", new OptimizationViewModel(tweaks)));
         NavItems.Add(new NavItem("Nav_Monitoring", "◉", new MonitoringViewModel(monitor)));
         NavItems.Add(new NavItem("Nav_Autostart", "▶", new AutostartViewModel(autostart)));

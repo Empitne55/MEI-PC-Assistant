@@ -1,0 +1,93 @@
+<UserControl x:Class="MeiPcAssistant.App.Views.SoftwareCatalogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization">
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Software_Title}"/>
+            <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Software_Subtitle}"
+                       TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Software_CatalogSection}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="{loc:Loc Software_SearchLabel}" Style="{StaticResource Secondary}"
+                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox Width="240" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 VerticalContentAlignment="Center" Padding="6,4"/>
+                        <TextBlock Text="{loc:Loc Software_CategoryLabel}" Style="{StaticResource Secondary}"
+                                   VerticalAlignment="Center" Margin="14,0,6,0"/>
+                        <ComboBox Width="190" ItemsSource="{Binding Categories}"
+                                  SelectedItem="{Binding SelectedCategory}"
+                                  DisplayMemberPath="Text" VerticalContentAlignment="Center"/>
+                        <Button Content="{loc:Loc Software_Refresh}" Command="{Binding RefreshCommand}"
+                                Style="{StaticResource GhostButton}" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding CatalogStatus}" Style="{StaticResource Secondary}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding WingetStatus}" Style="{StaticResource Secondary}"
+                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding ItemsStatus}" Style="{StaticResource Secondary}"
+                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding InstallStatus}" FontSize="12"
+                               TextWrapping="Wrap" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding IconGlyph}" FontSize="26"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"
+                                               TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding CategoryText}" Style="{StaticResource Secondary}"/>
+                                        <TextBlock Text=" · " Style="{StaticResource Secondary}"/>
+                                        <TextBlock Text="{Binding Developer}" Style="{StaticResource Secondary}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                                               Margin="0,4,8,0"/>
+                                    <WrapPanel Margin="0,4,0,0">
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding VersionText}"
+                                                   Margin="0,0,10,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding SizeText}"
+                                                   Margin="0,0,10,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding CompatibilityText}"
+                                                   Margin="0,0,10,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding InstallMethodText}"
+                                                   Margin="0,0,10,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding LicenseText}"
+                                                   Margin="0,0,0,0"/>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding PackageId}" Style="{StaticResource Secondary}"
+                                               FontSize="11" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Top"
+                                            HorizontalAlignment="Right" Margin="8,0,0,0">
+                                    <Button Content="{loc:Loc Software_Install}"
+                                            Tag="{Binding}" Click="OnInstallClick"
+                                            Visibility="{Binding IsWinget, Converter={StaticResource BoolToVisibility}}"/>
+                                    <Button Content="{loc:Loc Software_OpenSite}"
+                                            Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                            Command="{Binding DataContext.OpenOfficialCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
