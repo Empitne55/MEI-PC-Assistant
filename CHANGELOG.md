@@ -21,9 +21,9 @@
 ### Тесты
 
 - 138 тестов: **131 passed, 7 skipped, 0 failed** (HKCU-тесты пропускаются в
-  песочнице); добавлены проверки Referer для AMD, отклонения HTML-ответа и
-  живая загрузка AMD Chipset Software 8.11.26.148 (82 193 808 байт,
-  Authenticode — `Valid`, издатель Advanced Micro Devices).
+  песочнице); добавлены проверки Referer для AMD и отклонения HTML-ответа.
+  Отдельно выполнена живая загрузка AMD Chipset Software 8.11.26.148
+  (82 193 808 байт, Authenticode — `Valid`, издатель Advanced Micro Devices).
 
 ### Изменено
 

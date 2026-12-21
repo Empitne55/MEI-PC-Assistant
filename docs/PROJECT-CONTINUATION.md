@@ -1,22 +1,28 @@
 # MEI PC Assistant: заметки для продолжения работы
 
 Дата: 2026-12-22
-Версия: **0.1.1**
+Версия: **0.1.2**
 
 ## Текущее состояние
 
 - Репозиторий: `Empitne55/MEI-PC-Assistant` (публичный, MIT).
-- Текущий публичный релиз: `v0.1.1` (исправление ошибочной нумерации 1.0.1).
-- Предыдущий публичный релиз: `v0.1.0`.
-- Ветка подготовки исправления: `release/0.1.2`.
+- Текущий публичный релиз: `v0.1.2` (исправление загрузки AMD, дубля текста ASUS
+  и нумерации 1.0.1 → 0.1.1 → 0.1.2):
+  `https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.2`.
+- Предыдущие публичные релизы: `v0.1.1` и `v0.1.0`.
+- Ветка подготовки исправления: `release/0.1.2` (влита в `main`).
 - Локальная резервная копия вне репозитория:
-  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-1.0.1-20261221-204347`.
+  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.2-20261222-002509`.
+  Старые копии `mei-pc-assistant-1.0.1-20261221-204347` и
+  `mei-pc-assistant-1.0.1-20261221-204740` сохранены без изменений.
 - Реализованы: диагностика ПК, мониторинг LibreHardwareMonitor, 17 обратимых
   настроек Windows, автозагрузка, фоновый планировщик, каталог программ,
   обновление приложения через GitHub Releases, темы, RU/EN, установщик Inno Setup.
 - В 0.1.1 (ранее ошибочно 1.0.1) добавлен драйверный центр: Windows Update, NVIDIA, AMD, ASUS,
   проверка SHA-256/Authenticode/CAT/HWID, очередь, прогресс, отмена, SQLite-
   история, Markdown-отчёт, UAC-помощник.
+- В 0.1.2 исправлены загрузка драйверов AMD (Referer официальной страницы AMD,
+  запрет HTML-ответа) и дубль текста в карточке ASUS.
 
 ## Архитектура
 
@@ -62,16 +68,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1 -Configu
 используется стандартный `dotnet test`. Локально перед коммитом запускать
 `TestRunner` в Debug и Release.
 
+Актуальный результат 0.1.2: Debug/Release — 0 ошибок и 0 предупреждений;
+`TestRunner` — **131 passed, 7 skipped, 0 failed** (138 тестов).
+
 ## Где смотреть детали
 
 - `docs/16-driver-center.md` — драйверный центр и протоколы проверки.
+- `docs/17-release-0.1.2-final-report.md` — итоги QA и релиза 0.1.2.
 - `docs/17-release-0.1.1-final-report.md` — итоги QA и релиза 0.1.1.
 - `docs/14-qa-report.md`, `docs/15-design-system.md` — предыдущие этапы.
 - `docs/12-installer-and-ci.md` — установщик и CI.
 - `docs/10-background-monitoring.md`, `docs/11-app-update-and-integrations.md` —
   планировщик и обновления.
 
-## Идеи следующего этапа (не входит в 0.1.1)
+## Идеи следующего этапа (не входит в 0.1.2)
 
 - Продолжить GPU Tuning: NVIDIA voltage/frequency curve, undervolting с
   проверкой стабильности, профили Stock/Eco/Balanced/Performance (только после

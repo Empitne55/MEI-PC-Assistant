@@ -80,10 +80,20 @@ probe в `artifacts/liveprobe`):
 
 - Ветка: `release/0.1.2`; основной репозиторий:
   `https://github.com/Empitne55/MEI-PC-Assistant`.
-- GitHub Release: `https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.2`.
-- Плановые ассеты: `MEI-PC-Assistant-Setup-0.1.2.exe`, `SHA256SUMS.txt`.
-- Статус проверки публикации и резервной копии фиксируется в
-  `docs/PROJECT-CONTINUATION.md` после загрузки ассетов и их проверки.
+- GitHub Release `v0.1.2` опубликован 2026-12-21 20:24:07 UTC (id 491808423):
+  `https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.2`.
+  Тег указывает на кодовый коммит `957f75d2f825ecb3660d75f483b3333af82f159a`;
+  CI `Build and test` для него — успешно (run 50890491141).
+- Ассеты: `MEI-PC-Assistant-Setup-0.1.2.exe` (54 457 972 байта) и
+  `SHA256SUMS.txt`. Оба файла скачаны с GitHub Releases и сверены: SHA-256
+  установщика совпадает с `87F0F022...CA3FA4D` из `SHA256SUMS.txt` и из
+  локальной сборки.
+- Резервная копия вне репозитория:
+  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.2-20261222-002509`
+  (исходники, git bundle, установщик, SHA-256 и этот отчёт).
+- Заключительный коммит с этим отчётом и обновлённым
+  `docs/PROJECT-CONTINUATION.md` запушен в `main`; тег `v0.1.2` остаётся на
+  кодовом коммите релиза.
 
 ## Ограничения
 
