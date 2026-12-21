@@ -1,0 +1,39 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Ll]ogs/
+*.user
+*.suo
+*.cache
+artifacts/
+publish/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+*.ncrunch*
+_ReSharper*/
+
+# NuGet
+*.nupkg
+*.snupkg
+!**/*.nuspec
+packages/
+
+# Local app data (не коммитим локальную БД/логи)
+*.db
+*.db-wal
+*.db-shm
+mei-data/
+app-data/
+
+# Логи и сгенерированные артефакты
+*.log
+crash-logs/
+self-test-report.md

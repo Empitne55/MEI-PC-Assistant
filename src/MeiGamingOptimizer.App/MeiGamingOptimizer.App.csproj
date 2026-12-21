@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MeiGamingOptimizer.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>MeiGamingOptimizer.App.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MeiGamingOptimizer.Core\MeiGamingOptimizer.Core.csproj" />
+    <ProjectReference Include="..\MeiGamingOptimizer.Infrastructure\MeiGamingOptimizer.Infrastructure.csproj" />
+    <ProjectReference Include="..\MeiGamingOptimizer.Elevated\MeiGamingOptimizer.Elevated.csproj" />
+  </ItemGroup>
+</Project>
