@@ -40,12 +40,8 @@
 
 - `dotnet clean` + `dotnet build -c Release --no-incremental`: **0 ошибок, 0 предупреждений**.
 - Debug-сборка после правок: **0 ошибок, 0 предупреждений**.
-- `tools/TestRunner` (Release): **PASSED: 78, FAILED: 0, SKIPPED: 6** (всего 84 теста).
-- Пропущены только 6 тестов `RegistryTweakServiceTests`, которые пишут в изолированный HKCU-ключ:
-  `Apply_records_backup_and_writes_value`, `Apply_backup_failure_prevents_write`,
-  `Revert_restores_original_value`, `Revert_deletes_value_when_it_did_not_exist`,
-  `Revert_reports_history_failure_after_restore`, `Revert_rejects_corrupted_backup_before_writing`.
-  Причина: `UnauthorizedAccessException` при доступе к `HKEY_CURRENT_USER\Software\MeiPcAssistant\Tests\<guid>` из dotnet-процесса в песочнице DSH. Пропуски не считаются успешными; раннер печатает их отдельным счётчиком и именами.
+- `tools/TestRunner` (Release, финальная проверка): **PASSED: 84, FAILED: 0, SKIPPED: 0** (всего 84 теста).
+- Шесть тестов `RegistryTweakServiceTests` ранее пропускались в песочнице DSH. После запуска на обычном Windows-аккаунте они выявили дефекты тестового кода (`Registry.GetValue("HKCU\\...")` и порядок подготовки corrupted-backup теста); тесты исправлены, теперь все 84 теста выполняются и проходят. Раннер по-прежнему раздельно выводит PASSED/FAILED/SKIPPED и не считает пропуск успехом.
 
 ### Функциональные проверки
 
@@ -60,17 +56,25 @@
 
 - Inno Setup 6.7.3; сборка `installer/build.ps1 -Configuration Release` успешна.
 - Артефакт: `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe`
-  - размер: **53 715 384 байта**
-  - SHA-256: **2BD5200FD8E01B85C160D0655B0ED2089363DB6BAD83C68770AF2A14E1265A50**
+  - размер: **54 033 191 байт**
+  - SHA-256: **BDFA659934D7F785BBD69FE54F20272153C6B5EE3D14448C1F1FF586D1754B20**
 - Оригинальный установщик сохранён в `artifacts/installer-original/` и не перезаписывался; его SHA-256 остаётся `CA3B02DB7E43FFA5CB076EA5B898CFB2217E6697D786F639C1FDA22755EAC15D`.
 - **Найденная и исправленная проблема Low integrity:** при запуске установщика из workspace DSH возникала ошибка `Невозможно создать папку "...\Temp\is-*.tmp". Ошибка 5: Отказано в доступе.`. Причина: файлы workspace наследуют Low mandatory integrity level (4096), и Windows запускает их с Low IL; такой процесс не может создавать каталоги в Medium `%TEMP%` (8192). Минимальный тестовый Inno Setup installer в workspace воспроизводил ту же ошибку, а его копия в `%TEMP%` устанавливалась успешно. Исправление: `installer/build.ps1` после сборки выполняет `icacls <installer> /setintegritylevel Medium`. Проверено, что WMI-запуск установщика из workspace после этого открывает интерактивный мастер (окно «Выберите язык установки») без Error 5.
-- **Runtime-проверка после исправления:**
-  - тихая установка EN `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=english`: 280 файлов, нет `.pdb` и `is-*.tmp`, созданы ярлыки Пуск и uninstall-ключ, `InstallerLanguage=en`, `Inno Setup: Language=english`;
-  - повторная установка поверх существующей — успешно (280 файлов);
-  - тихая установка RU `/LANG=russian`: 280 файлов, `InstallerLanguage=ru`, `Inno Setup: Language=russian`, uninstall-ключ и ярлыки созданы;
-  - удаление после создания временных `HKCU\...\Run\MeiPcAssistant`, `HKCU\...\Run\MeiPcAssistant-BackgroundCheck`, задачи `MeiPcAssistant-BackgroundCheck` и запуска приложения `--tray`: install-dir удалён, процессы приложения остановлены, Run-значения и задача удалены, uninstall-ключ и папка Пуск удалены, пустой `HKCU\Software\MeiPcAssistant` удалён (исправлено флагом `uninsdeletekeyifempty`), пользовательские `settings.json`, `mei.db` и тестовый marker сохранены;
-  - интерактивный мастер после исправления открывает окно выбора языка (проверено, затем закрыт без установки).
-- Не проверялось интерактивное прохождение всех страниц мастера мышью (проверены окно выбора языка и тихие сценарии установки/удаления).
+- **Runtime-проверка финальной сборки (EN и RU):**
+  - тихая установка EN: 298 файлов, `.pdb` отсутствуют, `DisplayName=MEI PC Assistant`, `Version=0.1.0`, `Inno Setup: Language=english`, `InstallerLanguage=en`; созданы ярлыки меню Пуск и рабочего стола;
+  - тихая установка RU: 298 файлов, `.pdb` отсутствуют, `Inno Setup: Language=russian`, `InstallerLanguage=ru`; созданы ярлыки меню Пуск и рабочего стола;
+  - `.lnk` рабочего стола указывает на `MeiPcAssistant.App.exe` и использует встроенную иконку приложения (проверено через `IconLocation` и извлечение иконки из установленного exe);
+  - удаление EN и RU: install-dir, uninstall-ключ, ярлык рабочего стола и папка Пуск удалены; пользовательские `settings.json`, `mei.db` и marker в EN-проверке не изменились. Пустой `HKCU\Software\MeiPcAssistant` остался только из-за пустого подключа `Tests`, созданного тестами, а не установщиком;
+  - сценарии с задачей `MeiPcAssistant-BackgroundCheck`, Run-значениями и переустановкой поверх существующей проверялись ранее на сборке после Low-integrity fix (280 файлов, без ярлыка рабочего стола по умолчанию); логика очистки установщика при этом не менялась;
+  - интерактивный мастер открывал окно выбора языка без Error 5 после Low-integrity fix; на финальной пересборке интерактивный мастер не перепроверялся, тихие сценарии проверены.
+
+### Дополнение после замечаний пользователя: читаемость UI и иконки
+
+- Причина невидимого текста в выпадающих списках: в `Themes/Styles.xaml` не было стилей `ComboBox`/`ComboBoxItem`/`TextBox`, поэтому WPF использовал системный светлый фон с унаследованным светлым `Foreground` из тёмной темы. Добавлены тёмные шаблоны; у `Secondary` восстановлена иерархия через `BasedOn` implicit `TextBlock`, поэтому длинные подписи переносятся.
+- Добавлены `src/MeiPcAssistant.App/Assets/app.ico` и `tray.ico` (из фирменного логотипа): `ApplicationIcon` и WPF `Resource` в `MeiPcAssistant.App.csproj`, `Icon` окна, загрузка tray-иконки из pack URI с fallback, `SetupIconFile`/`UninstallDisplayIcon` и иконки ярлыков в `installer/MeiPcAssistant.iss`. Ярлык рабочего стола теперь отмечен по умолчанию.
+- UI Automation (RU): разделы Settings и Automatic scanning, ComboBox языка и расписания открываются, все пункты читаемы; скриншоты `artifacts/qa-ui-settings-open.png`, `qa-ui-background-open.png`, `qa-ui-settings-english.png` (артефакты вне git). Переключение языка через UI доводит навигацию до EN;
+- Проверка после доработки: Release **0 ошибок / 0 предупреждений**, `tools/TestRunner` — **PASSED 84, FAILED 0, SKIPPED 0** (исправлены 6 тестов `RegistryTweakServiceTests`, которые раньше не запускались в песочнице), установщик пересобран: **54 033 191 байт, SHA-256 `BDFA659934D7F785BBD69FE54F20272153C6B5EE3D14448C1F1FF586D1754B20`**;
+- Проверено: EN/RU тихая установка и удаление, ярлыки Пуск/рабочий стол, встроенная иконка exe, сохранение пользовательских данных; tray-процесс запускается и остаётся жив, обе иконки подтверждены в `.g.resources` (прямой поиск иконки в скрытой области трея через UIA не дал результата — не считается доказательством).
 
 ## Безопасность и Git
 
@@ -87,7 +91,7 @@
 - Windows 10 физически не тестировалась; поддержка заявлена на уровне совместимых API;
 - системный Windows toast не подключён (используется собственное уведомление + трей-баллон);
 - приложение не создаёт системную точку восстановления Windows: используется собственная система бэкапов и отката (описано в `docs/09-windows-optimization.md`);
-- 6 тестов записи HKCU пропускаются в песочнице; их выполнение нужно перепроверить на обычном Windows 11 вне DSH;
+- 6 тестов записи HKCU ранее пропускались в песочнице; после исправления тестового кода все 84 теста выполнены и прошли на обычном Windows 11 вне DSH;
 - GitHub Actions и подпись установщика Authenticode не запускались/не настроены;
 - `winget` и Windows Update COM из дочерних процессов в песочнице недоступны, поэтому реальная проверка обновлений драйверов/установки программ ограничена.
 
@@ -104,6 +108,8 @@
 - `src/MeiPcAssistant.App/ViewModels/Commands.cs`
 - `src/MeiPcAssistant.Core/Resources/Strings.resx`
 - `src/MeiPcAssistant.Core/Resources/Strings.ru.resx`
+- `src/MeiPcAssistant.App/Assets/app.ico`, `src/MeiPcAssistant.App/Assets/tray.ico` (новые)
+- `src/MeiPcAssistant.App/Themes/Styles.xaml`, `src/MeiPcAssistant.App/MainWindow.xaml`, `src/MeiPcAssistant.App/TrayIconService.cs`, `src/MeiPcAssistant.App/MeiPcAssistant.App.csproj`
 - `tests/MeiPcAssistant.Core.Tests/RegistryTweakServiceTests.cs`
 - `tests/MeiPcAssistant.Core.Tests/SqliteAppDatabaseTests.cs` (новый)
 - `README.md`, `README.en.md`, `docs/14-qa-report.md`

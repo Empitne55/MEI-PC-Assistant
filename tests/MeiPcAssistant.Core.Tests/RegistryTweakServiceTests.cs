@@ -33,7 +33,7 @@ public class RegistryTweakServiceTests
             Assert.True(r.Success);
             Assert.Equal(1, backup.Count);
             Assert.Equal("tweak:value", backup.LastRecord!.ChangeKey);
-            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(1, (int)ReadTestValue("value")!);
         }
         finally
         {
@@ -56,7 +56,7 @@ public class RegistryTweakServiceTests
             Assert.False(r.Success);
             Assert.Contains("Не удалось сохранить резервную копию", r.Message ?? "");
             Assert.Equal(0, backup.Count);
-            Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
+            Assert.Null(ReadTestValue("value"));
         }
         finally
         {
@@ -78,11 +78,11 @@ public class RegistryTweakServiceTests
             var svc = NewService(backup, 1);
 
             Assert.True((await svc.ApplyAsync("value")).Success);
-            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(1, (int)ReadTestValue("value")!);
 
             var r = await svc.RevertAsync("value");
             Assert.True(r.Success);
-            Assert.Equal(5, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(5, (int)ReadTestValue("value")!);
         }
         finally
         {
@@ -101,11 +101,11 @@ public class RegistryTweakServiceTests
             var svc = NewService(backup, 1);
 
             Assert.True((await svc.ApplyAsync("value")).Success);
-            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(1, (int)ReadTestValue("value")!);
 
             var r = await svc.RevertAsync("value");
             Assert.True(r.Success);
-            Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
+            Assert.Null(ReadTestValue("value"));
         }
         finally
         {
@@ -185,7 +185,7 @@ public class RegistryTweakServiceTests
 
             Assert.False(r.Success);
             Assert.Contains("запись в историю", r.Message ?? "");
-            Assert.Equal(5, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(5, (int)ReadTestValue("value")!);
         }
         finally
         {
@@ -215,14 +215,14 @@ public class RegistryTweakServiceTests
             CleanKey();
             var backup = new FakeBackupService();
             var svc = NewService(backup, 1);
-            Assert.True((await svc.ApplyAsync("value")).Success);
             backup.OverrideOriginalValue = "garbage";
+            Assert.True((await svc.ApplyAsync("value")).Success);
 
             var r = await svc.RevertAsync("value");
 
             Assert.False(r.Success);
             Assert.Contains("резервное значение повреждено", r.Message ?? "");
-            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.Equal(1, (int)ReadTestValue("value")!);
         }
         finally
         {
@@ -258,6 +258,12 @@ public class RegistryTweakServiceTests
         {
             return ex.GetType().Name + ": " + ex.Message;
         }
+    }
+
+    private static object? ReadTestValue(string name)
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(TestPath, writable: false);
+        return key?.GetValue(name);
     }
 
     private static void CleanKey()

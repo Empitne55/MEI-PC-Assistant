@@ -7,6 +7,7 @@ namespace MeiPcAssistant.App;
 public sealed class TrayIconService : IDisposable
 {
     private readonly NotifyIcon _icon;
+    private readonly System.Drawing.Icon _trayIcon;
     private readonly ToolStripMenuItem _open;
     private readonly ToolStripMenuItem _checkDrivers;
     private readonly ToolStripMenuItem _recentUpdates;
@@ -53,9 +54,10 @@ public sealed class TrayIconService : IDisposable
             _exit
         });
 
+        _trayIcon = LoadTrayIcon();
         _icon = new NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application,
+            Icon = _trayIcon,
             Text = "MEI PC Assistant",
             Visible = true,
             ContextMenuStrip = menu
@@ -64,6 +66,26 @@ public sealed class TrayIconService : IDisposable
 
         UpdateTexts();
         LocalizationManager.Instance.LanguageChanged += OnLanguageChanged;
+    }
+
+    private static System.Drawing.Icon LoadTrayIcon()
+    {
+        try
+        {
+            var resource = System.Windows.Application.GetResourceStream(
+                new Uri("pack://application:,,,/Assets/tray.ico", UriKind.Absolute));
+            if (resource?.Stream is { } stream)
+            {
+                using (stream)
+                    return new System.Drawing.Icon(stream);
+            }
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Warning(ex, "Tray icon resource could not be loaded; using the default icon");
+        }
+
+        return (System.Drawing.Icon)System.Drawing.SystemIcons.Application.Clone();
     }
 
     public void SetPaused(bool paused)
@@ -96,5 +118,6 @@ public sealed class TrayIconService : IDisposable
         LocalizationManager.Instance.LanguageChanged -= OnLanguageChanged;
         _icon.Visible = false;
         _icon.Dispose();
+        _trayIcon.Dispose();
     }
 }

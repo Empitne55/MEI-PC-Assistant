@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
         Title="MEI PC Assistant"
+        Icon="/Assets/app.ico"
         Height="760" Width="1180"
         MinHeight="600" MinWidth="960"
         WindowStartupLocation="CenterScreen">
