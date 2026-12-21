@@ -107,10 +107,33 @@ ASUS: Available candidates: 2.
 
 ## Публикация
 
-Планируемый релиз: GitHub Release **v1.0.1** репозитория
-`Empitne55/MEI-PC-Assistant` с вложением установщика и `SHA256SUMS.txt`.
-Фактические ссылки, результат отправки в `main`, проверка скачивания asset и
-путь локальной резервной копии фиксируются в разделе ниже при публикации.
+Релиз опубликован 2026-12-21:
+
+- GitHub Release: https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v1.0.1
+- Название: **MEI PC Assistant 1.0.1**.
+- Тег `v1.0.1` указывает на коммит `b25897ed29c0ac278994befd0de5489e7bbeb129`.
+- Ветка `main` обновлена до того же коммита через `git push origin HEAD:main`.
+- GitHub Actions «Build and test» для коммита `b25897e`:
+  https://github.com/Empitne55/MEI-PC-Assistant/actions/runs/50849036733 — **success**.
+- Вложения релиза:
+  - `MEI-PC-Assistant-Setup-1.0.1.exe` (54 449 538 байт);
+  - `SHA256SUMS.txt` (100 байт).
+- Оба вложения скачаны заново после публикации; SHA-256 установщика совпал с
+  `9D61EFD66F07D2E23F6BC85549DC9EC0DAE9CAC166228C3BCFB524777339CC44`.
+- Примечания релиза содержат описание изменений, контрольную сумму, инструкцию
+  установки и ограничения.
+
+Локальная резервная копия проекта вне git-репозитория:
+
+`C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-1.0.1-20261221-204347`
+
+В ней: установщик 1.0.1, `SHA256SUMS.txt`, `mei-pc-assistant-1.0.1-source.zip`,
+git bundle всех веток `mei-pc-assistant-1.0.1.bundle`, `BACKUP-INFO.txt` и копия
+настоящего отчёта. Старые резервные копии не перезаписывались.
+
+После публикации отчёт дополнен коммитом, который отправлен в `main`; релизный
+тег остаётся на проверенном коммите `b25897e`, а итоговый отчёт доступен в
+актуальном `main`.
 
 ## Ссылки
 
