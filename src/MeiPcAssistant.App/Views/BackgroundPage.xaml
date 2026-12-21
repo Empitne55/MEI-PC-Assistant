@@ -1,0 +1,53 @@
+<UserControl x:Class="MeiPcAssistant.App.Views.BackgroundPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization">
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Background_Title}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Background_Section}"/>
+                    <CheckBox Content="{loc:Loc Background_Enable}" IsChecked="{Binding AutoMonitoringEnabled}" Margin="0,4"/>
+                    <CheckBox Content="{loc:Loc Background_Pause}" IsChecked="{Binding PauseMonitoring}" Margin="0,4"/>
+
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Schedule_ModeLabel}" Margin="0,10,0,2"/>
+                    <ComboBox ItemsSource="{Binding ScheduleModes}"
+                              SelectedItem="{Binding SelectedScheduleMode}"
+                              DisplayMemberPath="DisplayName"
+                              HorizontalAlignment="Left" MinWidth="240"/>
+
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Schedule_StartTimeLabel}" Margin="0,10,0,2"/>
+                    <TextBox Text="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}"
+                             HorizontalAlignment="Left" Width="110"/>
+
+                    <StackPanel Visibility="{Binding ShowWindow, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Schedule_EndTimeLabel}" Margin="0,10,0,2"/>
+                        <TextBox Text="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}"
+                                 HorizontalAlignment="Left" Width="110"/>
+                    </StackPanel>
+
+                    <WrapPanel Visibility="{Binding ShowDays, Converter={StaticResource BoolToVisibility}}" Margin="0,10,0,0">
+                        <CheckBox Content="{loc:Loc Day_Monday}" IsChecked="{Binding Monday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Tuesday}" IsChecked="{Binding Tuesday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Wednesday}" IsChecked="{Binding Wednesday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Thursday}" IsChecked="{Binding Thursday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Friday}" IsChecked="{Binding Friday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Saturday}" IsChecked="{Binding Saturday}" Margin="0,0,12,4"/>
+                        <CheckBox Content="{loc:Loc Day_Sunday}" IsChecked="{Binding Sunday}" Margin="0,0,12,4"/>
+                    </WrapPanel>
+
+                    <CheckBox Content="{loc:Loc Background_RunOnLogon}" IsChecked="{Binding RunCheckOnLogon}" Margin="0,12,0,4"/>
+                    <CheckBox Content="{loc:Loc Background_AutoStart}" IsChecked="{Binding AutoStartWithWindows}" Margin="0,4"/>
+                    <CheckBox Content="{loc:Loc Background_CloseToTray}" IsChecked="{Binding CloseToTray}" Margin="0,4"/>
+
+                    <Button Content="{loc:Loc Background_Apply}" Command="{Binding ApplyCommand}"
+                            HorizontalAlignment="Left" Margin="0,14,0,6"/>
+                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Background_Hint}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

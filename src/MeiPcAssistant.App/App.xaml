@@ -4,7 +4,7 @@
              xmlns:vm="clr-namespace:MeiPcAssistant.App.ViewModels"
              xmlns:views="clr-namespace:MeiPcAssistant.App.Views"
              xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
-             ShutdownMode="OnMainWindowClose">
+             ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -28,6 +28,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:DriversViewModel}">
                 <views:DriversPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:BackgroundViewModel}">
+                <views:BackgroundPage/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SoftwareCatalogViewModel}">
                 <views:SoftwareCatalogPage/>

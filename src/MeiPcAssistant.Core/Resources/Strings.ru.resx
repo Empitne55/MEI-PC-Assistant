@@ -417,4 +417,61 @@
   <data name="Opt_ManualOptionalComponents" xml:space="preserve"><value>Дополнительные компоненты Windows управляются в «Включение или отключение компонентов Windows»; приложение не удаляет системные компоненты.</value></data>
   <data name="Opt_ManualRestore" xml:space="preserve"><value>Автоматические настройки защищены резервными копиями. Точки восстановления Windows управляются отдельно средствами Windows.</value></data>
   <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve"><value>Применено настроек: {0} из {1}; пропущено: {2} (неприменимы или требуют прав администратора).</value></data>
+  <data name="Nav_Background" xml:space="preserve"><value>Автосканирование</value></data>
+  <data name="Background_Title" xml:space="preserve"><value>Автоматическое сканирование</value></data>
+  <data name="Background_Section" xml:space="preserve"><value>Фоновый мониторинг и трей</value></data>
+  <data name="Background_Enable" xml:space="preserve"><value>Включить автоматическую проверку обновлений драйверов</value></data>
+  <data name="Background_Pause" xml:space="preserve"><value>Приостановить мониторинг</value></data>
+  <data name="Background_RunOnLogon" xml:space="preserve"><value>Также проверять драйверы при входе в Windows</value></data>
+  <data name="Background_AutoStart" xml:space="preserve"><value>Запускать MEI PC Assistant вместе с Windows (трей)</value></data>
+  <data name="Background_CloseToTray" xml:space="preserve"><value>Кнопка закрытия сворачивает окно в трей</value></data>
+  <data name="Background_Apply" xml:space="preserve"><value>Сохранить и применить</value></data>
+  <data name="Background_Hint" xml:space="preserve"><value>Если включено, планировщик задач Windows запускает MEI PC Assistant в фоне. Постоянная служба Windows не используется. Мониторинг можно приостановить в любой момент.</value></data>
+  <data name="Schedule_ModeLabel" xml:space="preserve"><value>Режим проверки</value></data>
+  <data name="Schedule_Mode_Off" xml:space="preserve"><value>Отключено</value></data>
+  <data name="Schedule_Mode_Daily" xml:space="preserve"><value>Ежедневно</value></data>
+  <data name="Schedule_Mode_1h" xml:space="preserve"><value>Каждый час</value></data>
+  <data name="Schedule_Mode_3h" xml:space="preserve"><value>Каждые 3 часа</value></data>
+  <data name="Schedule_Mode_6h" xml:space="preserve"><value>Каждые 6 часов</value></data>
+  <data name="Schedule_Mode_12h" xml:space="preserve"><value>Каждые 12 часов</value></data>
+  <data name="Schedule_Mode_Custom" xml:space="preserve"><value>Выбранные дни недели</value></data>
+  <data name="Schedule_StartTimeLabel" xml:space="preserve"><value>Время начала (ЧЧ:мм)</value></data>
+  <data name="Schedule_EndTimeLabel" xml:space="preserve"><value>Время окончания (ЧЧ:мм)</value></data>
+  <data name="Schedule_Applying" xml:space="preserve"><value>Применение расписания…</value></data>
+  <data name="Schedule_Applied" xml:space="preserve"><value>Расписание и параметры автозапуска сохранены</value></data>
+  <data name="Schedule_ErrorTime" xml:space="preserve"><value>Укажите время в формате ЧЧ:мм, например 14:30.</value></data>
+  <data name="Schedule_ErrorDays" xml:space="preserve"><value>Выберите хотя бы один день недели для расписания.</value></data>
+  <data name="Schedule_ErrorScheduler" xml:space="preserve"><value>Не удалось обновить планировщик задач: {0}</value></data>
+  <data name="Schedule_ErrorStartup" xml:space="preserve"><value>Не удалось обновить автозагрузку: {0}</value></data>
+  <data name="Day_Monday" xml:space="preserve"><value>Пн</value></data>
+  <data name="Day_Tuesday" xml:space="preserve"><value>Вт</value></data>
+  <data name="Day_Wednesday" xml:space="preserve"><value>Ср</value></data>
+  <data name="Day_Thursday" xml:space="preserve"><value>Чт</value></data>
+  <data name="Day_Friday" xml:space="preserve"><value>Пт</value></data>
+  <data name="Day_Saturday" xml:space="preserve"><value>Сб</value></data>
+  <data name="Day_Sunday" xml:space="preserve"><value>Вс</value></data>
+  <data name="Notify_Title" xml:space="preserve"><value>Найдены обновления драйверов</value></data>
+  <data name="Notify_Message" xml:space="preserve"><value>Доступны новые обновления драйверов: {0}. Просмотрите их в центре драйверов. Автоматическая установка не выполняется.</value></data>
+  <data name="Notify_View" xml:space="preserve"><value>Посмотреть</value></data>
+  <data name="Notify_Install" xml:space="preserve"><value>Установить</value></data>
+  <data name="Notify_Remind" xml:space="preserve"><value>Напомнить позже</value></data>
+  <data name="Notify_Ignore" xml:space="preserve"><value>Игнорировать</value></data>
+  <data name="Notify_Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Открыть</value></data>
+  <data name="Tray_CheckDrivers" xml:space="preserve"><value>Проверить драйверы</value></data>
+  <data name="Tray_RecentUpdates" xml:space="preserve"><value>Последние обновления</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Tray_Pause" xml:space="preserve"><value>Приостановить мониторинг</value></data>
+  <data name="Tray_Resume" xml:space="preserve"><value>Возобновить мониторинг</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Выход</value></data>
+  <data name="Tray_Title" xml:space="preserve"><value>MEI PC Assistant</value></data>
+  <data name="Tray_MinimizedText" xml:space="preserve"><value>Приложение продолжает работать в трее. Нажмите правой кнопкой на значок, чтобы открыть настройки или выйти.</value></data>
+  <data name="Tray_PausedText" xml:space="preserve"><value>Автоматический мониторинг приостановлен.</value></data>
+  <data name="Tray_ResumedText" xml:space="preserve"><value>Автоматический мониторинг возобновлён.</value></data>
+  <data name="Recent_Title" xml:space="preserve"><value>Последняя проверка обновлений</value></data>
+  <data name="Recent_NoData" xml:space="preserve"><value>Фоновая проверка ещё не выполнялась.</value></data>
+  <data name="Recent_StatusOk" xml:space="preserve"><value>выполнено</value></data>
+  <data name="Recent_StatusFailed" xml:space="preserve"><value>ошибка</value></data>
+  <data name="Recent_Body" xml:space="preserve"><value>Последняя проверка: {0:g}</value></data>
+  <data name="Recent_BodyFull" xml:space="preserve"><value>Последняя проверка: {0:g}; найдено обновлений: {1}; результат: {2}</value></data>
 </root>

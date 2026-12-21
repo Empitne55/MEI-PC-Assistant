@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Infrastructure.Autostart;
+using MeiPcAssistant.Infrastructure.Background;
 using MeiPcAssistant.Infrastructure.Backup;
 using MeiPcAssistant.Infrastructure.Catalog;
 using MeiPcAssistant.Infrastructure.Data;
@@ -12,6 +13,7 @@ using MeiPcAssistant.Infrastructure.Optimization;
 using MeiPcAssistant.Infrastructure.Recommendations;
 using MeiPcAssistant.Infrastructure.Reports;
 using MeiPcAssistant.Infrastructure.Scanning;
+using MeiPcAssistant.Infrastructure.Scheduling;
 using MeiPcAssistant.Infrastructure.Settings;
 using MeiPcAssistant.Infrastructure.Windows;
 
@@ -34,6 +36,9 @@ public static class MeiServices
 
         services.AddSingleton<IBackupService, BackupService>();
         services.AddSingleton<ISettingsService, JsonSettingsService>();
+        services.AddSingleton<ISchedulerService, SchedulerService>();
+        services.AddSingleton<IStartupRegistrationService, StartupRegistrationService>();
+        services.AddSingleton<IBackgroundCheckService, BackgroundCheckService>();
         services.AddSingleton<IElevationService, ElevationService>();
         services.AddSingleton<IHardwareInfoService, WmiHardwareInfoService>();
         services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();

@@ -3,10 +3,17 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>MeiPcAssistant.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>MeiPcAssistant.App.App</StartupObject>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Windows Forms используется только для значка трея; глобальные using WinForms отключаем,
+         чтобы не конфликтовали Application/UserControl/MessageBox и другие типы WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MeiPcAssistant.Core\MeiPcAssistant.Core.csproj" />
     <ProjectReference Include="..\MeiPcAssistant.Infrastructure\MeiPcAssistant.Infrastructure.csproj" />

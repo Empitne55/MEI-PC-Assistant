@@ -22,6 +22,7 @@ public sealed class NavItem : INotifyPropertyChanged
     public ViewModelBase Page { get; }
     public string Title => LocalizationManager.Instance.Get(TitleKey);
     public event PropertyChangedEventHandler? PropertyChanged;
+    public override string ToString() => Title;
 }
 
 public sealed class MainViewModel : ViewModelBase
@@ -67,15 +68,19 @@ public sealed class MainViewModel : ViewModelBase
         var links = services.GetRequiredService<IExternalLinkService>();
         var catalog = services.GetRequiredService<ISoftwareCatalogService>();
         var softwareInstall = services.GetRequiredService<ISoftwareInstallService>();
+        var scheduler = services.GetRequiredService<ISchedulerService>();
+        var startup = services.GetRequiredService<IStartupRegistrationService>();
 
         var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
         var home = new HomeViewModel(diagnostics, db);
         home.OpenDiagnostics = () => Selected = NavItems[1];
+        var drivers = new DriversViewModel(deviceInventory, driverUpdates, links);
 
         NavItems.Add(new NavItem("Nav_Home", "⌂", home));
         NavItems.Add(new NavItem("Nav_Diagnostics", "▣", diagnostics));
-        NavItems.Add(new NavItem("Nav_Drivers", "⤓",
-            new DriversViewModel(deviceInventory, driverUpdates, links)));
+        NavItems.Add(new NavItem("Nav_Drivers", "⤓", drivers));
+        NavItems.Add(new NavItem("Nav_Background", "⏱",
+            new BackgroundViewModel(settings, scheduler, startup)));
         NavItems.Add(new NavItem("Nav_Catalog", "▦",
             new SoftwareCatalogViewModel(catalog, softwareInstall, links)));
         NavItems.Add(new NavItem("Nav_Optimization", "⚙", new OptimizationViewModel(tweaks)));
@@ -85,6 +90,18 @@ public sealed class MainViewModel : ViewModelBase
         NavItems.Add(new NavItem("Nav_Settings", "☰", new SettingsViewModel(settings)));
 
         Selected = NavItems[0];
+    }
+
+    public void OpenDrivers(bool checkNow = false)
+    {
+        Selected = NavItems.First(n => n.TitleKey == "Nav_Drivers");
+        if (checkNow && Selected.Page is DriversViewModel drivers)
+            _ = drivers.CheckUpdatesAsync();
+    }
+
+    public void OpenSettings()
+    {
+        Selected = NavItems.First(n => n.TitleKey == "Nav_Settings");
     }
 
     protected override void OnLanguageChanged()

@@ -417,4 +417,61 @@
   <data name="Opt_ManualOptionalComponents" xml:space="preserve"><value>Optional Windows components are managed in Turn Windows features on or off; the app does not remove system components.</value></data>
   <data name="Opt_ManualRestore" xml:space="preserve"><value>Automated settings are protected by saved backups. Windows restore points are managed separately by Windows.</value></data>
   <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve"><value>Settings applied: {0} of {1}; skipped: {2} (not applicable or require elevation).</value></data>
+  <data name="Nav_Background" xml:space="preserve"><value>Automatic scanning</value></data>
+  <data name="Background_Title" xml:space="preserve"><value>Automatic scanning</value></data>
+  <data name="Background_Section" xml:space="preserve"><value>Background monitoring and tray</value></data>
+  <data name="Background_Enable" xml:space="preserve"><value>Enable automatic driver update checks</value></data>
+  <data name="Background_Pause" xml:space="preserve"><value>Pause monitoring</value></data>
+  <data name="Background_RunOnLogon" xml:space="preserve"><value>Also check drivers at Windows logon</value></data>
+  <data name="Background_AutoStart" xml:space="preserve"><value>Start MEI PC Assistant with Windows (tray)</value></data>
+  <data name="Background_CloseToTray" xml:space="preserve"><value>Close button minimizes the window to tray</value></data>
+  <data name="Background_Apply" xml:space="preserve"><value>Save and apply</value></data>
+  <data name="Background_Hint" xml:space="preserve"><value>When enabled, Windows Task Scheduler runs MEI PC Assistant in the background. No permanent Windows service is used. You can pause monitoring at any time.</value></data>
+  <data name="Schedule_ModeLabel" xml:space="preserve"><value>Check mode</value></data>
+  <data name="Schedule_Mode_Off" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Schedule_Mode_Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Schedule_Mode_1h" xml:space="preserve"><value>Every hour</value></data>
+  <data name="Schedule_Mode_3h" xml:space="preserve"><value>Every 3 hours</value></data>
+  <data name="Schedule_Mode_6h" xml:space="preserve"><value>Every 6 hours</value></data>
+  <data name="Schedule_Mode_12h" xml:space="preserve"><value>Every 12 hours</value></data>
+  <data name="Schedule_Mode_Custom" xml:space="preserve"><value>Custom days of week</value></data>
+  <data name="Schedule_StartTimeLabel" xml:space="preserve"><value>Start time (HH:mm)</value></data>
+  <data name="Schedule_EndTimeLabel" xml:space="preserve"><value>End time (HH:mm)</value></data>
+  <data name="Schedule_Applying" xml:space="preserve"><value>Applying schedule…</value></data>
+  <data name="Schedule_Applied" xml:space="preserve"><value>Schedule and startup settings saved</value></data>
+  <data name="Schedule_ErrorTime" xml:space="preserve"><value>Specify time in HH:mm format, for example 14:30.</value></data>
+  <data name="Schedule_ErrorDays" xml:space="preserve"><value>Select at least one day of the week for the custom schedule.</value></data>
+  <data name="Schedule_ErrorScheduler" xml:space="preserve"><value>Could not update Task Scheduler: {0}</value></data>
+  <data name="Schedule_ErrorStartup" xml:space="preserve"><value>Could not update startup settings: {0}</value></data>
+  <data name="Day_Monday" xml:space="preserve"><value>Mon</value></data>
+  <data name="Day_Tuesday" xml:space="preserve"><value>Tue</value></data>
+  <data name="Day_Wednesday" xml:space="preserve"><value>Wed</value></data>
+  <data name="Day_Thursday" xml:space="preserve"><value>Thu</value></data>
+  <data name="Day_Friday" xml:space="preserve"><value>Fri</value></data>
+  <data name="Day_Saturday" xml:space="preserve"><value>Sat</value></data>
+  <data name="Day_Sunday" xml:space="preserve"><value>Sun</value></data>
+  <data name="Notify_Title" xml:space="preserve"><value>Driver updates found</value></data>
+  <data name="Notify_Message" xml:space="preserve"><value>New driver updates available: {0}. Review them in the Driver Center. Nothing is installed automatically.</value></data>
+  <data name="Notify_View" xml:space="preserve"><value>View</value></data>
+  <data name="Notify_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Notify_Remind" xml:space="preserve"><value>Remind later</value></data>
+  <data name="Notify_Ignore" xml:space="preserve"><value>Ignore</value></data>
+  <data name="Notify_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tray_CheckDrivers" xml:space="preserve"><value>Check drivers</value></data>
+  <data name="Tray_RecentUpdates" xml:space="preserve"><value>Recent updates</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Tray_Pause" xml:space="preserve"><value>Pause monitoring</value></data>
+  <data name="Tray_Resume" xml:space="preserve"><value>Resume monitoring</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tray_Title" xml:space="preserve"><value>MEI PC Assistant</value></data>
+  <data name="Tray_MinimizedText" xml:space="preserve"><value>The app keeps running in the tray. Right-click the icon to open settings or exit.</value></data>
+  <data name="Tray_PausedText" xml:space="preserve"><value>Automatic monitoring paused.</value></data>
+  <data name="Tray_ResumedText" xml:space="preserve"><value>Automatic monitoring resumed.</value></data>
+  <data name="Recent_Title" xml:space="preserve"><value>Recent update check</value></data>
+  <data name="Recent_NoData" xml:space="preserve"><value>No background check has been completed yet.</value></data>
+  <data name="Recent_StatusOk" xml:space="preserve"><value>completed</value></data>
+  <data name="Recent_StatusFailed" xml:space="preserve"><value>failed</value></data>
+  <data name="Recent_Body" xml:space="preserve"><value>Last check: {0:g}</value></data>
+  <data name="Recent_BodyFull" xml:space="preserve"><value>Last check: {0:g}; updates found: {1}; result: {2}</value></data>
 </root>

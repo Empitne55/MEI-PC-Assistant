@@ -1,11 +1,15 @@
 using System.IO;
 using System.Text;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Threading;
+using MeiPcAssistant.App.Views;
 using MeiPcAssistant.App.ViewModels;
 using MeiPcAssistant.Core;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Localization;
+using MeiPcAssistant.Core.Models;
 using MeiPcAssistant.Infrastructure;
 using MeiPcAssistant.Infrastructure.Monitoring;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,7 +24,17 @@ public partial class App : Application
     private static bool _selfTestMonitoring;
     private static bool _selfTestDrivers;
     private static bool _selfTestCatalog;
+    private static bool _backgroundCheck;
+    private static bool _trayMode;
+    private static bool _openDrivers;
     private static string? _languageArg;
+
+    private TrayIconService? _tray;
+    private MainWindow? _mainWindow;
+    private MainViewModel? _mainViewModel;
+    private ISettingsService? _settingsService;
+    private bool _exiting;
+    private bool _trayHintShown;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -54,11 +68,27 @@ public partial class App : Application
             return;
         }
 
+        if (_backgroundCheck)
+        {
+            RunBackgroundCheck(Services);
+            return;
+        }
+
+        var settingsService = Services.GetRequiredService<ISettingsService>();
+        var settings = settingsService.Load();
         var window = new MainWindow(Services);
         var viewModel = new MainViewModel(Services);
         window.DataContext = viewModel;
         MainWindow = window;
+        _mainWindow = window;
+        _mainViewModel = viewModel;
+        _settingsService = settingsService;
+        _tray = CreateTray(viewModel);
+        _tray.SetPaused(settings.PauseMonitoring);
+        window.Closing += OnMainWindowClosing;
         window.Show();
+        if (_trayMode) window.Hide();
+        if (_openDrivers) viewModel.OpenDrivers();
     }
 
     private static void ParseArgs(string[] args)
@@ -84,6 +114,15 @@ public partial class App : Application
                     break;
                 case "--self-test-catalog":
                     _selfTestCatalog = true;
+                    break;
+                case "--background-check":
+                    _backgroundCheck = true;
+                    break;
+                case "--tray":
+                    _trayMode = true;
+                    break;
+                case "--open-drivers":
+                    _openDrivers = true;
                     break;
                 case "--lang" when i + 1 < args.Length:
                     _languageArg = args[++i];
@@ -247,6 +286,180 @@ public partial class App : Application
             File.WriteAllText(logPath, "FAIL" + Environment.NewLine + ex);
         }
         Shutdown(exitCode);
+    }
+
+    /// <summary>Фоновая проверка обновлений драйверов. При находках показывает окно-уведомление.</summary>
+    private void RunBackgroundCheck(IServiceProvider sp)
+    {
+        var exitCode = 0;
+        try
+        {
+            var service = sp.GetRequiredService<IBackgroundCheckService>();
+            var result = service.RunAsync().GetAwaiter().GetResult();
+            if (result.Executed && result.Succeeded && result.NewUpdates.Count > 0)
+            {
+                var notification = new NotificationWindow(result, service);
+                notification.ShowDialog();
+            }
+            else if (result.Executed && !result.Succeeded)
+            {
+                exitCode = 1;
+            }
+        }
+        catch (Exception ex)
+        {
+            LogFatal("Background", ex);
+            exitCode = 1;
+        }
+        Shutdown(exitCode);
+    }
+
+    private TrayIconService CreateTray(MainViewModel viewModel)
+    {
+        return new TrayIconService(
+            open: ShowMainWindow,
+            checkDrivers: () =>
+            {
+                ShowMainWindow();
+                viewModel.OpenDrivers(checkNow: true);
+            },
+            recentUpdates: ShowRecentUpdates,
+            settings: () =>
+            {
+                ShowMainWindow();
+                viewModel.OpenSettings();
+            },
+            pause: () => TogglePause(true),
+            resume: () => TogglePause(false),
+            exit: ExitApplication);
+    }
+
+    private void ShowMainWindow()
+    {
+        if (_mainWindow is null) return;
+        if (_mainWindow.WindowState == WindowState.Minimized)
+            _mainWindow.WindowState = WindowState.Normal;
+        _mainWindow.Show();
+        _mainWindow.Activate();
+    }
+
+    private void TogglePause(bool paused)
+    {
+        if (_settingsService is null) return;
+        var settings = _settingsService.Load();
+        if (settings.PauseMonitoring == paused) return;
+
+        settings.PauseMonitoring = paused;
+        _settingsService.Save(settings);
+        _tray?.SetPaused(paused);
+
+        var scheduler = Services.GetRequiredService<ISchedulerService>();
+        var startup = Services.GetRequiredService<IStartupRegistrationService>();
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await scheduler.ApplyAsync(settings);
+                startup.Apply(settings);
+            }
+            catch (Exception ex)
+            {
+                LogFatal("TrayPause", ex);
+            }
+        });
+
+        var L = LocalizationManager.Instance;
+        _tray?.ShowBalloon(
+            L.Get("Tray_Title"),
+            L.Get(paused ? "Tray_PausedText" : "Tray_ResumedText"));
+    }
+
+    private void ShowRecentUpdates()
+    {
+        ShowMainWindow();
+        var L = LocalizationManager.Instance;
+        var settings = _settingsService?.Load();
+        if (settings is null || settings.LastCheckUnix <= 0)
+        {
+            MessageBox.Show(L.Get("Recent_NoData"), L.Get("Recent_Title"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        var date = DateTimeOffset.FromUnixTimeSeconds(settings.LastCheckUnix).LocalDateTime;
+        var status = settings.LastCheckResult == "ok"
+            ? L.Get("Recent_StatusOk")
+            : L.Get("Recent_StatusFailed");
+        var text = L.Format("Recent_BodyFull", date, settings.LastCheckUpdateCount, status);
+        if (!string.IsNullOrWhiteSpace(settings.LastCheckError))
+            text += Environment.NewLine + settings.LastCheckError;
+        MessageBox.Show(text, L.Get("Recent_Title"),
+            MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void ExitApplication()
+    {
+        _exiting = true;
+        _tray?.Dispose();
+        _tray = null;
+        Shutdown(0);
+    }
+
+    private void OnMainWindowClosing(object? sender, CancelEventArgs e)
+    {
+        if (_exiting) return;
+
+        if (_settingsService?.Load().CloseToTray == true)
+        {
+            e.Cancel = true;
+            _mainWindow?.Hide();
+            if (!_trayHintShown)
+            {
+                _trayHintShown = true;
+                var L = LocalizationManager.Instance;
+                _tray?.ShowBalloon(L.Get("Tray_Title"), L.Get("Tray_MinimizedText"));
+            }
+            return;
+        }
+
+        _exiting = true;
+        _tray?.Dispose();
+        _tray = null;
+        Dispatcher.BeginInvoke(new Action(() => Shutdown(0)));
+    }
+
+    /// <summary>Запуск основного окна из фонового процесса (например, из уведомления).</summary>
+    public static void LaunchMainWindow(string extraArgument)
+    {
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exe)) return;
+            var psi = new ProcessStartInfo(exe)
+            {
+                UseShellExecute = false,
+                WorkingDirectory = AppContext.BaseDirectory
+            };
+            psi.ArgumentList.Add(extraArgument);
+            psi.ArgumentList.Add("--lang");
+            psi.ArgumentList.Add(LocalizationManager.Instance.CurrentLanguage);
+            psi.ArgumentList.Add("--data-dir");
+            psi.ArgumentList.Add(AppPaths.DataDirectory);
+            psi.ArgumentList.Add("--reports-dir");
+            psi.ArgumentList.Add(AppPaths.ReportsDirectory);
+            Process.Start(psi);
+        }
+        catch (Exception ex)
+        {
+            LogFatal("LaunchMainWindow", ex);
+        }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _tray?.Dispose();
+        _tray = null;
+        base.OnExit(e);
     }
 
     private void RegisterGlobalExceptionHandlers()
