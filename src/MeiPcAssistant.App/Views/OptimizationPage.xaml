@@ -10,56 +10,79 @@
             <DockPanel>
                 <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Opt_Title}" DockPanel.Dock="Left"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
-                    <Button Content="{loc:Loc Opt_ApplyAllSafe}" Command="{Binding ApplyAllSafeCommand}" Style="{StaticResource GhostButton}"/>
-                    <Button Content="{loc:Loc Opt_RevertAll}" Command="{Binding RevertAllCommand}" Style="{StaticResource DangerButton}" Margin="8,0,0,0"/>
+                    <Button Content="{loc:Loc Opt_ApplyAllSafe}" Click="OnApplyAllSafeClick" Style="{StaticResource GhostButton}"/>
+                    <Button Content="{loc:Loc Opt_RevertAll}" Click="OnRevertAllClick" Style="{StaticResource DangerButton}" Margin="8,0,0,0"/>
                 </StackPanel>
             </DockPanel>
             <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,4,0,8"/>
 
-            <ItemsControl ItemsSource="{Binding Tweaks}">
+            <ItemsControl ItemsSource="{Binding Groups}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Definition.Title}" FontWeight="SemiBold" FontSize="15"/>
-                                <TextBlock Text="{Binding Definition.Description}" Style="{StaticResource Secondary}" Margin="0,3,0,6"/>
-                                <TextBlock Text="{Binding Definition.Reason}" Style="{StaticResource Secondary}" Foreground="{StaticResource InfoBrush}"/>
-                                <TextBlock Text="{Binding Definition.ExpectedEffect}" Style="{StaticResource Secondary}" Margin="0,0,0,6"/>
-                                <TextBlock Text="{Binding Definition.Risks}" Style="{StaticResource Secondary}" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,10"/>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}" Margin="0,6,0,8"/>
+                            <ItemsControl ItemsSource="{Binding Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Definition.Title}" FontWeight="SemiBold" FontSize="15"/>
+                                                <TextBlock Text="{Binding Definition.Description}" Style="{StaticResource Secondary}" Margin="0,3,0,6"/>
+                                                <TextBlock Text="{Binding Definition.Reason}" Style="{StaticResource Secondary}" Foreground="{StaticResource InfoBrush}"/>
+                                                <TextBlock Text="{Binding Definition.ExpectedEffect}" Style="{StaticResource Secondary}" Margin="0,0,0,6"/>
+                                                <TextBlock Text="{Binding Definition.Risks}" Style="{StaticResource Secondary}" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,10"/>
 
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="{loc:Loc Opt_CurrentState}" Style="{StaticResource Secondary}"/>
-                                        <TextBlock Text="{Binding CurrentValueText}" FontWeight="SemiBold"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Text="{loc:Loc Opt_ProposedState}" Style="{StaticResource Secondary}"/>
-                                        <TextBlock Text="{Binding Definition.RecommendedStateText}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
-                                    </StackPanel>
-                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="{loc:Loc Opt_CurrentState}" Style="{StaticResource Secondary}"/>
+                                                        <TextBlock Text="{Binding CurrentValueText}" FontWeight="SemiBold"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1">
+                                                        <TextBlock Text="{loc:Loc Opt_ProposedState}" Style="{StaticResource Secondary}"/>
+                                                        <TextBlock Text="{Binding Definition.RecommendedStateText}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                                                    </StackPanel>
+                                                </Grid>
 
-                                <TextBlock Text="{loc:Loc Opt_AppliedByMe}" Foreground="{StaticResource SuccessBrush}" Margin="0,10,0,0"
-                                           Visibility="{Binding AppliedByMe, Converter={StaticResource BoolToVis}}"/>
-                                <TextBlock Text="{loc:Loc Opt_RequiresElevation}" Foreground="{StaticResource DangerBrush}" Margin="0,10,0,0"
-                                           Visibility="{Binding RequiresElevationUnmet, Converter={StaticResource BoolToVis}}"/>
+                                                <TextBlock Text="{loc:Loc Opt_AppliedByMe}" Foreground="{StaticResource SuccessBrush}" Margin="0,10,0,0"
+                                                           Visibility="{Binding AppliedByMe, Converter={StaticResource BoolToVis}}"/>
+                                                <TextBlock Text="{loc:Loc Opt_RequiresElevation}" Foreground="{StaticResource DangerBrush}" Margin="0,10,0,0"
+                                                           Visibility="{Binding RequiresElevationUnmet, Converter={StaticResource BoolToVis}}"/>
+                                                <TextBlock Text="{loc:Loc Opt_NotApplicable}" Foreground="{StaticResource WarningBrush}" Margin="0,10,0,0"
+                                                           Visibility="{Binding IsNotApplicable, Converter={StaticResource BoolToVis}}"/>
 
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button Content="{loc:Loc Opt_Apply}" Style="{StaticResource GhostButton}"
-                                            Command="{Binding DataContext.ApplyTweakCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                            CommandParameter="{Binding}"/>
-                                    <Button Content="{loc:Loc Opt_Revert}" Style="{StaticResource DangerButton}" Margin="8,0,0,0"
-                                            Command="{Binding DataContext.RevertTweakCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                            CommandParameter="{Binding}"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
+                                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                                    <Button Content="{loc:Loc Opt_Apply}" Style="{StaticResource GhostButton}"
+                                                            IsEnabled="{Binding IsApplicable}"
+                                                            Command="{Binding DataContext.ApplyTweakCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"/>
+                                                    <Button Content="{loc:Loc Opt_Revert}" Style="{StaticResource DangerButton}" Margin="8,0,0,0"
+                                                            Command="{Binding DataContext.RevertTweakCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+            <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Opt_ManualTitle}" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,6"/>
+                    <TextBlock Text="{loc:Loc Opt_ManualOneDrive}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBlock Text="{loc:Loc Opt_ManualPreinstalledApps}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBlock Text="{loc:Loc Opt_ManualOptionalComponents}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBlock Text="{loc:Loc Opt_ManualRestore}" Style="{StaticResource Secondary}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

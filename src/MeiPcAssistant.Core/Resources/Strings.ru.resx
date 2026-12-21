@@ -355,4 +355,66 @@
   <data name="SoftwareCategory_Office" xml:space="preserve"><value>Офис</value></data>
   <data name="SoftwareCategory_Utilities" xml:space="preserve"><value>Утилиты</value></data>
   <data name="SoftwareCategory_Runtimes" xml:space="preserve"><value>Компоненты</value></data>
+  <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve"><value>Отключить рекомендации в параметрах</value></data>
+  <data name="Tweak_disable_settings_recommendations_Description" xml:space="preserve"><value>Отключает рекомендации на главной странице параметров Windows.</value></data>
+  <data name="Tweak_disable_settings_recommendations_Reason" xml:space="preserve"><value>Меньше рекламных блоков и предложений контента в параметрах.</value></data>
+  <data name="Tweak_disable_settings_recommendations_ExpectedEffect" xml:space="preserve"><value>Более чистая главная страница параметров и меньше фоновых запросов контента.</value></data>
+  <data name="Tweak_disable_settings_recommendations_Risks" xml:space="preserve"><value>Некоторые советы и подсказки Microsoft не будут отображаться.</value></data>
+  <data name="Tweak_disable_settings_tips_Title" xml:space="preserve"><value>Отключить подсказки в параметрах</value></data>
+  <data name="Tweak_disable_settings_tips_Description" xml:space="preserve"><value>Отключает советы и подсказки внутри приложения «Параметры Windows».</value></data>
+  <data name="Tweak_disable_settings_tips_Reason" xml:space="preserve"><value>Убирает необязательные подсказки, которые могут загружать онлайн-контент.</value></data>
+  <data name="Tweak_disable_settings_tips_ExpectedEffect" xml:space="preserve"><value>Меньше предложений в параметрах.</value></data>
+  <data name="Tweak_disable_settings_tips_Risks" xml:space="preserve"><value>Некоторые советы Windows не будут отображаться.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Title" xml:space="preserve"><value>Отключить карточки предложений в параметрах</value></data>
+  <data name="Tweak_disable_settings_suggestions_Description" xml:space="preserve"><value>Отключает карточки предложений, отображаемые в параметрах Windows.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Reason" xml:space="preserve"><value>Уменьшает количество рекламного и рекомендуемого контента в параметрах.</value></data>
+  <data name="Tweak_disable_settings_suggestions_ExpectedEffect" xml:space="preserve"><value>В параметрах будет меньше автоматических карточек с предложениями.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Risks" xml:space="preserve"><value>Некоторые предлагаемые настройки не будут отображаться.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Title" xml:space="preserve"><value>Отключить пакет контента параметров 353694</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Description" xml:space="preserve"><value>Отключает необязательный пакет предложений Content Delivery Manager 353694.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Reason" xml:space="preserve"><value>Останавливает необязательный фоновый канал предложений Windows.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_ExpectedEffect" xml:space="preserve"><value>Меньше уведомлений с предложениями и фоновых запросов контента.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Risks" xml:space="preserve"><value>Некоторые необязательные предложения Windows не появятся.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Title" xml:space="preserve"><value>Отключить пакет контента параметров 353696</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Description" xml:space="preserve"><value>Отключает необязательный пакет предложений Content Delivery Manager 353696.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Reason" xml:space="preserve"><value>Останавливает необязательный фоновый канал предложений Windows.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_ExpectedEffect" xml:space="preserve"><value>Меньше уведомлений с предложениями и фоновых запросов контента.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Risks" xml:space="preserve"><value>Некоторые необязательные предложения Windows не появятся.</value></data>
+  <data name="Tweak_disable_advertising_id_Title" xml:space="preserve"><value>Отключить идентификатор рекламы</value></data>
+  <data name="Tweak_disable_advertising_id_Description" xml:space="preserve"><value>Запрещает приложениям использовать идентификатор рекламы Windows для персонализированной рекламы.</value></data>
+  <data name="Tweak_disable_advertising_id_Reason" xml:space="preserve"><value>Уменьшает персонализацию рекламы и отслеживание между приложениями Магазина.</value></data>
+  <data name="Tweak_disable_advertising_id_ExpectedEffect" xml:space="preserve"><value>Приложения не смогут использовать постоянный идентификатор рекламы для таргетинга.</value></data>
+  <data name="Tweak_disable_advertising_id_Risks" xml:space="preserve"><value>Реклама может стать менее релевантной; некоторые функции персонализации приложений могут измениться.</value></data>
+  <data name="Tweak_disable_copilot_button_Title" xml:space="preserve"><value>Скрыть кнопку Copilot</value></data>
+  <data name="Tweak_disable_copilot_button_Description" xml:space="preserve"><value>Скрывает кнопку Copilot в Windows 11. Компонент Copilot не удаляется.</value></data>
+  <data name="Tweak_disable_copilot_button_Reason" xml:space="preserve"><value>Убирает необязательный вход в AI-функции с панели задач или Проводника в поддерживаемых сборках Windows 11.</value></data>
+  <data name="Tweak_disable_copilot_button_ExpectedEffect" xml:space="preserve"><value>Меньше визуальных элементов; основные компоненты Windows не изменяются.</value></data>
+  <data name="Tweak_disable_copilot_button_Risks" xml:space="preserve"><value>Copilot может оставаться доступным через другие точки входа. Настройку можно откатить в любой момент.</value></data>
+  <data name="Tweak_disable_background_apps_Title" xml:space="preserve"><value>Отключить фоновую активность приложений Магазина</value></data>
+  <data name="Tweak_disable_background_apps_Description" xml:space="preserve"><value>Глобально отключает фоновую активность UWP-приложений и приложений Магазина.</value></data>
+  <data name="Tweak_disable_background_apps_Reason" xml:space="preserve"><value>Снижает фоновую активность приложений Магазина.</value></data>
+  <data name="Tweak_disable_background_apps_ExpectedEffect" xml:space="preserve"><value>Меньше фоновых задач и уведомлений от приложений Магазина.</value></data>
+  <data name="Tweak_disable_background_apps_Risks" xml:space="preserve"><value>Приложения Магазина могут перестать показывать уведомления или обновляться в фоне; некоторые приложения могут работать неожиданно, если им нужен фоновый доступ. Это индивидуальная настройка, она не применяется кнопкой «Применить безопасные».</value></data>
+  <data name="Tweak_disable_start_recommendations_Title" xml:space="preserve"><value>Отключить рекомендации в меню «Пуск»</value></data>
+  <data name="Tweak_disable_start_recommendations_Description" xml:space="preserve"><value>Отключает рекомендуемые элементы в меню «Пуск» Windows 11.</value></data>
+  <data name="Tweak_disable_start_recommendations_Reason" xml:space="preserve"><value>Убирает предлагаемые документы, приложения и рекламные элементы из меню «Пуск».</value></data>
+  <data name="Tweak_disable_start_recommendations_ExpectedEffect" xml:space="preserve"><value>Более чистое меню «Пуск» с меньшим количеством предложений.</value></data>
+  <data name="Tweak_disable_start_recommendations_Risks" xml:space="preserve"><value>Рекомендуемые элементы не будут отображаться; закреплённые приложения и папки не затронуты.</value></data>
+  <data name="Opt_Group_AdsAndRecommendations" xml:space="preserve"><value>Реклама и рекомендации</value></data>
+  <data name="Opt_Group_Privacy" xml:space="preserve"><value>Приватность</value></data>
+  <data name="Opt_Group_Copilot" xml:space="preserve"><value>Copilot и AI</value></data>
+  <data name="Opt_Group_BackgroundApps" xml:space="preserve"><value>Фоновые приложения</value></data>
+  <data name="Opt_NotApplicableOnThisWindows" xml:space="preserve"><value>Эта настройка не применима к данной версии Windows.</value></data>
+  <data name="Opt_NotApplicable" xml:space="preserve"><value>Не применимо для этой версии Windows</value></data>
+  <data name="Opt_NothingToApply" xml:space="preserve"><value>Нет настроек, которые требуется изменить.</value></data>
+  <data name="Opt_ConfirmApplyAllTitle" xml:space="preserve"><value>Подтверждение изменений</value></data>
+  <data name="Opt_ConfirmApplyAll" xml:space="preserve"><value>Применить все применимые безопасные настройки, отличающиеся от рекомендуемых? Исходные значения будут сохранены в резервной копии и могут быть восстановлены.</value></data>
+  <data name="Opt_ConfirmRevertAllTitle" xml:space="preserve"><value>Подтверждение отката</value></data>
+  <data name="Opt_ConfirmRevertAll" xml:space="preserve"><value>Отменить все изменения, сделанные MEI PC Assistant? Исходные значения будут восстановлены из сохранённых резервных копий.</value></data>
+  <data name="Opt_ManualTitle" xml:space="preserve"><value>Ручные рекомендации</value></data>
+  <data name="Opt_ManualOneDrive" xml:space="preserve"><value>OneDrive: приложение не удаляет файлы и не отключает синхронизацию автоматически. Проверьте параметры синхронизации в настройках OneDrive.</value></data>
+  <data name="Opt_ManualPreinstalledApps" xml:space="preserve"><value>Предустановленные приложения: удаление не автоматизировано. Используйте «Параметры Windows → Приложения», если приложение больше не нужно.</value></data>
+  <data name="Opt_ManualOptionalComponents" xml:space="preserve"><value>Дополнительные компоненты Windows управляются в «Включение или отключение компонентов Windows»; приложение не удаляет системные компоненты.</value></data>
+  <data name="Opt_ManualRestore" xml:space="preserve"><value>Автоматические настройки защищены резервными копиями. Точки восстановления Windows управляются отдельно средствами Windows.</value></data>
+  <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve"><value>Применено настроек: {0} из {1}; пропущено: {2} (неприменимы или требуют прав администратора).</value></data>
 </root>

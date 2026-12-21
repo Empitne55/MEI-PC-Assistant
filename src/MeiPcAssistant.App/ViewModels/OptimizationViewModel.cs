@@ -12,6 +12,7 @@ public sealed class OptimizationViewModel : ViewModelBase
     private string _status = "";
 
     public ObservableCollection<TweakState> Tweaks { get; } = new();
+    public ObservableCollection<OptimizationGroupViewModel> Groups { get; } = new();
 
     public string Status { get => _status; private set => SetProperty(ref _status, value); }
 
@@ -41,19 +42,9 @@ public sealed class OptimizationViewModel : ViewModelBase
             await LoadAsync();
         });
         ApplyAllSafeCommand = new AsyncRelayCommand(async () =>
-        {
-            var ids = Tweaks.Where(x => x.Definition.Category == TweakCategory.Safe).Select(x => x.Definition.Id).ToList();
-            var r = await _tweaks.ApplyGroupAsync(ids);
-            Status = r.Message ?? "";
-            await LoadAsync();
-        });
+            await ApplyAllSafeAsync());
         RevertAllCommand = new AsyncRelayCommand(async () =>
-        {
-            var ids = Tweaks.Select(x => x.Definition.Id).ToList();
-            var r = await _tweaks.RevertGroupAsync(ids);
-            Status = r.Message ?? "";
-            await LoadAsync();
-        });
+            await RevertAllAsync());
 
         _ = LoadAsync();
     }
@@ -65,6 +56,7 @@ public sealed class OptimizationViewModel : ViewModelBase
             var states = await _tweaks.GetStatesAsync();
             Tweaks.Clear();
             foreach (var s in states) Tweaks.Add(s);
+            BuildGroups();
         }
         catch (Exception ex)
         {
@@ -72,8 +64,69 @@ public sealed class OptimizationViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Применяет все применимые безопасные настройки, которые ещё не совпадают с рекомендуемыми.</summary>
+    public async Task ApplyAllSafeAsync()
+    {
+        var ids = Tweaks
+            .Where(x => x.Definition.Category == TweakCategory.Safe && x.IsApplicable && !x.IsRecommended)
+            .Select(x => x.Definition.Id)
+            .ToList();
+        if (ids.Count == 0)
+        {
+            Status = LocalizationManager.Instance.Get("Opt_NothingToApply");
+            return;
+        }
+        var r = await _tweaks.ApplyGroupAsync(ids);
+        Status = r.Message ?? "";
+        await LoadAsync();
+    }
+
+    /// <summary>Откатывает все изменения приложения, для которых есть резервные копии.</summary>
+    public async Task RevertAllAsync()
+    {
+        var ids = Tweaks.Select(x => x.Definition.Id).ToList();
+        var r = await _tweaks.RevertGroupAsync(ids);
+        Status = r.Message ?? "";
+        await LoadAsync();
+    }
+
+    private void BuildGroups()
+    {
+        Groups.Clear();
+        var order = new[]
+        {
+            TweakGroup.AdsAndRecommendations,
+            TweakGroup.Privacy,
+            TweakGroup.Copilot,
+            TweakGroup.BackgroundApps
+        };
+        foreach (var group in order)
+        {
+            var items = Tweaks.Where(t => t.Definition.Group == group).ToList();
+            if (items.Count == 0) continue;
+            Groups.Add(new OptimizationGroupViewModel(
+                group,
+                LocalizationManager.Instance.Get($"Opt_Group_{group}"),
+                items));
+        }
+    }
+
     protected override void OnLanguageChanged()
     {
         _ = LoadAsync();
+    }
+}
+
+public sealed class OptimizationGroupViewModel
+{
+    public TweakGroup Key { get; }
+    public string Title { get; }
+    public ObservableCollection<TweakState> Items { get; }
+
+    public OptimizationGroupViewModel(TweakGroup key, string title, IEnumerable<TweakState> items)
+    {
+        Key = key;
+        Title = title;
+        Items = new ObservableCollection<TweakState>(items);
     }
 }

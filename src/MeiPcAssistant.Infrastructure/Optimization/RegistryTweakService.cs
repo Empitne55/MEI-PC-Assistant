@@ -15,20 +15,23 @@ public sealed class RegistryTweakService : ITweakService
     private readonly IElevationService _elevation;
     private readonly ILogger _logger;
     private readonly IReadOnlyList<TweakDefinition>? _catalog;
+    private readonly Func<int> _windowsBuild;
 
     public RegistryTweakService(IBackupService backup, IElevationService elevation, ILogger logger)
-        : this(backup, elevation, logger, catalog: null)
+        : this(backup, elevation, logger, catalog: null, windowsBuild: null)
     {
     }
 
     /// <summary>Для тестов: позволяет подставить каталог с тестовыми ключами реестра.</summary>
     public RegistryTweakService(
-        IBackupService backup, IElevationService elevation, ILogger logger, IReadOnlyList<TweakDefinition>? catalog)
+        IBackupService backup, IElevationService elevation, ILogger logger,
+        IReadOnlyList<TweakDefinition>? catalog, Func<int>? windowsBuild = null)
     {
         _backup = backup;
         _elevation = elevation;
         _logger = logger;
         _catalog = catalog;
+        _windowsBuild = windowsBuild ?? (() => Environment.OSVersion.Version.Build);
     }
 
     public IReadOnlyList<TweakDefinition> GetCatalog() => _catalog ?? RegistryTweakCatalog.All;
@@ -46,6 +49,7 @@ public sealed class RegistryTweakService : ITweakService
                 CurrentValue = current,
                 CurrentValueText = currentText,
                 IsRecommended = ValuesEqual(current, def.RecommendedValue),
+                IsApplicable = IsApplicable(def),
                 AppliedByMe = applied != null && !applied.Reverted,
                 RequiresElevationUnmet = def.RequiresElevation && !IsElevated()
             });
@@ -58,6 +62,8 @@ public sealed class RegistryTweakService : ITweakService
         var def = GetCatalog().FirstOrDefault(t => t.Id == tweakId);
         if (def == null)
             return OperationResult.Fail(LocalizationManager.Instance.Format("Tweak_NotFound", tweakId));
+        if (!IsApplicable(def))
+            return OperationResult.Fail(LocalizationManager.Instance.Get("Opt_NotApplicableOnThisWindows"));
         return await ApplyCoreAsync(def, null, ct).ConfigureAwait(false);
     }
 
@@ -74,10 +80,16 @@ public sealed class RegistryTweakService : ITweakService
         var groupId = Guid.NewGuid().ToString("N");
         var applied = 0;
         var skippedElevated = 0;
+        var skippedNotApplicable = 0;
         foreach (var id in tweakIds)
         {
             var def = GetCatalog().FirstOrDefault(t => t.Id == id);
             if (def == null) continue;
+            if (!IsApplicable(def))
+            {
+                skippedNotApplicable++;
+                continue;
+            }
             if (def.RequiresElevation && !IsElevated())
             {
                 skippedElevated++;
@@ -86,8 +98,9 @@ public sealed class RegistryTweakService : ITweakService
             var r = await ApplyCoreAsync(def, groupId, ct).ConfigureAwait(false);
             if (r.Success) applied++;
         }
-        var message = skippedElevated > 0
-            ? LocalizationManager.Instance.Format("Tweak_GroupAppliedWithSkipped", applied, tweakIds.Count, skippedElevated)
+        var skippedTotal = skippedElevated + skippedNotApplicable;
+        var message = skippedTotal > 0
+            ? LocalizationManager.Instance.Format("Tweak_GroupAppliedWithSkippedTotal", applied, tweakIds.Count, skippedTotal)
             : LocalizationManager.Instance.Format("Tweak_GroupApplied", applied, tweakIds.Count);
         return OperationResult.Ok(message, verified: true);
     }
@@ -285,6 +298,9 @@ public sealed class RegistryTweakService : ITweakService
         try { return Convert.ToUInt64(a) == Convert.ToUInt64(b); }
         catch { return string.Equals(a.ToString(), b.ToString(), StringComparison.OrdinalIgnoreCase); }
     }
+
+    private bool IsApplicable(TweakDefinition def)
+        => !def.Windows11Only || _windowsBuild() >= 22000;
 
     private static bool IsElevated()
     {

@@ -355,4 +355,66 @@
   <data name="SoftwareCategory_Office" xml:space="preserve"><value>Office</value></data>
   <data name="SoftwareCategory_Utilities" xml:space="preserve"><value>Utilities</value></data>
   <data name="SoftwareCategory_Runtimes" xml:space="preserve"><value>Runtimes</value></data>
+  <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve"><value>Disable recommended content in Settings</value></data>
+  <data name="Tweak_disable_settings_recommendations_Description" xml:space="preserve"><value>Turns off recommendations shown on the Windows Settings home page.</value></data>
+  <data name="Tweak_disable_settings_recommendations_Reason" xml:space="preserve"><value>Fewer promotional blocks and content suggestions in Settings.</value></data>
+  <data name="Tweak_disable_settings_recommendations_ExpectedEffect" xml:space="preserve"><value>Cleaner Settings home page and fewer background content requests.</value></data>
+  <data name="Tweak_disable_settings_recommendations_Risks" xml:space="preserve"><value>Some Microsoft tips and shortcuts will not be shown.</value></data>
+  <data name="Tweak_disable_settings_tips_Title" xml:space="preserve"><value>Disable tips in Settings</value></data>
+  <data name="Tweak_disable_settings_tips_Description" xml:space="preserve"><value>Disables tips and suggestions inside the Windows Settings app.</value></data>
+  <data name="Tweak_disable_settings_tips_Reason" xml:space="preserve"><value>Removes optional helpful tips that may fetch online content.</value></data>
+  <data name="Tweak_disable_settings_tips_ExpectedEffect" xml:space="preserve"><value>Fewer suggestions shown in Settings.</value></data>
+  <data name="Tweak_disable_settings_tips_Risks" xml:space="preserve"><value>Some Windows tips will not be displayed.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Title" xml:space="preserve"><value>Disable suggestion cards in Settings</value></data>
+  <data name="Tweak_disable_settings_suggestions_Description" xml:space="preserve"><value>Turns off suggestion cards displayed in Windows Settings.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Reason" xml:space="preserve"><value>Reduces promotional and suggested content in Settings.</value></data>
+  <data name="Tweak_disable_settings_suggestions_ExpectedEffect" xml:space="preserve"><value>Settings shows fewer automatic suggestion cards.</value></data>
+  <data name="Tweak_disable_settings_suggestions_Risks" xml:space="preserve"><value>Some suggested settings will not be shown.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Title" xml:space="preserve"><value>Disable Settings content pack 353694</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Description" xml:space="preserve"><value>Turns off the optional Windows Content Delivery Manager suggestion pack 353694.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Reason" xml:space="preserve"><value>Stops an optional background suggestion channel in Windows.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_ExpectedEffect" xml:space="preserve"><value>Fewer suggestion notifications and background content requests.</value></data>
+  <data name="Tweak_disable_settings_notifications_694_Risks" xml:space="preserve"><value>Some optional Windows suggestions will not appear.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Title" xml:space="preserve"><value>Disable Settings content pack 353696</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Description" xml:space="preserve"><value>Turns off the optional Windows Content Delivery Manager suggestion pack 353696.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Reason" xml:space="preserve"><value>Stops an optional background suggestion channel in Windows.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_ExpectedEffect" xml:space="preserve"><value>Fewer suggestion notifications and background content requests.</value></data>
+  <data name="Tweak_disable_settings_notifications_696_Risks" xml:space="preserve"><value>Some optional Windows suggestions will not appear.</value></data>
+  <data name="Tweak_disable_advertising_id_Title" xml:space="preserve"><value>Disable advertising ID</value></data>
+  <data name="Tweak_disable_advertising_id_Description" xml:space="preserve"><value>Prevents apps from using the Windows advertising ID for personalized ads.</value></data>
+  <data name="Tweak_disable_advertising_id_Reason" xml:space="preserve"><value>Reduces ad personalization and cross-app tracking by Store apps.</value></data>
+  <data name="Tweak_disable_advertising_id_ExpectedEffect" xml:space="preserve"><value>Apps cannot use a stable advertising ID for ad targeting.</value></data>
+  <data name="Tweak_disable_advertising_id_Risks" xml:space="preserve"><value>Ads may become less relevant; some app personalization features may change.</value></data>
+  <data name="Tweak_disable_copilot_button_Title" xml:space="preserve"><value>Hide the Copilot button</value></data>
+  <data name="Tweak_disable_copilot_button_Description" xml:space="preserve"><value>Hides the Copilot button in Windows 11. The Copilot component is not removed.</value></data>
+  <data name="Tweak_disable_copilot_button_Reason" xml:space="preserve"><value>Removes an optional AI entry point from the taskbar or Explorer on supported Windows 11 builds.</value></data>
+  <data name="Tweak_disable_copilot_button_ExpectedEffect" xml:space="preserve"><value>Less visual clutter; core Windows components are not changed.</value></data>
+  <data name="Tweak_disable_copilot_button_Risks" xml:space="preserve"><value>Copilot may still be available through other entry points. You can revert this setting at any time.</value></data>
+  <data name="Tweak_disable_background_apps_Title" xml:space="preserve"><value>Disable Store apps in the background</value></data>
+  <data name="Tweak_disable_background_apps_Description" xml:space="preserve"><value>Globally disables background activity of UWP/Store apps.</value></data>
+  <data name="Tweak_disable_background_apps_Reason" xml:space="preserve"><value>Reduces background activity from Store apps.</value></data>
+  <data name="Tweak_disable_background_apps_ExpectedEffect" xml:space="preserve"><value>Fewer background tasks and notifications from Store apps.</value></data>
+  <data name="Tweak_disable_background_apps_Risks" xml:space="preserve"><value>Store apps may stop showing notifications or updating in the background; some apps may behave unexpectedly if they need background access. This is an individual setting and is not applied by Apply safe.</value></data>
+  <data name="Tweak_disable_start_recommendations_Title" xml:space="preserve"><value>Disable Start recommendations</value></data>
+  <data name="Tweak_disable_start_recommendations_Description" xml:space="preserve"><value>Turns off recommended items in the Windows 11 Start menu.</value></data>
+  <data name="Tweak_disable_start_recommendations_Reason" xml:space="preserve"><value>Removes suggested documents, apps, and promoted items from Start.</value></data>
+  <data name="Tweak_disable_start_recommendations_ExpectedEffect" xml:space="preserve"><value>A cleaner Start menu with fewer suggested items.</value></data>
+  <data name="Tweak_disable_start_recommendations_Risks" xml:space="preserve"><value>Recommended items will not appear; pinned apps and folders are not affected.</value></data>
+  <data name="Opt_Group_AdsAndRecommendations" xml:space="preserve"><value>Ads and recommendations</value></data>
+  <data name="Opt_Group_Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Opt_Group_Copilot" xml:space="preserve"><value>Copilot and AI</value></data>
+  <data name="Opt_Group_BackgroundApps" xml:space="preserve"><value>Background apps</value></data>
+  <data name="Opt_NotApplicableOnThisWindows" xml:space="preserve"><value>This setting is not applicable to this Windows version.</value></data>
+  <data name="Opt_NotApplicable" xml:space="preserve"><value>Not applicable on this Windows version</value></data>
+  <data name="Opt_NothingToApply" xml:space="preserve"><value>No settings need to be changed.</value></data>
+  <data name="Opt_ConfirmApplyAllTitle" xml:space="preserve"><value>Confirm changes</value></data>
+  <data name="Opt_ConfirmApplyAll" xml:space="preserve"><value>Apply all applicable safe settings that differ from the recommended state? Original values will be backed up and can be reverted.</value></data>
+  <data name="Opt_ConfirmRevertAllTitle" xml:space="preserve"><value>Confirm rollback</value></data>
+  <data name="Opt_ConfirmRevertAll" xml:space="preserve"><value>Revert all changes made by MEI PC Assistant? Original values will be restored from saved backups.</value></data>
+  <data name="Opt_ManualTitle" xml:space="preserve"><value>Manual recommendations</value></data>
+  <data name="Opt_ManualOneDrive" xml:space="preserve"><value>OneDrive: the app does not delete files or disable sync automatically. Review sync settings in OneDrive settings.</value></data>
+  <data name="Opt_ManualPreinstalledApps" xml:space="preserve"><value>Preinstalled apps: removal is not automated. Use Windows Settings - Apps if you no longer need an app.</value></data>
+  <data name="Opt_ManualOptionalComponents" xml:space="preserve"><value>Optional Windows components are managed in Turn Windows features on or off; the app does not remove system components.</value></data>
+  <data name="Opt_ManualRestore" xml:space="preserve"><value>Automated settings are protected by saved backups. Windows restore points are managed separately by Windows.</value></data>
+  <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve"><value>Settings applied: {0} of {1}; skipped: {2} (not applicable or require elevation).</value></data>
 </root>
