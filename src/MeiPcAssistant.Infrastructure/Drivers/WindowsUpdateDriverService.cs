@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using MeiPcAssistant.Core.Contracts;
+using MeiPcAssistant.Core.Drivers;
+using MeiPcAssistant.Core.Localization;
 using MeiPcAssistant.Core.Models;
 using Serilog;
 
@@ -56,10 +58,12 @@ public sealed class WindowsUpdateDriverService : IDriverUpdateService
         """;
 
     private readonly ILogger _logger;
+    private readonly IElevationService _elevationService;
 
-    public WindowsUpdateDriverService(ILogger logger)
+    public WindowsUpdateDriverService(ILogger logger, IElevationService elevationService)
     {
         _logger = logger;
+        _elevationService = elevationService;
     }
 
     public async Task<DriverUpdateScanResult> CheckWindowsUpdateAsync(CancellationToken ct = default)
@@ -84,6 +88,119 @@ public sealed class WindowsUpdateDriverService : IDriverUpdateService
         }
 
         result.CheckedAt = DateTime.Now;
+        return result;
+    }
+
+    public async Task<DriverInstallResult> InstallDriversAsync(
+        IReadOnlyCollection<string> updateIds,
+        CancellationToken ct = default)
+    {
+        var result = new DriverInstallResult();
+        if (updateIds is null || updateIds.Count == 0)
+        {
+            result.Error = LocalizationManager.Instance.Get("Drivers_InstallInvalidId");
+            return result;
+        }
+
+        var normalized = new List<string>();
+        foreach (var id in updateIds)
+        {
+            if (!Guid.TryParse(id, out var guid))
+            {
+                result.Error = LocalizationManager.Instance.Get("Drivers_InstallInvalidId");
+                return result;
+            }
+            var text = guid.ToString("D");
+            if (!normalized.Contains(text, StringComparer.OrdinalIgnoreCase))
+                normalized.Add(text);
+        }
+
+        var resultFile = DriverInstallProtocol.ResultFilePath;
+        try
+        {
+            if (File.Exists(resultFile)) File.Delete(resultFile);
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(ex, "Не удалось удалить предыдущий результат установки драйвера");
+        }
+
+        var nonce = DriverInstallProtocol.NewNonce();
+        var arguments = new[] { "driverinstall", nonce }.Concat(normalized).ToArray();
+        bool started;
+        try
+        {
+            started = await _elevationService.RunElevatedAsync(arguments, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(ex, "Не удалось запустить привилегированную установку драйвера");
+            result.Error = ex.Message;
+            result.CompletedAt = DateTime.Now;
+            return result;
+        }
+
+        if (!File.Exists(resultFile))
+        {
+            result.Error = LocalizationManager.Instance.Get("Drivers_InstallNoResult");
+            _logger.Warning("Установка драйвера не запущена или подтверждение UAC отклонено (started={Started})", started);
+            result.CompletedAt = DateTime.Now;
+            return result;
+        }
+
+        try
+        {
+            var json = await File.ReadAllTextAsync(resultFile, ct).ConfigureAwait(false);
+            var dto = JsonSerializer.Deserialize<InstallOutputDto>(
+                json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (dto is null)
+            {
+                result.Error = LocalizationManager.Instance.Get("Drivers_InstallNoResult");
+                return result;
+            }
+
+            if (!string.Equals(dto.Nonce, nonce, StringComparison.OrdinalIgnoreCase))
+            {
+                _logger.Warning("Файл результата установки драйвера не соответствует текущему запуску");
+                result.Error = LocalizationManager.Instance.Get("Drivers_InstallNoResult");
+                return result;
+            }
+
+            result.Succeeded = dto.Succeeded;
+            result.RebootRequired = dto.RebootRequired;
+            result.Error = dto.Error?.Trim() ?? "";
+            if (!string.IsNullOrWhiteSpace(dto.InstalledTitles))
+            {
+                result.InstalledTitles.AddRange(dto.InstalledTitles
+                    .Split(new[] { " | " }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(t => t.Trim())
+                    .Where(t => t.Length > 0));
+            }
+            if (!started && result.Succeeded)
+            {
+                _logger.Warning("Привилегированный помощник вернул ненулевой код, хотя результат установки сообщает об успехе");
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(ex, "Не удалось разобрать результат установки драйвера");
+            result.Succeeded = false;
+            result.Error = ex.Message;
+        }
+        finally
+        {
+            try { File.Delete(resultFile); }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Не удалось удалить файл результата установки драйвера");
+            }
+        }
+
+        result.CompletedAt = DateTime.Now;
         return result;
     }
 
@@ -245,5 +362,14 @@ public sealed class WindowsUpdateDriverService : IDriverUpdateService
         public long SizeBytes { get; set; }
         public string? UpdateId { get; set; }
         public bool IsDownloaded { get; set; }
+    }
+
+    private sealed class InstallOutputDto
+    {
+        public bool Succeeded { get; set; }
+        public bool RebootRequired { get; set; }
+        public string? Error { get; set; }
+        public string? InstalledTitles { get; set; }
+        public string? Nonce { get; set; }
     }
 }

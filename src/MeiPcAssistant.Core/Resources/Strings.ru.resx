@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -804,6 +804,9 @@
   <data name="Device_State_Ok" xml:space="preserve">
     <value>Работает нормально</value>
   </data>
+  <data name="Device_State_MissingDriver" xml:space="preserve">
+    <value>Драйвер не установлен</value>
+  </data>
   <data name="Device_HardwareIdFormat" xml:space="preserve">
     <value>HWID: {0}</value>
   </data>
@@ -841,7 +844,7 @@
     <value>Драйверы</value>
   </data>
   <data name="Drivers_Subtitle" xml:space="preserve">
-    <value>Инвентаризация устройств по данным Plug and Play и поиск обновлений драйверов через Windows Update. На этой странице изменения не вносятся.</value>
+    <value>Инвентаризация устройств по данным Plug and Play и установка драйверов через Windows Update с вашим подтверждением.</value>
   </data>
   <data name="Drivers_DevicesSection" xml:space="preserve">
     <value>Устройства и драйверы</value>
@@ -874,7 +877,7 @@
     <value>Обновления драйверов (Windows Update)</value>
   </data>
   <data name="Drivers_UpdatesHint" xml:space="preserve">
-    <value>Здесь выполняется только поиск доступных обновлений драйверов через Windows Update. Ничего не скачивается и не устанавливается автоматически. Установка — отдельный следующий этап.</value>
+    <value>Проверка доступных обновлений драйверов в Windows Update. Установка начинается только после вашего подтверждения и запроса UAC; ничего не устанавливается скрытно.</value>
   </data>
   <data name="Drivers_CheckUpdates" xml:space="preserve">
     <value>Проверить обновления</value>
@@ -907,10 +910,75 @@
     <value>неизвестно</value>
   </data>
   <data name="Drivers_InstructionsTitle" xml:space="preserve">
-    <value>Как будет выполняться установка</value>
+    <value>Как выполняется установка драйверов</value>
   </data>
   <data name="Drivers_InstructionsText" xml:space="preserve">
-    <value>На этом этапе приложение только показывает устройства, версии драйверов и доступные обновления драйверов Windows Update. Установка драйверов пока не автоматизирована: она появится на следующем этапе и будет выполняться только штатными и безопасными механизмами Windows или через официальную страницу загрузки производителя с понятной инструкцией.</value>
+    <value>Программа находит устройства без драйвера и подходящие обновления Windows Update. Установка выполняется только после выбора «Да» в окне подтверждения и подтверждения UAC. Используется штатный механизм Windows Update; если обновление не найдено, доступна официальная страница производителя. После установки может потребоваться перезагрузка.</value>
+  </data>
+  <data name="Drivers_MissingSection" xml:space="preserve">
+    <value>Не установлены драйверы</value>
+  </data>
+  <data name="Drivers_MissingHint" xml:space="preserve">
+    <value>Windows сообщает, что для следующих устройств не установлен драйвер. Если в Windows Update есть подходящее обновление, его можно установить здесь — потребуется подтверждение.</value>
+  </data>
+  <data name="Drivers_InstallNow" xml:space="preserve">
+    <value>Установить драйвер</value>
+  </data>
+  <data name="Drivers_InstallAvailableFormat" xml:space="preserve">
+    <value>Доступно обновление: {0}</value>
+  </data>
+  <data name="Drivers_InstallChecking" xml:space="preserve">
+    <value>Проверяем наличие драйвера в Windows Update…</value>
+  </data>
+  <data name="Drivers_InstallCheckFailedFormat" xml:space="preserve">
+    <value>Не удалось проверить Windows Update: {0}</value>
+  </data>
+  <data name="Drivers_InstallNoMatch" xml:space="preserve">
+    <value>Подходящее обновление не найдено. Установите драйвер из списка ниже или с официальной страницы производителя.</value>
+  </data>
+  <data name="Drivers_InstallNotFound" xml:space="preserve">
+    <value>В Windows Update нет подходящего драйвера для этого устройства. Откройте официальную страницу производителя.</value>
+  </data>
+  <data name="Drivers_ConfirmInstall" xml:space="preserve">
+    <value>Установить драйвер для устройства «{0}»?
+
+Обновление: {1}
+
+Потребуются права администратора (UAC). Продолжить?</value>
+  </data>
+  <data name="Drivers_ConfirmUpdate" xml:space="preserve">
+    <value>Установить обновление драйвера «{0}»?
+
+Потребуются права администратора (UAC). Продолжить?</value>
+  </data>
+  <data name="Drivers_ConfirmInstallLookup" xml:space="preserve">
+    <value>Установить драйвер для устройства «{0}»?
+
+Программа проверит Windows Update и установит подходящий драйвер. Потребуются права администратора (UAC). Продолжить?</value>
+  </data>
+  <data name="Drivers_ConfirmInstallTitle" xml:space="preserve">
+    <value>Установка драйвера</value>
+  </data>
+  <data name="Drivers_InstallInProgress" xml:space="preserve">
+    <value>Установка драйвера… Подтвердите запрос UAC и дождитесь завершения.</value>
+  </data>
+  <data name="Drivers_InstallSuccessFormat" xml:space="preserve">
+    <value>Драйвер установлен: {0}</value>
+  </data>
+  <data name="Drivers_InstallSuccessRebootFormat" xml:space="preserve">
+    <value>Драйвер установлен: {0}. Требуется перезагрузка Windows.</value>
+  </data>
+  <data name="Drivers_InstallIncompleteFormat" xml:space="preserve">
+    <value>Установка завершена, но устройство всё ещё отмечено как проблемное: {0}. Перезагрузите Windows или проверьте диспетчер устройств.</value>
+  </data>
+  <data name="Drivers_InstallFailedFormat" xml:space="preserve">
+    <value>Не удалось установить драйвер: {0}</value>
+  </data>
+  <data name="Drivers_InstallInvalidId" xml:space="preserve">
+    <value>Некорректный идентификатор обновления.</value>
+  </data>
+  <data name="Drivers_InstallNoResult" xml:space="preserve">
+    <value>Установка не запущена: подтверждение UAC отклонено или привилегированный модуль не ответил.</value>
   </data>
   <data name="Nav_Catalog" xml:space="preserve">
     <value>Каталог программ</value>

@@ -18,6 +18,7 @@
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\tray.ico" />
+    <Resource Include="Assets\brand-logo.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MeiPcAssistant.Core\MeiPcAssistant.Core.csproj" />

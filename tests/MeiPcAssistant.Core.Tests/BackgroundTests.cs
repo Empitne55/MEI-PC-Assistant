@@ -135,6 +135,15 @@ public class BackgroundCheckServiceTests
             Calls++;
             return Task.FromResult(Result);
         }
+
+        public Task<DriverInstallResult> InstallDriversAsync(
+            IReadOnlyCollection<string> updateIds,
+            CancellationToken ct = default)
+            => Task.FromResult(new DriverInstallResult
+            {
+                Succeeded = false,
+                Error = "Driver installation is not expected in background checks."
+            });
     }
 
     private static DriverUpdateInfo Update(string id, string title = "") => new()

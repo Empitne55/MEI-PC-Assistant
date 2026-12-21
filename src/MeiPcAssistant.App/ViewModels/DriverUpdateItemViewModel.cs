@@ -8,6 +8,7 @@ public sealed class DriverUpdateItemViewModel
 {
     public DriverUpdateItemViewModel(DriverUpdateInfo update)
     {
+        Update = update;
         var L = LocalizationManager.Instance;
         Title = string.IsNullOrWhiteSpace(update.Title) ? "—" : update.Title;
 
@@ -23,4 +24,6 @@ public sealed class DriverUpdateItemViewModel
 
     public string Title { get; }
     public string Summary { get; }
+    public DriverUpdateInfo Update { get; }
+    public bool CanInstall => !string.IsNullOrWhiteSpace(Update.UpdateId);
 }

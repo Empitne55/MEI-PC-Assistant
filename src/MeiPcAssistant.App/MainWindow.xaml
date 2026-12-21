@@ -28,12 +28,9 @@
                 <DockPanel Margin="0,20,0,16">
                     <StackPanel DockPanel.Dock="Top" Margin="18,0,18,16">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="52" Height="52" CornerRadius="15"
-                                    Background="{DynamicResource AccentSoft}"
-                                    BorderBrush="{DynamicResource AccentPrimary}" BorderThickness="1">
-                                <Image Source="/Assets/app.ico" Width="44" Height="44"
-                                       RenderOptions.BitmapScalingMode="HighQuality"/>
-                            </Border>
+                            <Image Source="/Assets/brand-logo.png" Width="58" Height="58"
+                                   Stretch="Uniform" SnapsToDevicePixels="True"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="{loc:Loc Brand_Name}" FontSize="22" FontWeight="Bold"
                                            Foreground="{DynamicResource AccentPrimary}"/>
@@ -55,6 +52,17 @@
                                FontSize="10" FontWeight="SemiBold" Margin="18,0,0,6"
                                Foreground="{DynamicResource TextSecondary}"/>
 
+                    <Border DockPanel.Dock="Bottom" Background="{DynamicResource AccentSoft}"
+                            BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="1"
+                            CornerRadius="10" Padding="10,7" Margin="16,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentPrimary}"
+                                     VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="{Binding FooterVersion}" FontSize="11"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </Border>
+
                     <ListBox ItemsSource="{Binding NavItems}"
                              SelectedItem="{Binding Selected}"
                              Background="Transparent" BorderThickness="0"
@@ -72,21 +80,6 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
 
-                    <Border DockPanel.Dock="Bottom" Background="{DynamicResource AccentSoft}"
-                            BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="1"
-                            CornerRadius="12" Padding="12,10" Margin="16,0">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentPrimary}"
-                                         VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="{Binding FooterVersion}" FontSize="11"
-                                           Foreground="{DynamicResource TextPrimary}"/>
-                            </StackPanel>
-                            <TextBlock Text="{loc:Loc Brand_Slogan}" FontSize="9"
-                                       Foreground="{DynamicResource TextMuted}" TextTrimming="CharacterEllipsis"
-                                       Margin="0,5,0,0"/>
-                        </StackPanel>
-                    </Border>
                 </DockPanel>
             </Grid>
         </Border>

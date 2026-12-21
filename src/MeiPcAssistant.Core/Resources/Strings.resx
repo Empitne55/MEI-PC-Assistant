@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -804,6 +804,9 @@
   <data name="Device_State_Ok" xml:space="preserve">
     <value>Normal operation</value>
   </data>
+  <data name="Device_State_MissingDriver" xml:space="preserve">
+    <value>Driver not installed</value>
+  </data>
   <data name="Device_HardwareIdFormat" xml:space="preserve">
     <value>HWID: {0}</value>
   </data>
@@ -841,7 +844,7 @@
     <value>Drivers</value>
   </data>
   <data name="Drivers_Subtitle" xml:space="preserve">
-    <value>Device inventory based on Plug and Play data and driver update search through Windows Update. No changes are made on this page.</value>
+    <value>Device inventory based on Plug and Play data and driver installation via Windows Update with your confirmation.</value>
   </data>
   <data name="Drivers_DevicesSection" xml:space="preserve">
     <value>Devices and drivers</value>
@@ -874,7 +877,7 @@
     <value>Driver updates (Windows Update)</value>
   </data>
   <data name="Drivers_UpdatesHint" xml:space="preserve">
-    <value>This only checks for available driver updates through Windows Update. Nothing is downloaded or installed automatically. Installation is planned for a later stage.</value>
+    <value>Checks Windows Update for available driver updates. Installation starts only after your confirmation and a UAC prompt; nothing is installed silently.</value>
   </data>
   <data name="Drivers_CheckUpdates" xml:space="preserve">
     <value>Check for updates</value>
@@ -907,10 +910,75 @@
     <value>unknown</value>
   </data>
   <data name="Drivers_InstructionsTitle" xml:space="preserve">
-    <value>How installation is planned</value>
+    <value>How driver installation works</value>
   </data>
   <data name="Drivers_InstructionsText" xml:space="preserve">
-    <value>At this stage the app only shows devices, driver versions and available Windows Update driver updates. Driver installation is not automated yet: it will be added in a later stage only through safe Windows mechanisms or an official manufacturer download page with clear instructions.</value>
+    <value>The app finds devices without a driver and matching Windows Update updates. Installation runs only after you choose Yes in the confirmation dialog and approve the UAC prompt. It uses the standard Windows Update mechanism; the official device page is available for manual installation if no update is found. A reboot may be required.</value>
+  </data>
+  <data name="Drivers_MissingSection" xml:space="preserve">
+    <value>Drivers not installed</value>
+  </data>
+  <data name="Drivers_MissingHint" xml:space="preserve">
+    <value>Windows reports that the following devices have no driver. If a matching update is available in Windows Update, you can install it here. You will be asked to confirm.</value>
+  </data>
+  <data name="Drivers_InstallNow" xml:space="preserve">
+    <value>Install driver</value>
+  </data>
+  <data name="Drivers_InstallAvailableFormat" xml:space="preserve">
+    <value>Available update: {0}</value>
+  </data>
+  <data name="Drivers_InstallChecking" xml:space="preserve">
+    <value>Checking Windows Update for a driver...</value>
+  </data>
+  <data name="Drivers_InstallCheckFailedFormat" xml:space="preserve">
+    <value>Could not check Windows Update: {0}</value>
+  </data>
+  <data name="Drivers_InstallNoMatch" xml:space="preserve">
+    <value>No matching update was found. Install a driver from the list below or from the manufacturer's official page.</value>
+  </data>
+  <data name="Drivers_InstallNotFound" xml:space="preserve">
+    <value>Windows Update has no matching driver for this device. Open the official manufacturer page.</value>
+  </data>
+  <data name="Drivers_ConfirmInstall" xml:space="preserve">
+    <value>Install the driver for "{0}"?
+
+Update: {1}
+
+Administrator rights (UAC) are required. Continue?</value>
+  </data>
+  <data name="Drivers_ConfirmUpdate" xml:space="preserve">
+    <value>Install the driver update "{0}"?
+
+Administrator rights (UAC) are required. Continue?</value>
+  </data>
+  <data name="Drivers_ConfirmInstallLookup" xml:space="preserve">
+    <value>Install a driver for "{0}"?
+
+The app will check Windows Update and install a matching driver. Administrator rights (UAC) are required. Continue?</value>
+  </data>
+  <data name="Drivers_ConfirmInstallTitle" xml:space="preserve">
+    <value>Driver installation</value>
+  </data>
+  <data name="Drivers_InstallInProgress" xml:space="preserve">
+    <value>Installing the driver... Confirm the UAC prompt and wait for completion.</value>
+  </data>
+  <data name="Drivers_InstallSuccessFormat" xml:space="preserve">
+    <value>Driver installed: {0}</value>
+  </data>
+  <data name="Drivers_InstallSuccessRebootFormat" xml:space="preserve">
+    <value>Driver installed: {0}. Restart Windows to finish.</value>
+  </data>
+  <data name="Drivers_InstallIncompleteFormat" xml:space="preserve">
+    <value>Installation finished, but the device is still reported as problematic: {0}. Restart Windows or check Device Manager.</value>
+  </data>
+  <data name="Drivers_InstallFailedFormat" xml:space="preserve">
+    <value>Could not install the driver: {0}</value>
+  </data>
+  <data name="Drivers_InstallInvalidId" xml:space="preserve">
+    <value>Invalid update identifier.</value>
+  </data>
+  <data name="Drivers_InstallNoResult" xml:space="preserve">
+    <value>Installation did not start: UAC confirmation was declined or the privileged helper did not respond.</value>
   </data>
   <data name="Nav_Catalog" xml:space="preserve">
     <value>Catalog</value>
