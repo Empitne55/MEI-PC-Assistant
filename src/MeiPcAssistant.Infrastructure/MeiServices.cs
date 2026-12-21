@@ -15,6 +15,7 @@ using MeiPcAssistant.Infrastructure.Reports;
 using MeiPcAssistant.Infrastructure.Scanning;
 using MeiPcAssistant.Infrastructure.Scheduling;
 using MeiPcAssistant.Infrastructure.Settings;
+using MeiPcAssistant.Infrastructure.Updates;
 using MeiPcAssistant.Infrastructure.Windows;
 
 namespace MeiPcAssistant.Infrastructure;
@@ -44,6 +45,7 @@ public static class MeiServices
         services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();
         services.AddSingleton<IDriverUpdateService, WindowsUpdateDriverService>();
         services.AddSingleton<IExternalLinkService, ExternalLinkService>();
+        services.AddSingleton<IAppUpdateService, GitHubAppUpdateService>();
         services.AddSingleton<ISoftwareCatalogService, SoftwareCatalogService>();
         services.AddSingleton<ISoftwareInstallService, SoftwareInstallService>();
         services.AddSingleton<IWindowsInfoService, WmiWindowsInfoService>();

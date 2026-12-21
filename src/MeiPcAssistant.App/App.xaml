@@ -47,6 +47,12 @@
             <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
                 <views:HistoryPage/>
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CommunityViewModel}">
+                <views:CommunityPage/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SupportViewModel}">
+                <views:SupportPage/>
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsPage/>
             </DataTemplate>

@@ -30,6 +30,49 @@
                                Text="{loc:Loc Settings_SecurityText2}"/>
                 </StackPanel>
             </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Update_Title}"/>
+                    <TextBlock Style="{StaticResource Secondary}">
+                        <Run Text="{loc:Loc Settings_VersionLabel}"/>
+                        <Run Text=" "/>
+                        <Run Text="{Binding Version, Mode=OneWay}"/>
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="{loc:Loc Update_CheckButton}"
+                                Command="{Binding CheckUpdateCommand}"
+                                IsEnabled="{Binding CanCheckUpdate}"
+                                Margin="0,0,8,0"/>
+                        <Button Style="{StaticResource GhostButton}"
+                                Content="{loc:Loc Update_OpenReleasePage}"
+                                Command="{Binding OpenReleasePageCommand}"
+                                Margin="0,0,8,0"/>
+                        <Button Style="{StaticResource GhostButton}"
+                                Content="{loc:Loc Update_OpenReleasesPage}"
+                                Command="{Binding OpenReleasesPageCommand}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding UpdateStatus}"
+                               Style="{StaticResource Secondary}"
+                               Margin="0,10,0,0"/>
+                    <StackPanel Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVisibility}}"
+                                Margin="0,10,0,0">
+                        <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Update_LatestLabel}"/>
+                        <TextBlock Text="{Binding LatestVersion}" Margin="0,0,0,6"/>
+                        <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Update_NotesLabel}"/>
+                        <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+                            <TextBlock Text="{Binding ReleaseNotes}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                        </ScrollViewer>
+                        <Button Content="{loc:Loc Update_InstallButton}"
+                                Command="{Binding InstallUpdateCommand}"
+                                IsEnabled="{Binding CanInstallUpdate}"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Secondary}"
+                               Text="{loc:Loc Update_Hint}"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

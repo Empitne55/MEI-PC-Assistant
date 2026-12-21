@@ -1,477 +1,1634 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Brand_Name" xml:space="preserve"><value>MEI</value></data>
-  <data name="Brand_Product" xml:space="preserve"><value>PC Assistant</value></data>
-  <data name="Brand_Slogan" xml:space="preserve"><value>Your PC. Your Control.</value></data>
-  <data name="Footer_Version" xml:space="preserve"><value>Версия {0}</value></data>
-  <data name="Nav_Home" xml:space="preserve"><value>Главная</value></data>
-  <data name="Nav_Diagnostics" xml:space="preserve"><value>Диагностика ПК</value></data>
-  <data name="Nav_Optimization" xml:space="preserve"><value>Оптимизация Windows</value></data>
-  <data name="Nav_Monitoring" xml:space="preserve"><value>Мониторинг</value></data>
-  <data name="Nav_Autostart" xml:space="preserve"><value>Автозагрузка</value></data>
-  <data name="Nav_History" xml:space="preserve"><value>История изменений</value></data>
-  <data name="Nav_Settings" xml:space="preserve"><value>Настройки</value></data>
-  <data name="Home_Title" xml:space="preserve"><value>MEI PC Assistant</value></data>
-  <data name="Home_Subtitle" xml:space="preserve"><value>Диагностика и безопасная оптимизация ПК. Никаких фиктивных результатов — только реальные измерения.</value></data>
-  <data name="Home_Scan_Title" xml:space="preserve"><value>Полное сканирование компьютера</value></data>
-  <data name="Home_Scan_Description" xml:space="preserve"><value>Определим оборудование, состояние Windows, автозагрузку и системные настройки, затем дадим индивидуальные рекомендации.</value></data>
-  <data name="Home_Scan_Button" xml:space="preserve"><value>Сканировать компьютер</value></data>
-  <data name="Home_Features_Title" xml:space="preserve"><value>Возможности приложения</value></data>
-  <data name="Home_Feature_Scan" xml:space="preserve"><value>▸ Сканирование оборудования и Windows</value></data>
-  <data name="Home_Feature_Monitoring" xml:space="preserve"><value>▸ Мониторинг CPU / GPU / RAM</value></data>
-  <data name="Home_Feature_Autostart" xml:space="preserve"><value>▸ Анализ автозагрузки</value></data>
-  <data name="Home_Feature_Tweaks" xml:space="preserve"><value>▸ Безопасные настройки Windows с откатом</value></data>
-  <data name="Home_Feature_Report" xml:space="preserve"><value>▸ Отчёт о состоянии ПК</value></data>
-  <data name="Home_LastScan_None" xml:space="preserve"><value>Сканирование ещё не выполнялось.</value></data>
-  <data name="Home_LastScan_Format" xml:space="preserve"><value>Последнее сканирование: {0:g} &#183; {1}</value></data>
-  <data name="Home_HistoryUnavailable" xml:space="preserve"><value>История недоступна.</value></data>
-  <data name="Diag_Title" xml:space="preserve"><value>Диагностика ПК</value></data>
-  <data name="Diag_WindowsFormat" xml:space="preserve"><value>{0} {1} (сборка {2})</value></data>
-  <data name="Diag_ScanButton" xml:space="preserve"><value>Сканировать</value></data>
-  <data name="Diag_ExportButton" xml:space="preserve"><value>Экспорт отчёта</value></data>
-  <data name="Diag_Section_Hardware" xml:space="preserve"><value>Оборудование</value></data>
-  <data name="Diag_Processor" xml:space="preserve"><value>Процессор</value></data>
-  <data name="Diag_Gpu" xml:space="preserve"><value>Видеокарта</value></data>
-  <data name="Diag_Memory" xml:space="preserve"><value>Оперативная память</value></data>
-  <data name="Diag_Motherboard" xml:space="preserve"><value>Материнская плата</value></data>
-  <data name="Diag_Section_Windows" xml:space="preserve"><value>Windows</value></data>
-  <data name="Diag_GameMode" xml:space="preserve"><value>Game Mode</value></data>
-  <data name="Diag_Hags" xml:space="preserve"><value>HAGS (аппаратное планирование GPU)</value></data>
-  <data name="Diag_Defender" xml:space="preserve"><value>Windows Defender</value></data>
-  <data name="Diag_Trim" xml:space="preserve"><value>TRIM</value></data>
-  <data name="Diag_PowerPlan" xml:space="preserve"><value>Схема питания</value></data>
-  <data name="Diag_Findings" xml:space="preserve"><value>Найденные проблемы</value></data>
-  <data name="Diag_Status_Initial" xml:space="preserve"><value>Нажмите &#171;Сканировать компьютер&#187;, чтобы начать.</value></data>
-  <data name="Diag_Status_ScanDone" xml:space="preserve"><value>Сканирование завершено: {0} находок.</value></data>
-  <data name="Diag_Status_ScanError" xml:space="preserve"><value>Ошибка сканирования: {0}</value></data>
-  <data name="Diag_Status_ReportSaved" xml:space="preserve"><value>Отчёт сохранён: {0}</value></data>
-  <data name="Diag_Bool_Enabled" xml:space="preserve"><value>Включено</value></data>
-  <data name="Diag_Bool_Disabled" xml:space="preserve"><value>Выключено</value></data>
-  <data name="Diag_Bool_Unknown" xml:space="preserve"><value>Не определено</value></data>
-  <data name="Severity_Critical" xml:space="preserve"><value>Критическая</value></data>
-  <data name="Severity_Important" xml:space="preserve"><value>Важная</value></data>
-  <data name="Severity_Check" xml:space="preserve"><value>Рекомендуется проверить</value></data>
-  <data name="Severity_Ok" xml:space="preserve"><value>Не требует изменений</value></data>
-  <data name="Severity_NotSupported" xml:space="preserve"><value>Не поддерживается данным оборудованием</value></data>
-  <data name="Opt_Title" xml:space="preserve"><value>Оптимизация Windows</value></data>
-  <data name="Opt_ApplyAllSafe" xml:space="preserve"><value>Применить безопасные</value></data>
-  <data name="Opt_RevertAll" xml:space="preserve"><value>Отменить все</value></data>
-  <data name="Opt_CurrentState" xml:space="preserve"><value>Текущее состояние</value></data>
-  <data name="Opt_ProposedState" xml:space="preserve"><value>Предлагаемое</value></data>
-  <data name="Opt_AppliedByMe" xml:space="preserve"><value>✓ Применено приложением</value></data>
-  <data name="Opt_RequiresElevation" xml:space="preserve"><value>⚠ Требует прав администратора</value></data>
-  <data name="Opt_Apply" xml:space="preserve"><value>Применить</value></data>
-  <data name="Opt_Revert" xml:space="preserve"><value>Отменить</value></data>
-  <data name="Opt_LoadError" xml:space="preserve"><value>Не удалось прочитать настройки: {0}</value></data>
-  <data name="Tweak_State_Disabled" xml:space="preserve"><value>0 (выключено)</value></data>
-  <data name="Tweak_State_RestrictionEnabled" xml:space="preserve"><value>1 (включено ограничение)</value></data>
-  <data name="Tweak_NotSet" xml:space="preserve"><value>&lt;не задано&gt;</value></data>
-  <data name="Monitor_Title" xml:space="preserve"><value>Мониторинг оборудования</value></data>
-  <data name="Monitor_Start" xml:space="preserve"><value>Запустить</value></data>
-  <data name="Monitor_Stop" xml:space="preserve"><value>Остановить</value></data>
-  <data name="Monitor_Subtitle" xml:space="preserve"><value>Датчики читаются через LibreHardwareMonitor. Показываются только реально доступные значения.</value></data>
-  <data name="SensorType_Voltage" xml:space="preserve"><value>Напряжение</value></data>
-  <data name="SensorType_Current" xml:space="preserve"><value>Ток</value></data>
-  <data name="SensorType_Power" xml:space="preserve"><value>Мощность</value></data>
-  <data name="SensorType_Clock" xml:space="preserve"><value>Частота</value></data>
-  <data name="SensorType_Temperature" xml:space="preserve"><value>Температура</value></data>
-  <data name="SensorType_Load" xml:space="preserve"><value>Загрузка</value></data>
-  <data name="SensorType_Frequency" xml:space="preserve"><value>Частота</value></data>
-  <data name="SensorType_Fan" xml:space="preserve"><value>Вентилятор</value></data>
-  <data name="SensorType_Flow" xml:space="preserve"><value>Поток</value></data>
-  <data name="SensorType_Control" xml:space="preserve"><value>Управление</value></data>
-  <data name="SensorType_Level" xml:space="preserve"><value>Уровень</value></data>
-  <data name="SensorType_Factor" xml:space="preserve"><value>Коэффициент</value></data>
-  <data name="SensorType_Data" xml:space="preserve"><value>Данные</value></data>
-  <data name="SensorType_SmallData" xml:space="preserve"><value>Малые данные</value></data>
-  <data name="SensorType_Throughput" xml:space="preserve"><value>Пропускная способность</value></data>
-  <data name="SensorType_TimeSpan" xml:space="preserve"><value>Время</value></data>
-  <data name="SensorType_Energy" xml:space="preserve"><value>Энергия</value></data>
-  <data name="SensorType_Noise" xml:space="preserve"><value>Шум</value></data>
-  <data name="SensorType_Humidity" xml:space="preserve"><value>Влажность</value></data>
-  <data name="SensorType_Conductivity" xml:space="preserve"><value>Проводимость</value></data>
-  <data name="SensorType_AirPressure" xml:space="preserve"><value>Давление воздуха</value></data>
-  <data name="Auto_Title" xml:space="preserve"><value>Управление автозагрузкой</value></data>
-  <data name="Auto_Refresh" xml:space="preserve"><value>Обновить</value></data>
-  <data name="Auto_Status_Loading" xml:space="preserve"><value>Загрузка…</value></data>
-  <data name="Auto_Status_Loaded" xml:space="preserve"><value>Записей автозагрузки: {0}</value></data>
-  <data name="Auto_Status_LoadError" xml:space="preserve"><value>Не удалось прочитать автозагрузку: {0}</value></data>
-  <data name="AutostartSource_Registry" xml:space="preserve"><value>Реестр</value></data>
-  <data name="AutostartSource_StartupFolder" xml:space="preserve"><value>Папка автозагрузки</value></data>
-  <data name="AutostartSource_ScheduledTask" xml:space="preserve"><value>Планировщик заданий</value></data>
-  <data name="History_Title" xml:space="preserve"><value>История изменений</value></data>
-  <data name="History_Refresh" xml:space="preserve"><value>Обновить</value></data>
-  <data name="History_RevertAll" xml:space="preserve"><value>Откатить все изменения</value></data>
-  <data name="History_Section_Changes" xml:space="preserve"><value>Применённые изменения</value></data>
-  <data name="History_Section_Scans" xml:space="preserve"><value>История сканирований</value></data>
-  <data name="History_RevertedSuffix" xml:space="preserve"><value> (откачено)</value></data>
-  <data name="History_LoadError" xml:space="preserve"><value>Не удалось прочитать историю: {0}</value></data>
-  <data name="History_NoChanges" xml:space="preserve"><value>Нет изменений для отката.</value></data>
-  <data name="History_FindingsCount" xml:space="preserve"><value>Находок: {0}</value></data>
-  <data name="Settings_Title" xml:space="preserve"><value>Настройки приложения</value></data>
-  <data name="Settings_Section_General" xml:space="preserve"><value>Основные</value></data>
-  <data name="Settings_LanguageLabel" xml:space="preserve"><value>Язык интерфейса</value></data>
-  <data name="Settings_VersionLabel" xml:space="preserve"><value>Версия</value></data>
-  <data name="Settings_DatabaseLabel" xml:space="preserve"><value>База данных</value></data>
-  <data name="Settings_LogsLabel" xml:space="preserve"><value>Журналы</value></data>
-  <data name="Settings_Section_Security" xml:space="preserve"><value>Безопасность</value></data>
-  <data name="Settings_SecurityText1" xml:space="preserve"><value>Приложение работает с минимально необходимыми правами. Операции, требующие прав администратора, выполняются отдельным модулем с запросом UAC.</value></data>
-  <data name="Settings_SecurityText2" xml:space="preserve"><value>Никакие данные не отправляются без вашего согласия. Сторонние зависимости проверены по лицензиям (см. THIRD-PARTY-NOTICES).</value></data>
-  <data name="Language_Russian" xml:space="preserve"><value>Русский</value></data>
-  <data name="Language_English" xml:space="preserve"><value>English</value></data>
-  <data name="Tweak_disable_start_suggestions_Title" xml:space="preserve"><value>Отключить предложения в меню &#171;Пуск&#187;</value></data>
-  <data name="Tweak_disable_start_suggestions_Description" xml:space="preserve"><value>Убирает рекламные и рекомендуемые приложения в меню &#171;Пуск&#187;.</value></data>
-  <data name="Tweak_disable_start_suggestions_Reason" xml:space="preserve"><value>Снижает фоновую активность ContentDeliveryManager.</value></data>
-  <data name="Tweak_disable_start_suggestions_ExpectedEffect" xml:space="preserve"><value>Чище меню &#171;Пуск&#187;, меньше фоновых обращений.</value></data>
-  <data name="Tweak_disable_start_suggestions_Risks" xml:space="preserve"><value>Нет. Только косметика и рекомендации.</value></data>
-  <data name="Tweak_disable_ads_explorer_Title" xml:space="preserve"><value>Отключить рекламу в проводнике</value></data>
-  <data name="Tweak_disable_ads_explorer_Description" xml:space="preserve"><value>Отключает уведомления об OneDrive и подсказки в проводнике.</value></data>
-  <data name="Tweak_disable_ads_explorer_Reason" xml:space="preserve"><value>Проводник не должен показывать рекламу.</value></data>
-  <data name="Tweak_disable_ads_explorer_ExpectedEffect" xml:space="preserve"><value>Меньше навязчивых уведомлений.</value></data>
-  <data name="Tweak_disable_ads_explorer_Risks" xml:space="preserve"><value>Нет.</value></data>
-  <data name="Tweak_disable_tailored_experiences_Title" xml:space="preserve"><value>Отключить &#171;адаптированные&#187; предложения</value></data>
-  <data name="Tweak_disable_tailored_experiences_Description" xml:space="preserve"><value>Запрещает использовать диагностику для персонализированной рекламы.</value></data>
-  <data name="Tweak_disable_tailored_experiences_Reason" xml:space="preserve"><value>Сокращает телеметрию и рекламные рекомендации.</value></data>
-  <data name="Tweak_disable_tailored_experiences_ExpectedEffect" xml:space="preserve"><value>Меньше персонализированных предложений.</value></data>
-  <data name="Tweak_disable_tailored_experiences_Risks" xml:space="preserve"><value>Нет.</value></data>
-  <data name="Tweak_disable_content_delivery_Title" xml:space="preserve"><value>Отключить доставку рекламного контента</value></data>
-  <data name="Tweak_disable_content_delivery_Description" xml:space="preserve"><value>Глобально запрещает доставку рекламного/предлагаемого контента.</value></data>
-  <data name="Tweak_disable_content_delivery_Reason" xml:space="preserve"><value>Снижает фоновую сетевую активность.</value></data>
-  <data name="Tweak_disable_content_delivery_ExpectedEffect" xml:space="preserve"><value>Меньше фоновых обращений к серверам Microsoft.</value></data>
-  <data name="Tweak_disable_content_delivery_Risks" xml:space="preserve"><value>Нет.</value></data>
-  <data name="Tweak_disable_silent_installed_apps_Title" xml:space="preserve"><value>Отключить тихую установку рекламных приложений</value></data>
-  <data name="Tweak_disable_silent_installed_apps_Description" xml:space="preserve"><value>Запрещает Windows тихо устанавливать предложенные приложения.</value></data>
-  <data name="Tweak_disable_silent_installed_apps_Reason" xml:space="preserve"><value>Не даёт Windows ставить ненужные приложения без спроса.</value></data>
-  <data name="Tweak_disable_silent_installed_apps_ExpectedEffect" xml:space="preserve"><value>Меньше мусорных приложений.</value></data>
-  <data name="Tweak_disable_silent_installed_apps_Risks" xml:space="preserve"><value>Нет.</value></data>
-  <data name="Tweak_disable_consumer_experiences_Title" xml:space="preserve"><value>Отключить потребительские предложения (требует прав)</value></data>
-  <data name="Tweak_disable_consumer_experiences_Description" xml:space="preserve"><value>Отключает Consumer Experiences для пользователя (HKLM).</value></data>
-  <data name="Tweak_disable_consumer_experiences_Reason" xml:space="preserve"><value>Отключает предустановку потребительских приложений.</value></data>
-  <data name="Tweak_disable_consumer_experiences_ExpectedEffect" xml:space="preserve"><value>Меньше предустановленных приложений.</value></data>
-  <data name="Tweak_disable_consumer_experiences_Risks" xml:space="preserve"><value>Нет. Применяется через привилегированный модуль (UAC).</value></data>
-  <data name="Tweak_disable_bing_search_Title" xml:space="preserve"><value>Отключить веб-результаты Bing в поиске</value></data>
-  <data name="Tweak_disable_bing_search_Description" xml:space="preserve"><value>Убирает результаты из интернета в поиске меню &#171;Пуск&#187;.</value></data>
-  <data name="Tweak_disable_bing_search_Reason" xml:space="preserve"><value>Локальный поиск быстрее и приватнее.</value></data>
-  <data name="Tweak_disable_bing_search_ExpectedEffect" xml:space="preserve"><value>Мгновенный локальный поиск без сетевых запросов.</value></data>
-  <data name="Tweak_disable_bing_search_Risks" xml:space="preserve"><value>Пропадут веб-результаты в поиске &#171;Пуска&#187;.</value></data>
-  <data name="Tweak_disable_lock_screen_tips_Title" xml:space="preserve"><value>Отключить советы на экране блокировки</value></data>
-  <data name="Tweak_disable_lock_screen_tips_Description" xml:space="preserve"><value>Отключает &#171;интересные факты&#187; и рекламу на экране блокировки.</value></data>
-  <data name="Tweak_disable_lock_screen_tips_Reason" xml:space="preserve"><value>Экран блокировки без рекламы.</value></data>
-  <data name="Tweak_disable_lock_screen_tips_ExpectedEffect" xml:space="preserve"><value>Меньше фоновых обращений.</value></data>
-  <data name="Tweak_disable_lock_screen_tips_Risks" xml:space="preserve"><value>Нет.</value></data>
-  <data name="Tweak_NotFound" xml:space="preserve"><value>Настройка &#39;{0}&#39; не найдена.</value></data>
-  <data name="Tweak_NoBackup" xml:space="preserve"><value>Нет сохранённой резервной копии для этой настройки.</value></data>
-  <data name="Tweak_AlreadyReverted" xml:space="preserve"><value>Настройка уже откачена.</value></data>
-  <data name="Tweak_GroupApplied" xml:space="preserve"><value>Применено настроек: {0} из {1}.</value></data>
-  <data name="Tweak_GroupAppliedWithSkipped" xml:space="preserve"><value>Применено настроек: {0} из {1}; требующих прав пропущено: {2} (примените их отдельно).</value></data>
-  <data name="Tweak_GroupReverted" xml:space="preserve"><value>Откачено настроек: {0} из {1}.</value></data>
-  <data name="Tweak_BackupRequiredFailed" xml:space="preserve"><value>Изменение не выполнено — не удалось сохранить резервную копию: {0}</value></data>
-  <data name="Tweak_VerifiedFalse" xml:space="preserve"><value>Значение записано, но проверка не подтвердила изменение.</value></data>
-  <data name="Tweak_AppliedVerified" xml:space="preserve"><value>Применено и проверено.</value></data>
-  <data name="Tweak_RevertVerifyFailed" xml:space="preserve"><value>Откат записан, но проверка не подтвердила восстановление исходного значения.</value></data>
-  <data name="Tweak_Reverted" xml:space="preserve"><value>Откачено.</value></data>
-  <data name="Tweak_ElevationFailed" xml:space="preserve"><value>Привилегированная операция не выполнена (запрос UAC отклонён или модуль недоступен).</value></data>
-  <data name="Tweak_NoRegistryRights" xml:space="preserve"><value>Нет прав на запись в реестр (нужен привилегированный модуль).</value></data>
-  <data name="Tweak_WriteError" xml:space="preserve"><value>Ошибка записи: {0}</value></data>
-  <data name="Backup_Saved" xml:space="preserve"><value>Резервная копия сохранена.</value></data>
-  <data name="Backup_RecordFailed" xml:space="preserve"><value>Не удалось сохранить резервную копию: {0}</value></data>
-  <data name="Backup_Reverted" xml:space="preserve"><value>Откат записан в историю.</value></data>
-  <data name="Backup_RevertFailed" xml:space="preserve"><value>Не удалось записать откат: {0}</value></data>
-  <data name="ValueSerializer_UnsupportedType" xml:space="preserve"><value>Неподдерживаемый тип значения для резервного копирования: {0}. Поддерживаются int, long, ulong, string и null.</value></data>
-  <data name="ValueSerializer_Corrupted" xml:space="preserve"><value>Повреждённая резервная копия значения: &#39;{0}&#39;.</value></data>
-  <data name="Scan_Stage_Hardware" xml:space="preserve"><value>Сбор информации об оборудовании</value></data>
-  <data name="Scan_Stage_Windows" xml:space="preserve"><value>Сбор информации о Windows</value></data>
-  <data name="Scan_Stage_Autostart" xml:space="preserve"><value>Анализ автозагрузки</value></data>
-  <data name="Scan_Stage_Tweaks" xml:space="preserve"><value>Анализ системных настроек</value></data>
-  <data name="Scan_Stage_Recommendations" xml:space="preserve"><value>Формирование рекомендаций</value></data>
-  <data name="Scan_Stage_Done" xml:space="preserve"><value>Готово</value></data>
-  <data name="PowerPlan_Balanced" xml:space="preserve"><value>Сбалансированный</value></data>
-  <data name="PowerPlan_HighPerformance" xml:space="preserve"><value>Высокая производительность</value></data>
-  <data name="PowerPlan_PowerSaver" xml:space="preserve"><value>Экономия энергии</value></data>
-  <data name="PowerPlan_Ultimate" xml:space="preserve"><value>Максимальная производительность</value></data>
-  <data name="Rec_CpuMissing_Title" xml:space="preserve"><value>Процессор не определён</value></data>
-  <data name="Rec_CpuMissing_Desc" xml:space="preserve"><value>WMI не вернул данные о процессоре.</value></data>
-  <data name="Rec_CpuMissing_Rec" xml:space="preserve"><value>Проверьте доступность службы WMI.</value></data>
-  <data name="Rec_RamLow_Title" xml:space="preserve"><value>Недостаточно ОЗУ для современных игр</value></data>
-  <data name="Rec_RamLow_Desc" xml:space="preserve"><value>Установлено {0:F1} ГБ.</value></data>
-  <data name="Rec_RamLow_Rec" xml:space="preserve"><value>Для игровых задач рекомендуется не менее 16 ГБ.</value></data>
-  <data name="Rec_RamBorder_Title" xml:space="preserve"><value>ОЗУ на нижней границе для игр</value></data>
-  <data name="Rec_RamBorder_Desc" xml:space="preserve"><value>Установлено {0:F1} ГБ.</value></data>
-  <data name="Rec_RamBorder_Rec" xml:space="preserve"><value>Рассмотрите увеличение до 16 ГБ для комфортных игр.</value></data>
-  <data name="Rec_GpuMissing_Title" xml:space="preserve"><value>Видеокарта не определена</value></data>
-  <data name="Rec_GpuMissing_Desc" xml:space="preserve"><value>WMI не вернул данных о видеокарте.</value></data>
-  <data name="Rec_GpuMissing_Rec" xml:space="preserve"><value>Проверьте драйверы и службу WMI.</value></data>
-  <data name="Rec_IntegratedGpu_Title" xml:space="preserve"><value>Используется встроенная графика</value></data>
-  <data name="Rec_IntegratedGpu_Desc" xml:space="preserve"><value>Определена видеокарта: {0}.</value></data>
-  <data name="Rec_IntegratedGpu_Rec" xml:space="preserve"><value>Для игр рекомендуется дискретная видеокарта.</value></data>
-  <data name="Rec_TrimOff_Title" xml:space="preserve"><value>TRIM отключён</value></data>
-  <data name="Rec_TrimOff_Desc" xml:space="preserve"><value>TRIM отключён на уровне системы — со временем это замедляет SSD.</value></data>
-  <data name="Rec_TrimOff_Rec" xml:space="preserve"><value>Включите TRIM. Не отключайте его ради сомнительных твиков.</value></data>
-  <data name="Rec_DefenderOff_Title" xml:space="preserve"><value>Windows Defender отключён</value></data>
-  <data name="Rec_DefenderOff_Desc" xml:space="preserve"><value>Обнаружено, что антивирусная защита отключена.</value></data>
-  <data name="Rec_DefenderOff_Rec" xml:space="preserve"><value>Включите Windows Defender. Не отключайте защиту ради прироста производительности.</value></data>
-  <data name="Rec_GameModeOff_Title" xml:space="preserve"><value>Game Mode выключен</value></data>
-  <data name="Rec_GameModeOff_Desc" xml:space="preserve"><value>Игровой режим Windows отключён.</value></data>
-  <data name="Rec_GameModeOff_Rec" xml:space="preserve"><value>Включите Game Mode в параметрах Windows.</value></data>
-  <data name="Rec_HagsOff_Title" xml:space="preserve"><value>HAGS выключен</value></data>
-  <data name="Rec_HagsOff_Desc" xml:space="preserve"><value>Аппаратное планирование GPU (HAGS) отключено.</value></data>
-  <data name="Rec_HagsOff_Rec" xml:space="preserve"><value>HAGS можно включить; на части систем даёт прирост, на части — нет. Проверьте индивидуально.</value></data>
-  <data name="Rec_ManyAutostart_Title" xml:space="preserve"><value>Много программ в автозагрузке</value></data>
-  <data name="Rec_ManyAutostart_Desc" xml:space="preserve"><value>Обнаружено {0} записей автозагрузки.</value></data>
-  <data name="Rec_ManyAutostart_Rec" xml:space="preserve"><value>Отключите неиспользуемые программы, чтобы ускорить загрузку и снизить фоновую нагрузку.</value></data>
-  <data name="Report_Title" xml:space="preserve"><value>MEI PC Assistant — отчёт о состоянии ПК</value></data>
-  <data name="Report_Generated" xml:space="preserve"><value>Сформировано: {0:yyyy-MM-dd HH:mm:ss}</value></data>
-  <data name="Report_Section_Hardware" xml:space="preserve"><value>Оборудование</value></data>
-  <data name="Report_Cpu" xml:space="preserve"><value>CPU: {0}</value></data>
-  <data name="Report_Gpu" xml:space="preserve"><value>GPU: {0} (драйвер {1})</value></data>
-  <data name="Report_Ram" xml:space="preserve"><value>RAM: {0}</value></data>
-  <data name="Report_Motherboard" xml:space="preserve"><value>Материнская плата: {0}</value></data>
-  <data name="Report_Section_Windows" xml:space="preserve"><value>Windows</value></data>
-  <data name="Report_GameMode" xml:space="preserve"><value>Game Mode: {0}</value></data>
-  <data name="Report_Hags" xml:space="preserve"><value>HAGS: {0}</value></data>
-  <data name="Report_Defender" xml:space="preserve"><value>Defender: {0}</value></data>
-  <data name="Report_Trim" xml:space="preserve"><value>TRIM: {0}</value></data>
-  <data name="Report_PowerPlan" xml:space="preserve"><value>Схема питания: {0}</value></data>
-  <data name="Report_Section_Findings" xml:space="preserve"><value>Найденные проблемы</value></data>
-  <data name="Report_NoFindings" xml:space="preserve"><value>Проблем не обнаружено.</value></data>
-  <data name="Report_FindingFormat" xml:space="preserve"><value>- [{0}] {1}: {2} Рекомендация: {3}</value></data>
-  <data name="Report_Section_Autostart" xml:space="preserve"><value>Автозагрузка</value></data>
-  <data name="Report_AutostartEmpty" xml:space="preserve"><value>Пусто.</value></data>
-  <data name="Report_HtmlTitle" xml:space="preserve"><value>MEI отчёт</value></data>
-  <data name="Report_Bool_Unknown" xml:space="preserve"><value>не определено</value></data>
-  <data name="Report_Bool_Enabled" xml:space="preserve"><value>включено</value></data>
-  <data name="Report_Bool_Disabled" xml:space="preserve"><value>выключено</value></data>
-  <data name="Unit_GB" xml:space="preserve"><value>ГБ</value></data>
-  <data name="Scan_Stage_Devices" xml:space="preserve"><value>Сканирование устройств</value></data>
-  <data name="Diag_Section_Devices" xml:space="preserve"><value>Устройства</value></data>
-  <data name="Diag_DevicesSummary" xml:space="preserve"><value>Устройств: {0}, с проблемами: {1}</value></data>
-  <data name="Diag_DevicesExpand" xml:space="preserve"><value>Список устройств</value></data>
-  <data name="Diag_DevicesEmpty" xml:space="preserve"><value>Устройства не обнаружены.</value></data>
-  <data name="DeviceCategory_Processor" xml:space="preserve"><value>Процессор</value></data>
-  <data name="DeviceCategory_Graphics" xml:space="preserve"><value>Видеоадаптер</value></data>
-  <data name="DeviceCategory_Monitor" xml:space="preserve"><value>Монитор</value></data>
-  <data name="DeviceCategory_Chipset" xml:space="preserve"><value>Чипсет / система</value></data>
-  <data name="DeviceCategory_Storage" xml:space="preserve"><value>Накопители</value></data>
-  <data name="DeviceCategory_Ethernet" xml:space="preserve"><value>Ethernet</value></data>
-  <data name="DeviceCategory_Wifi" xml:space="preserve"><value>Wi-Fi</value></data>
-  <data name="DeviceCategory_Bluetooth" xml:space="preserve"><value>Bluetooth</value></data>
-  <data name="DeviceCategory_Audio" xml:space="preserve"><value>Звук</value></data>
-  <data name="DeviceCategory_Usb" xml:space="preserve"><value>USB</value></data>
-  <data name="DeviceCategory_Input" xml:space="preserve"><value>Устройства ввода</value></data>
-  <data name="DeviceCategory_Printer" xml:space="preserve"><value>Принтеры</value></data>
-  <data name="DeviceCategory_Other" xml:space="preserve"><value>Другое</value></data>
-  <data name="Device_DriverFormat" xml:space="preserve"><value>Драйвер: {0} · {1} · {2}</value></data>
-  <data name="Device_DriverUnknown" xml:space="preserve"><value>Данные о драйвере недоступны</value></data>
-  <data name="Device_ProblemFormat" xml:space="preserve"><value>Код проблемы: {0}</value></data>
-  <data name="Device_State_Ok" xml:space="preserve"><value>Работает нормально</value></data>
-  <data name="Device_HardwareIdFormat" xml:space="preserve"><value>HWID: {0}</value></data>
-  <data name="Report_Section_Devices" xml:space="preserve"><value>Устройства</value></data>
-  <data name="Report_DevicesEmpty" xml:space="preserve"><value>PnP-устройства не найдены.</value></data>
-  <data name="Report_DeviceFormat" xml:space="preserve"><value>- {0} [{1}] — {2}; драйвер: {3}; состояние: {4}; HWID: {5}</value></data>
-  <data name="Report_DeviceDriverUnknown" xml:space="preserve"><value>нет данных</value></data>
-  <data name="Report_DeviceStatusOk" xml:space="preserve"><value>OK</value></data>
-  <data name="Report_DeviceProblemFormat" xml:space="preserve"><value>код проблемы {0}</value></data>
-  <data name="Rec_DeviceProblem_Title" xml:space="preserve"><value>{0}: код проблемы {1}</value></data>
-  <data name="Rec_DeviceProblem_Desc" xml:space="preserve"><value>Windows сообщает код проблемы {0} для устройства «{1}» (класс {2}).</value></data>
-  <data name="Rec_DeviceProblem_Rec" xml:space="preserve"><value>Откройте Диспетчер устройств, проверьте подключение устройства и при необходимости установите официальный драйвер производителя ПК или устройства.</value></data>
-  <data name="Nav_Drivers" xml:space="preserve"><value>Драйверы</value></data>
-  <data name="Drivers_Title" xml:space="preserve"><value>Драйверы</value></data>
-  <data name="Drivers_Subtitle" xml:space="preserve"><value>Инвентаризация устройств по данным Plug and Play и поиск обновлений драйверов через Windows Update. На этой странице изменения не вносятся.</value></data>
-  <data name="Drivers_DevicesSection" xml:space="preserve"><value>Устройства и драйверы</value></data>
-  <data name="Drivers_RefreshDevices" xml:space="preserve"><value>Обновить устройства</value></data>
-  <data name="Drivers_OpenSource" xml:space="preserve"><value>Официальная страница</value></data>
-  <data name="Drivers_DevicesInitial" xml:space="preserve"><value>Список устройств ещё не загружен.</value></data>
-  <data name="Drivers_DevicesLoading" xml:space="preserve"><value>Загрузка устройств...</value></data>
-  <data name="Drivers_DevicesEmpty" xml:space="preserve"><value>Устройства не обнаружены.</value></data>
-  <data name="Drivers_DevicesLoaded" xml:space="preserve"><value>Устройств: {0}, с проблемами: {1}</value></data>
-  <data name="Drivers_DevicesLoadFailed" xml:space="preserve"><value>Не удалось загрузить список устройств: {0}</value></data>
-  <data name="Drivers_OpenLinkFailed" xml:space="preserve"><value>Не удалось открыть ссылку: {0}</value></data>
-  <data name="Drivers_UpdatesSection" xml:space="preserve"><value>Обновления драйверов (Windows Update)</value></data>
-  <data name="Drivers_UpdatesHint" xml:space="preserve"><value>Здесь выполняется только поиск доступных обновлений драйверов через Windows Update. Ничего не скачивается и не устанавливается автоматически. Установка — отдельный следующий этап.</value></data>
-  <data name="Drivers_CheckUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
-  <data name="Drivers_OpenWindowsUpdate" xml:space="preserve"><value>Открыть Windows Update</value></data>
-  <data name="Drivers_UpdateStatus_NotChecked" xml:space="preserve"><value>Проверка обновлений драйверов ещё не выполнялась.</value></data>
-  <data name="Drivers_CheckInProgress" xml:space="preserve"><value>Проверка Windows Update...</value></data>
-  <data name="Drivers_NoUpdatesFound" xml:space="preserve"><value>В Windows Update не найдено обновлений драйверов.</value></data>
-  <data name="Drivers_UpdatesFound" xml:space="preserve"><value>Найдено обновлений драйверов: {0}</value></data>
-  <data name="Drivers_CheckFailed" xml:space="preserve"><value>Не удалось проверить Windows Update: {0}</value></data>
-  <data name="Drivers_CheckedAtFormat" xml:space="preserve"><value>проверено {0:g}</value></data>
-  <data name="Drivers_CandidateSummary" xml:space="preserve"><value>{0} · {1} · {2} · дата драйвера {3} · HWID: {4}</value></data>
-  <data name="Drivers_UnknownValue" xml:space="preserve"><value>неизвестно</value></data>
-  <data name="Drivers_InstructionsTitle" xml:space="preserve"><value>Как будет выполняться установка</value></data>
-  <data name="Drivers_InstructionsText" xml:space="preserve"><value>На этом этапе приложение только показывает устройства, версии драйверов и доступные обновления драйверов Windows Update. Установка драйверов пока не автоматизирована: она появится на следующем этапе и будет выполняться только штатными и безопасными механизмами Windows или через официальную страницу загрузки производителя с понятной инструкцией.</value></data>
-  <data name="Nav_Catalog" xml:space="preserve"><value>Каталог программ</value></data>
-  <data name="Software_Title" xml:space="preserve"><value>Каталог программ</value></data>
-  <data name="Software_Subtitle" xml:space="preserve"><value>Популярные программы с официальными источниками. Выберите программу, посмотрите описание и подтвердите установку. Размер и версия показываются только если их сообщает источник; иначе помечаются как неизвестные.</value></data>
-  <data name="Software_CatalogSection" xml:space="preserve"><value>Каталог и фильтры</value></data>
-  <data name="Software_SearchLabel" xml:space="preserve"><value>Поиск</value></data>
-  <data name="Software_CategoryLabel" xml:space="preserve"><value>Категория</value></data>
-  <data name="Software_Refresh" xml:space="preserve"><value>Обновить каталог</value></data>
-  <data name="Software_Install" xml:space="preserve"><value>Установить</value></data>
-  <data name="Software_OpenSite" xml:space="preserve"><value>Открыть сайт</value></data>
-  <data name="Software_CatalogLoading" xml:space="preserve"><value>Загрузка каталога...</value></data>
-  <data name="Software_WingetChecking" xml:space="preserve"><value>Проверка доступности WinGet...</value></data>
-  <data name="Software_ItemsCountFormat" xml:space="preserve"><value>Показано: {0} из {1}</value></data>
-  <data name="Software_CatalogLoadFailed" xml:space="preserve"><value>Не удалось загрузить каталог: {0}</value></data>
-  <data name="Software_CatalogRefreshing" xml:space="preserve"><value>Обновление каталога...</value></data>
-  <data name="Software_CatalogRefreshFailed" xml:space="preserve"><value>Не удалось обновить каталог: {0}. Сохранена последняя корректная версия.</value></data>
-  <data name="Software_CatalogUnavailable" xml:space="preserve"><value>Каталог недоступен.</value></data>
-  <data name="Software_CatalogBuiltIn" xml:space="preserve"><value>Встроенный каталог, версия {0}</value></data>
-  <data name="Software_CatalogCached" xml:space="preserve"><value>Кэшированный каталог, версия {0}</value></data>
-  <data name="Software_CatalogRefreshed" xml:space="preserve"><value>Каталог обновлён, версия {0}</value></data>
-  <data name="Software_WingetAvailable" xml:space="preserve"><value>WinGet: {0}</value></data>
-  <data name="Software_WingetUnavailable" xml:space="preserve"><value>WinGet недоступен: {0}. Доступны только официальные сайты.</value></data>
-  <data name="Software_UnknownError" xml:space="preserve"><value>неизвестная ошибка</value></data>
-  <data name="Software_Installing" xml:space="preserve"><value>Устанавливается: {0}...</value></data>
-  <data name="Software_InstallSuccess" xml:space="preserve"><value>{0}: установка завершена и проверена через WinGet.</value></data>
-  <data name="Software_InstallUnverified" xml:space="preserve"><value>{0}: команда WinGet завершилась, но подтвердить установку не удалось.</value></data>
-  <data name="Software_InstallFailed" xml:space="preserve"><value>{0}: установка не выполнена — {1}</value></data>
-  <data name="Software_LinkFailed" xml:space="preserve"><value>Не удалось открыть ссылку: {0}</value></data>
-  <data name="Software_ConfirmTitle" xml:space="preserve"><value>Подтверждение установки</value></data>
-  <data name="Software_ConfirmInstall" xml:space="preserve"><value>Установить «{0}» через WinGet? Пакет: {1}. MEI PC Assistant не скачивает файлы самостоятельно и использует официальный источник WinGet.</value></data>
-  <data name="Software_VersionUnknown" xml:space="preserve"><value>версия не указана</value></data>
-  <data name="Software_SizeUnknown" xml:space="preserve"><value>размер неизвестен</value></data>
-  <data name="Software_LicenseUnknown" xml:space="preserve"><value>не указана</value></data>
-  <data name="Software_SizeGBFormat" xml:space="preserve"><value>{0:F2} ГБ</value></data>
-  <data name="Software_SizeMBFormat" xml:space="preserve"><value>{0:F1} МБ</value></data>
-  <data name="Software_SizeKBFormat" xml:space="preserve"><value>{0:F0} КБ</value></data>
-  <data name="Software_SizeBytesFormat" xml:space="preserve"><value>{0} Б</value></data>
-  <data name="Software_Compat_Win10And11" xml:space="preserve"><value>Windows 10/11</value></data>
-  <data name="Software_Compat_Win10" xml:space="preserve"><value>Windows 10</value></data>
-  <data name="Software_Compat_Win11" xml:space="preserve"><value>Windows 11</value></data>
-  <data name="Software_Compat_Unsupported" xml:space="preserve"><value>поддержка не заявлена</value></data>
-  <data name="Software_Method_Winget" xml:space="preserve"><value>WinGet</value></data>
-  <data name="Software_Method_OfficialLink" xml:space="preserve"><value>официальный сайт</value></data>
-  <data name="SoftwareCategory_All" xml:space="preserve"><value>Все категории</value></data>
-  <data name="SoftwareCategory_Browsers" xml:space="preserve"><value>Браузеры</value></data>
-  <data name="SoftwareCategory_Archives" xml:space="preserve"><value>Архивы</value></data>
-  <data name="SoftwareCategory_Gaming" xml:space="preserve"><value>Игры</value></data>
-  <data name="SoftwareCategory_Multimedia" xml:space="preserve"><value>Мультимедиа</value></data>
-  <data name="SoftwareCategory_Communication" xml:space="preserve"><value>Общение</value></data>
-  <data name="SoftwareCategory_Office" xml:space="preserve"><value>Офис</value></data>
-  <data name="SoftwareCategory_Utilities" xml:space="preserve"><value>Утилиты</value></data>
-  <data name="SoftwareCategory_Runtimes" xml:space="preserve"><value>Компоненты</value></data>
-  <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve"><value>Отключить рекомендации в параметрах</value></data>
-  <data name="Tweak_disable_settings_recommendations_Description" xml:space="preserve"><value>Отключает рекомендации на главной странице параметров Windows.</value></data>
-  <data name="Tweak_disable_settings_recommendations_Reason" xml:space="preserve"><value>Меньше рекламных блоков и предложений контента в параметрах.</value></data>
-  <data name="Tweak_disable_settings_recommendations_ExpectedEffect" xml:space="preserve"><value>Более чистая главная страница параметров и меньше фоновых запросов контента.</value></data>
-  <data name="Tweak_disable_settings_recommendations_Risks" xml:space="preserve"><value>Некоторые советы и подсказки Microsoft не будут отображаться.</value></data>
-  <data name="Tweak_disable_settings_tips_Title" xml:space="preserve"><value>Отключить подсказки в параметрах</value></data>
-  <data name="Tweak_disable_settings_tips_Description" xml:space="preserve"><value>Отключает советы и подсказки внутри приложения «Параметры Windows».</value></data>
-  <data name="Tweak_disable_settings_tips_Reason" xml:space="preserve"><value>Убирает необязательные подсказки, которые могут загружать онлайн-контент.</value></data>
-  <data name="Tweak_disable_settings_tips_ExpectedEffect" xml:space="preserve"><value>Меньше предложений в параметрах.</value></data>
-  <data name="Tweak_disable_settings_tips_Risks" xml:space="preserve"><value>Некоторые советы Windows не будут отображаться.</value></data>
-  <data name="Tweak_disable_settings_suggestions_Title" xml:space="preserve"><value>Отключить карточки предложений в параметрах</value></data>
-  <data name="Tweak_disable_settings_suggestions_Description" xml:space="preserve"><value>Отключает карточки предложений, отображаемые в параметрах Windows.</value></data>
-  <data name="Tweak_disable_settings_suggestions_Reason" xml:space="preserve"><value>Уменьшает количество рекламного и рекомендуемого контента в параметрах.</value></data>
-  <data name="Tweak_disable_settings_suggestions_ExpectedEffect" xml:space="preserve"><value>В параметрах будет меньше автоматических карточек с предложениями.</value></data>
-  <data name="Tweak_disable_settings_suggestions_Risks" xml:space="preserve"><value>Некоторые предлагаемые настройки не будут отображаться.</value></data>
-  <data name="Tweak_disable_settings_notifications_694_Title" xml:space="preserve"><value>Отключить пакет контента параметров 353694</value></data>
-  <data name="Tweak_disable_settings_notifications_694_Description" xml:space="preserve"><value>Отключает необязательный пакет предложений Content Delivery Manager 353694.</value></data>
-  <data name="Tweak_disable_settings_notifications_694_Reason" xml:space="preserve"><value>Останавливает необязательный фоновый канал предложений Windows.</value></data>
-  <data name="Tweak_disable_settings_notifications_694_ExpectedEffect" xml:space="preserve"><value>Меньше уведомлений с предложениями и фоновых запросов контента.</value></data>
-  <data name="Tweak_disable_settings_notifications_694_Risks" xml:space="preserve"><value>Некоторые необязательные предложения Windows не появятся.</value></data>
-  <data name="Tweak_disable_settings_notifications_696_Title" xml:space="preserve"><value>Отключить пакет контента параметров 353696</value></data>
-  <data name="Tweak_disable_settings_notifications_696_Description" xml:space="preserve"><value>Отключает необязательный пакет предложений Content Delivery Manager 353696.</value></data>
-  <data name="Tweak_disable_settings_notifications_696_Reason" xml:space="preserve"><value>Останавливает необязательный фоновый канал предложений Windows.</value></data>
-  <data name="Tweak_disable_settings_notifications_696_ExpectedEffect" xml:space="preserve"><value>Меньше уведомлений с предложениями и фоновых запросов контента.</value></data>
-  <data name="Tweak_disable_settings_notifications_696_Risks" xml:space="preserve"><value>Некоторые необязательные предложения Windows не появятся.</value></data>
-  <data name="Tweak_disable_advertising_id_Title" xml:space="preserve"><value>Отключить идентификатор рекламы</value></data>
-  <data name="Tweak_disable_advertising_id_Description" xml:space="preserve"><value>Запрещает приложениям использовать идентификатор рекламы Windows для персонализированной рекламы.</value></data>
-  <data name="Tweak_disable_advertising_id_Reason" xml:space="preserve"><value>Уменьшает персонализацию рекламы и отслеживание между приложениями Магазина.</value></data>
-  <data name="Tweak_disable_advertising_id_ExpectedEffect" xml:space="preserve"><value>Приложения не смогут использовать постоянный идентификатор рекламы для таргетинга.</value></data>
-  <data name="Tweak_disable_advertising_id_Risks" xml:space="preserve"><value>Реклама может стать менее релевантной; некоторые функции персонализации приложений могут измениться.</value></data>
-  <data name="Tweak_disable_copilot_button_Title" xml:space="preserve"><value>Скрыть кнопку Copilot</value></data>
-  <data name="Tweak_disable_copilot_button_Description" xml:space="preserve"><value>Скрывает кнопку Copilot в Windows 11. Компонент Copilot не удаляется.</value></data>
-  <data name="Tweak_disable_copilot_button_Reason" xml:space="preserve"><value>Убирает необязательный вход в AI-функции с панели задач или Проводника в поддерживаемых сборках Windows 11.</value></data>
-  <data name="Tweak_disable_copilot_button_ExpectedEffect" xml:space="preserve"><value>Меньше визуальных элементов; основные компоненты Windows не изменяются.</value></data>
-  <data name="Tweak_disable_copilot_button_Risks" xml:space="preserve"><value>Copilot может оставаться доступным через другие точки входа. Настройку можно откатить в любой момент.</value></data>
-  <data name="Tweak_disable_background_apps_Title" xml:space="preserve"><value>Отключить фоновую активность приложений Магазина</value></data>
-  <data name="Tweak_disable_background_apps_Description" xml:space="preserve"><value>Глобально отключает фоновую активность UWP-приложений и приложений Магазина.</value></data>
-  <data name="Tweak_disable_background_apps_Reason" xml:space="preserve"><value>Снижает фоновую активность приложений Магазина.</value></data>
-  <data name="Tweak_disable_background_apps_ExpectedEffect" xml:space="preserve"><value>Меньше фоновых задач и уведомлений от приложений Магазина.</value></data>
-  <data name="Tweak_disable_background_apps_Risks" xml:space="preserve"><value>Приложения Магазина могут перестать показывать уведомления или обновляться в фоне; некоторые приложения могут работать неожиданно, если им нужен фоновый доступ. Это индивидуальная настройка, она не применяется кнопкой «Применить безопасные».</value></data>
-  <data name="Tweak_disable_start_recommendations_Title" xml:space="preserve"><value>Отключить рекомендации в меню «Пуск»</value></data>
-  <data name="Tweak_disable_start_recommendations_Description" xml:space="preserve"><value>Отключает рекомендуемые элементы в меню «Пуск» Windows 11.</value></data>
-  <data name="Tweak_disable_start_recommendations_Reason" xml:space="preserve"><value>Убирает предлагаемые документы, приложения и рекламные элементы из меню «Пуск».</value></data>
-  <data name="Tweak_disable_start_recommendations_ExpectedEffect" xml:space="preserve"><value>Более чистое меню «Пуск» с меньшим количеством предложений.</value></data>
-  <data name="Tweak_disable_start_recommendations_Risks" xml:space="preserve"><value>Рекомендуемые элементы не будут отображаться; закреплённые приложения и папки не затронуты.</value></data>
-  <data name="Opt_Group_AdsAndRecommendations" xml:space="preserve"><value>Реклама и рекомендации</value></data>
-  <data name="Opt_Group_Privacy" xml:space="preserve"><value>Приватность</value></data>
-  <data name="Opt_Group_Copilot" xml:space="preserve"><value>Copilot и AI</value></data>
-  <data name="Opt_Group_BackgroundApps" xml:space="preserve"><value>Фоновые приложения</value></data>
-  <data name="Opt_NotApplicableOnThisWindows" xml:space="preserve"><value>Эта настройка не применима к данной версии Windows.</value></data>
-  <data name="Opt_NotApplicable" xml:space="preserve"><value>Не применимо для этой версии Windows</value></data>
-  <data name="Opt_NothingToApply" xml:space="preserve"><value>Нет настроек, которые требуется изменить.</value></data>
-  <data name="Opt_ConfirmApplyAllTitle" xml:space="preserve"><value>Подтверждение изменений</value></data>
-  <data name="Opt_ConfirmApplyAll" xml:space="preserve"><value>Применить все применимые безопасные настройки, отличающиеся от рекомендуемых? Исходные значения будут сохранены в резервной копии и могут быть восстановлены.</value></data>
-  <data name="Opt_ConfirmRevertAllTitle" xml:space="preserve"><value>Подтверждение отката</value></data>
-  <data name="Opt_ConfirmRevertAll" xml:space="preserve"><value>Отменить все изменения, сделанные MEI PC Assistant? Исходные значения будут восстановлены из сохранённых резервных копий.</value></data>
-  <data name="Opt_ManualTitle" xml:space="preserve"><value>Ручные рекомендации</value></data>
-  <data name="Opt_ManualOneDrive" xml:space="preserve"><value>OneDrive: приложение не удаляет файлы и не отключает синхронизацию автоматически. Проверьте параметры синхронизации в настройках OneDrive.</value></data>
-  <data name="Opt_ManualPreinstalledApps" xml:space="preserve"><value>Предустановленные приложения: удаление не автоматизировано. Используйте «Параметры Windows → Приложения», если приложение больше не нужно.</value></data>
-  <data name="Opt_ManualOptionalComponents" xml:space="preserve"><value>Дополнительные компоненты Windows управляются в «Включение или отключение компонентов Windows»; приложение не удаляет системные компоненты.</value></data>
-  <data name="Opt_ManualRestore" xml:space="preserve"><value>Автоматические настройки защищены резервными копиями. Точки восстановления Windows управляются отдельно средствами Windows.</value></data>
-  <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve"><value>Применено настроек: {0} из {1}; пропущено: {2} (неприменимы или требуют прав администратора).</value></data>
-  <data name="Nav_Background" xml:space="preserve"><value>Автосканирование</value></data>
-  <data name="Background_Title" xml:space="preserve"><value>Автоматическое сканирование</value></data>
-  <data name="Background_Section" xml:space="preserve"><value>Фоновый мониторинг и трей</value></data>
-  <data name="Background_Enable" xml:space="preserve"><value>Включить автоматическую проверку обновлений драйверов</value></data>
-  <data name="Background_Pause" xml:space="preserve"><value>Приостановить мониторинг</value></data>
-  <data name="Background_RunOnLogon" xml:space="preserve"><value>Также проверять драйверы при входе в Windows</value></data>
-  <data name="Background_AutoStart" xml:space="preserve"><value>Запускать MEI PC Assistant вместе с Windows (трей)</value></data>
-  <data name="Background_CloseToTray" xml:space="preserve"><value>Кнопка закрытия сворачивает окно в трей</value></data>
-  <data name="Background_Apply" xml:space="preserve"><value>Сохранить и применить</value></data>
-  <data name="Background_Hint" xml:space="preserve"><value>Если включено, планировщик задач Windows запускает MEI PC Assistant в фоне. Постоянная служба Windows не используется. Мониторинг можно приостановить в любой момент.</value></data>
-  <data name="Schedule_ModeLabel" xml:space="preserve"><value>Режим проверки</value></data>
-  <data name="Schedule_Mode_Off" xml:space="preserve"><value>Отключено</value></data>
-  <data name="Schedule_Mode_Daily" xml:space="preserve"><value>Ежедневно</value></data>
-  <data name="Schedule_Mode_1h" xml:space="preserve"><value>Каждый час</value></data>
-  <data name="Schedule_Mode_3h" xml:space="preserve"><value>Каждые 3 часа</value></data>
-  <data name="Schedule_Mode_6h" xml:space="preserve"><value>Каждые 6 часов</value></data>
-  <data name="Schedule_Mode_12h" xml:space="preserve"><value>Каждые 12 часов</value></data>
-  <data name="Schedule_Mode_Custom" xml:space="preserve"><value>Выбранные дни недели</value></data>
-  <data name="Schedule_StartTimeLabel" xml:space="preserve"><value>Время начала (ЧЧ:мм)</value></data>
-  <data name="Schedule_EndTimeLabel" xml:space="preserve"><value>Время окончания (ЧЧ:мм)</value></data>
-  <data name="Schedule_Applying" xml:space="preserve"><value>Применение расписания…</value></data>
-  <data name="Schedule_Applied" xml:space="preserve"><value>Расписание и параметры автозапуска сохранены</value></data>
-  <data name="Schedule_ErrorTime" xml:space="preserve"><value>Укажите время в формате ЧЧ:мм, например 14:30.</value></data>
-  <data name="Schedule_ErrorDays" xml:space="preserve"><value>Выберите хотя бы один день недели для расписания.</value></data>
-  <data name="Schedule_ErrorScheduler" xml:space="preserve"><value>Не удалось обновить планировщик задач: {0}</value></data>
-  <data name="Schedule_ErrorStartup" xml:space="preserve"><value>Не удалось обновить автозагрузку: {0}</value></data>
-  <data name="Day_Monday" xml:space="preserve"><value>Пн</value></data>
-  <data name="Day_Tuesday" xml:space="preserve"><value>Вт</value></data>
-  <data name="Day_Wednesday" xml:space="preserve"><value>Ср</value></data>
-  <data name="Day_Thursday" xml:space="preserve"><value>Чт</value></data>
-  <data name="Day_Friday" xml:space="preserve"><value>Пт</value></data>
-  <data name="Day_Saturday" xml:space="preserve"><value>Сб</value></data>
-  <data name="Day_Sunday" xml:space="preserve"><value>Вс</value></data>
-  <data name="Notify_Title" xml:space="preserve"><value>Найдены обновления драйверов</value></data>
-  <data name="Notify_Message" xml:space="preserve"><value>Доступны новые обновления драйверов: {0}. Просмотрите их в центре драйверов. Автоматическая установка не выполняется.</value></data>
-  <data name="Notify_View" xml:space="preserve"><value>Посмотреть</value></data>
-  <data name="Notify_Install" xml:space="preserve"><value>Установить</value></data>
-  <data name="Notify_Remind" xml:space="preserve"><value>Напомнить позже</value></data>
-  <data name="Notify_Ignore" xml:space="preserve"><value>Игнорировать</value></data>
-  <data name="Notify_Close" xml:space="preserve"><value>Закрыть</value></data>
-  <data name="Tray_Open" xml:space="preserve"><value>Открыть</value></data>
-  <data name="Tray_CheckDrivers" xml:space="preserve"><value>Проверить драйверы</value></data>
-  <data name="Tray_RecentUpdates" xml:space="preserve"><value>Последние обновления</value></data>
-  <data name="Tray_Settings" xml:space="preserve"><value>Настройки</value></data>
-  <data name="Tray_Pause" xml:space="preserve"><value>Приостановить мониторинг</value></data>
-  <data name="Tray_Resume" xml:space="preserve"><value>Возобновить мониторинг</value></data>
-  <data name="Tray_Exit" xml:space="preserve"><value>Выход</value></data>
-  <data name="Tray_Title" xml:space="preserve"><value>MEI PC Assistant</value></data>
-  <data name="Tray_MinimizedText" xml:space="preserve"><value>Приложение продолжает работать в трее. Нажмите правой кнопкой на значок, чтобы открыть настройки или выйти.</value></data>
-  <data name="Tray_PausedText" xml:space="preserve"><value>Автоматический мониторинг приостановлен.</value></data>
-  <data name="Tray_ResumedText" xml:space="preserve"><value>Автоматический мониторинг возобновлён.</value></data>
-  <data name="Recent_Title" xml:space="preserve"><value>Последняя проверка обновлений</value></data>
-  <data name="Recent_NoData" xml:space="preserve"><value>Фоновая проверка ещё не выполнялась.</value></data>
-  <data name="Recent_StatusOk" xml:space="preserve"><value>выполнено</value></data>
-  <data name="Recent_StatusFailed" xml:space="preserve"><value>ошибка</value></data>
-  <data name="Recent_Body" xml:space="preserve"><value>Последняя проверка: {0:g}</value></data>
-  <data name="Recent_BodyFull" xml:space="preserve"><value>Последняя проверка: {0:g}; найдено обновлений: {1}; результат: {2}</value></data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brand_Name" xml:space="preserve">
+    <value>MEI</value>
+  </data>
+  <data name="Brand_Product" xml:space="preserve">
+    <value>PC Assistant</value>
+  </data>
+  <data name="Brand_Slogan" xml:space="preserve">
+    <value>Your PC. Your Control.</value>
+  </data>
+  <data name="Footer_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="Nav_Diagnostics" xml:space="preserve">
+    <value>Диагностика ПК</value>
+  </data>
+  <data name="Nav_Optimization" xml:space="preserve">
+    <value>Оптимизация Windows</value>
+  </data>
+  <data name="Nav_Monitoring" xml:space="preserve">
+    <value>Мониторинг</value>
+  </data>
+  <data name="Nav_Autostart" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>История изменений</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>MEI PC Assistant</value>
+  </data>
+  <data name="Home_Subtitle" xml:space="preserve">
+    <value>Диагностика и безопасная оптимизация ПК. Никаких фиктивных результатов — только реальные измерения.</value>
+  </data>
+  <data name="Home_Scan_Title" xml:space="preserve">
+    <value>Полное сканирование компьютера</value>
+  </data>
+  <data name="Home_Scan_Description" xml:space="preserve">
+    <value>Определим оборудование, состояние Windows, автозагрузку и системные настройки, затем дадим индивидуальные рекомендации.</value>
+  </data>
+  <data name="Home_Scan_Button" xml:space="preserve">
+    <value>Сканировать компьютер</value>
+  </data>
+  <data name="Home_Features_Title" xml:space="preserve">
+    <value>Возможности приложения</value>
+  </data>
+  <data name="Home_Feature_Scan" xml:space="preserve">
+    <value>▸ Сканирование оборудования и Windows</value>
+  </data>
+  <data name="Home_Feature_Monitoring" xml:space="preserve">
+    <value>▸ Мониторинг CPU / GPU / RAM</value>
+  </data>
+  <data name="Home_Feature_Autostart" xml:space="preserve">
+    <value>▸ Анализ автозагрузки</value>
+  </data>
+  <data name="Home_Feature_Tweaks" xml:space="preserve">
+    <value>▸ Безопасные настройки Windows с откатом</value>
+  </data>
+  <data name="Home_Feature_Report" xml:space="preserve">
+    <value>▸ Отчёт о состоянии ПК</value>
+  </data>
+  <data name="Home_LastScan_None" xml:space="preserve">
+    <value>Сканирование ещё не выполнялось.</value>
+  </data>
+  <data name="Home_LastScan_Format" xml:space="preserve">
+    <value>Последнее сканирование: {0:g} · {1}</value>
+  </data>
+  <data name="Home_HistoryUnavailable" xml:space="preserve">
+    <value>История недоступна.</value>
+  </data>
+  <data name="Diag_Title" xml:space="preserve">
+    <value>Диагностика ПК</value>
+  </data>
+  <data name="Diag_WindowsFormat" xml:space="preserve">
+    <value>{0} {1} (сборка {2})</value>
+  </data>
+  <data name="Diag_ScanButton" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="Diag_ExportButton" xml:space="preserve">
+    <value>Экспорт отчёта</value>
+  </data>
+  <data name="Diag_Section_Hardware" xml:space="preserve">
+    <value>Оборудование</value>
+  </data>
+  <data name="Diag_Processor" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Diag_Gpu" xml:space="preserve">
+    <value>Видеокарта</value>
+  </data>
+  <data name="Diag_Memory" xml:space="preserve">
+    <value>Оперативная память</value>
+  </data>
+  <data name="Diag_Motherboard" xml:space="preserve">
+    <value>Материнская плата</value>
+  </data>
+  <data name="Diag_Section_Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Diag_GameMode" xml:space="preserve">
+    <value>Game Mode</value>
+  </data>
+  <data name="Diag_Hags" xml:space="preserve">
+    <value>HAGS (аппаратное планирование GPU)</value>
+  </data>
+  <data name="Diag_Defender" xml:space="preserve">
+    <value>Windows Defender</value>
+  </data>
+  <data name="Diag_Trim" xml:space="preserve">
+    <value>TRIM</value>
+  </data>
+  <data name="Diag_PowerPlan" xml:space="preserve">
+    <value>Схема питания</value>
+  </data>
+  <data name="Diag_Findings" xml:space="preserve">
+    <value>Найденные проблемы</value>
+  </data>
+  <data name="Diag_Status_Initial" xml:space="preserve">
+    <value>Нажмите «Сканировать компьютер», чтобы начать.</value>
+  </data>
+  <data name="Diag_Status_ScanDone" xml:space="preserve">
+    <value>Сканирование завершено: {0} находок.</value>
+  </data>
+  <data name="Diag_Status_ScanError" xml:space="preserve">
+    <value>Ошибка сканирования: {0}</value>
+  </data>
+  <data name="Diag_Status_ReportSaved" xml:space="preserve">
+    <value>Отчёт сохранён: {0}</value>
+  </data>
+  <data name="Diag_Bool_Enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Diag_Bool_Disabled" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="Diag_Bool_Unknown" xml:space="preserve">
+    <value>Не определено</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Критическая</value>
+  </data>
+  <data name="Severity_Important" xml:space="preserve">
+    <value>Важная</value>
+  </data>
+  <data name="Severity_Check" xml:space="preserve">
+    <value>Рекомендуется проверить</value>
+  </data>
+  <data name="Severity_Ok" xml:space="preserve">
+    <value>Не требует изменений</value>
+  </data>
+  <data name="Severity_NotSupported" xml:space="preserve">
+    <value>Не поддерживается данным оборудованием</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>Оптимизация Windows</value>
+  </data>
+  <data name="Opt_ApplyAllSafe" xml:space="preserve">
+    <value>Применить безопасные</value>
+  </data>
+  <data name="Opt_RevertAll" xml:space="preserve">
+    <value>Отменить все</value>
+  </data>
+  <data name="Opt_CurrentState" xml:space="preserve">
+    <value>Текущее состояние</value>
+  </data>
+  <data name="Opt_ProposedState" xml:space="preserve">
+    <value>Предлагаемое</value>
+  </data>
+  <data name="Opt_AppliedByMe" xml:space="preserve">
+    <value>✓ Применено приложением</value>
+  </data>
+  <data name="Opt_RequiresElevation" xml:space="preserve">
+    <value>⚠ Требует прав администратора</value>
+  </data>
+  <data name="Opt_Apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Opt_Revert" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Opt_LoadError" xml:space="preserve">
+    <value>Не удалось прочитать настройки: {0}</value>
+  </data>
+  <data name="Tweak_State_Disabled" xml:space="preserve">
+    <value>0 (выключено)</value>
+  </data>
+  <data name="Tweak_State_RestrictionEnabled" xml:space="preserve">
+    <value>1 (включено ограничение)</value>
+  </data>
+  <data name="Tweak_NotSet" xml:space="preserve">
+    <value>&lt;не задано&gt;</value>
+  </data>
+  <data name="Monitor_Title" xml:space="preserve">
+    <value>Мониторинг оборудования</value>
+  </data>
+  <data name="Monitor_Start" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Monitor_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Monitor_Subtitle" xml:space="preserve">
+    <value>Датчики читаются через LibreHardwareMonitor. Показываются только реально доступные значения.</value>
+  </data>
+  <data name="SensorType_Voltage" xml:space="preserve">
+    <value>Напряжение</value>
+  </data>
+  <data name="SensorType_Current" xml:space="preserve">
+    <value>Ток</value>
+  </data>
+  <data name="SensorType_Power" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="SensorType_Clock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="SensorType_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="SensorType_Load" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="SensorType_Frequency" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="SensorType_Fan" xml:space="preserve">
+    <value>Вентилятор</value>
+  </data>
+  <data name="SensorType_Flow" xml:space="preserve">
+    <value>Поток</value>
+  </data>
+  <data name="SensorType_Control" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="SensorType_Level" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="SensorType_Factor" xml:space="preserve">
+    <value>Коэффициент</value>
+  </data>
+  <data name="SensorType_Data" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="SensorType_SmallData" xml:space="preserve">
+    <value>Малые данные</value>
+  </data>
+  <data name="SensorType_Throughput" xml:space="preserve">
+    <value>Пропускная способность</value>
+  </data>
+  <data name="SensorType_TimeSpan" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="SensorType_Energy" xml:space="preserve">
+    <value>Энергия</value>
+  </data>
+  <data name="SensorType_Noise" xml:space="preserve">
+    <value>Шум</value>
+  </data>
+  <data name="SensorType_Humidity" xml:space="preserve">
+    <value>Влажность</value>
+  </data>
+  <data name="SensorType_Conductivity" xml:space="preserve">
+    <value>Проводимость</value>
+  </data>
+  <data name="SensorType_AirPressure" xml:space="preserve">
+    <value>Давление воздуха</value>
+  </data>
+  <data name="Auto_Title" xml:space="preserve">
+    <value>Управление автозагрузкой</value>
+  </data>
+  <data name="Auto_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Auto_Status_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="Auto_Status_Loaded" xml:space="preserve">
+    <value>Записей автозагрузки: {0}</value>
+  </data>
+  <data name="Auto_Status_LoadError" xml:space="preserve">
+    <value>Не удалось прочитать автозагрузку: {0}</value>
+  </data>
+  <data name="AutostartSource_Registry" xml:space="preserve">
+    <value>Реестр</value>
+  </data>
+  <data name="AutostartSource_StartupFolder" xml:space="preserve">
+    <value>Папка автозагрузки</value>
+  </data>
+  <data name="AutostartSource_ScheduledTask" xml:space="preserve">
+    <value>Планировщик заданий</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>История изменений</value>
+  </data>
+  <data name="History_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="History_RevertAll" xml:space="preserve">
+    <value>Откатить все изменения</value>
+  </data>
+  <data name="History_Section_Changes" xml:space="preserve">
+    <value>Применённые изменения</value>
+  </data>
+  <data name="History_Section_Scans" xml:space="preserve">
+    <value>История сканирований</value>
+  </data>
+  <data name="History_RevertedSuffix" xml:space="preserve">
+    <value> (откачено)</value>
+  </data>
+  <data name="History_LoadError" xml:space="preserve">
+    <value>Не удалось прочитать историю: {0}</value>
+  </data>
+  <data name="History_NoChanges" xml:space="preserve">
+    <value>Нет изменений для отката.</value>
+  </data>
+  <data name="History_FindingsCount" xml:space="preserve">
+    <value>Находок: {0}</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Настройки приложения</value>
+  </data>
+  <data name="Settings_Section_General" xml:space="preserve">
+    <value>Основные</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="Settings_VersionLabel" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="Settings_DatabaseLabel" xml:space="preserve">
+    <value>База данных</value>
+  </data>
+  <data name="Settings_LogsLabel" xml:space="preserve">
+    <value>Журналы</value>
+  </data>
+  <data name="Settings_Section_Security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="Settings_SecurityText1" xml:space="preserve">
+    <value>Приложение работает с минимально необходимыми правами. Операции, требующие прав администратора, выполняются отдельным модулем с запросом UAC.</value>
+  </data>
+  <data name="Settings_SecurityText2" xml:space="preserve">
+    <value>Никакие данные не отправляются без вашего согласия. Сторонние зависимости проверены по лицензиям (см. THIRD-PARTY-NOTICES).</value>
+  </data>
+  <data name="Language_Russian" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Tweak_disable_start_suggestions_Title" xml:space="preserve">
+    <value>Отключить предложения в меню «Пуск»</value>
+  </data>
+  <data name="Tweak_disable_start_suggestions_Description" xml:space="preserve">
+    <value>Убирает рекламные и рекомендуемые приложения в меню «Пуск».</value>
+  </data>
+  <data name="Tweak_disable_start_suggestions_Reason" xml:space="preserve">
+    <value>Снижает фоновую активность ContentDeliveryManager.</value>
+  </data>
+  <data name="Tweak_disable_start_suggestions_ExpectedEffect" xml:space="preserve">
+    <value>Чище меню «Пуск», меньше фоновых обращений.</value>
+  </data>
+  <data name="Tweak_disable_start_suggestions_Risks" xml:space="preserve">
+    <value>Нет. Только косметика и рекомендации.</value>
+  </data>
+  <data name="Tweak_disable_ads_explorer_Title" xml:space="preserve">
+    <value>Отключить рекламу в проводнике</value>
+  </data>
+  <data name="Tweak_disable_ads_explorer_Description" xml:space="preserve">
+    <value>Отключает уведомления об OneDrive и подсказки в проводнике.</value>
+  </data>
+  <data name="Tweak_disable_ads_explorer_Reason" xml:space="preserve">
+    <value>Проводник не должен показывать рекламу.</value>
+  </data>
+  <data name="Tweak_disable_ads_explorer_ExpectedEffect" xml:space="preserve">
+    <value>Меньше навязчивых уведомлений.</value>
+  </data>
+  <data name="Tweak_disable_ads_explorer_Risks" xml:space="preserve">
+    <value>Нет.</value>
+  </data>
+  <data name="Tweak_disable_tailored_experiences_Title" xml:space="preserve">
+    <value>Отключить «адаптированные» предложения</value>
+  </data>
+  <data name="Tweak_disable_tailored_experiences_Description" xml:space="preserve">
+    <value>Запрещает использовать диагностику для персонализированной рекламы.</value>
+  </data>
+  <data name="Tweak_disable_tailored_experiences_Reason" xml:space="preserve">
+    <value>Сокращает телеметрию и рекламные рекомендации.</value>
+  </data>
+  <data name="Tweak_disable_tailored_experiences_ExpectedEffect" xml:space="preserve">
+    <value>Меньше персонализированных предложений.</value>
+  </data>
+  <data name="Tweak_disable_tailored_experiences_Risks" xml:space="preserve">
+    <value>Нет.</value>
+  </data>
+  <data name="Tweak_disable_content_delivery_Title" xml:space="preserve">
+    <value>Отключить доставку рекламного контента</value>
+  </data>
+  <data name="Tweak_disable_content_delivery_Description" xml:space="preserve">
+    <value>Глобально запрещает доставку рекламного/предлагаемого контента.</value>
+  </data>
+  <data name="Tweak_disable_content_delivery_Reason" xml:space="preserve">
+    <value>Снижает фоновую сетевую активность.</value>
+  </data>
+  <data name="Tweak_disable_content_delivery_ExpectedEffect" xml:space="preserve">
+    <value>Меньше фоновых обращений к серверам Microsoft.</value>
+  </data>
+  <data name="Tweak_disable_content_delivery_Risks" xml:space="preserve">
+    <value>Нет.</value>
+  </data>
+  <data name="Tweak_disable_silent_installed_apps_Title" xml:space="preserve">
+    <value>Отключить тихую установку рекламных приложений</value>
+  </data>
+  <data name="Tweak_disable_silent_installed_apps_Description" xml:space="preserve">
+    <value>Запрещает Windows тихо устанавливать предложенные приложения.</value>
+  </data>
+  <data name="Tweak_disable_silent_installed_apps_Reason" xml:space="preserve">
+    <value>Не даёт Windows ставить ненужные приложения без спроса.</value>
+  </data>
+  <data name="Tweak_disable_silent_installed_apps_ExpectedEffect" xml:space="preserve">
+    <value>Меньше мусорных приложений.</value>
+  </data>
+  <data name="Tweak_disable_silent_installed_apps_Risks" xml:space="preserve">
+    <value>Нет.</value>
+  </data>
+  <data name="Tweak_disable_consumer_experiences_Title" xml:space="preserve">
+    <value>Отключить потребительские предложения (требует прав)</value>
+  </data>
+  <data name="Tweak_disable_consumer_experiences_Description" xml:space="preserve">
+    <value>Отключает Consumer Experiences для пользователя (HKLM).</value>
+  </data>
+  <data name="Tweak_disable_consumer_experiences_Reason" xml:space="preserve">
+    <value>Отключает предустановку потребительских приложений.</value>
+  </data>
+  <data name="Tweak_disable_consumer_experiences_ExpectedEffect" xml:space="preserve">
+    <value>Меньше предустановленных приложений.</value>
+  </data>
+  <data name="Tweak_disable_consumer_experiences_Risks" xml:space="preserve">
+    <value>Нет. Применяется через привилегированный модуль (UAC).</value>
+  </data>
+  <data name="Tweak_disable_bing_search_Title" xml:space="preserve">
+    <value>Отключить веб-результаты Bing в поиске</value>
+  </data>
+  <data name="Tweak_disable_bing_search_Description" xml:space="preserve">
+    <value>Убирает результаты из интернета в поиске меню «Пуск».</value>
+  </data>
+  <data name="Tweak_disable_bing_search_Reason" xml:space="preserve">
+    <value>Локальный поиск быстрее и приватнее.</value>
+  </data>
+  <data name="Tweak_disable_bing_search_ExpectedEffect" xml:space="preserve">
+    <value>Мгновенный локальный поиск без сетевых запросов.</value>
+  </data>
+  <data name="Tweak_disable_bing_search_Risks" xml:space="preserve">
+    <value>Пропадут веб-результаты в поиске «Пуска».</value>
+  </data>
+  <data name="Tweak_disable_lock_screen_tips_Title" xml:space="preserve">
+    <value>Отключить советы на экране блокировки</value>
+  </data>
+  <data name="Tweak_disable_lock_screen_tips_Description" xml:space="preserve">
+    <value>Отключает «интересные факты» и рекламу на экране блокировки.</value>
+  </data>
+  <data name="Tweak_disable_lock_screen_tips_Reason" xml:space="preserve">
+    <value>Экран блокировки без рекламы.</value>
+  </data>
+  <data name="Tweak_disable_lock_screen_tips_ExpectedEffect" xml:space="preserve">
+    <value>Меньше фоновых обращений.</value>
+  </data>
+  <data name="Tweak_disable_lock_screen_tips_Risks" xml:space="preserve">
+    <value>Нет.</value>
+  </data>
+  <data name="Tweak_NotFound" xml:space="preserve">
+    <value>Настройка '{0}' не найдена.</value>
+  </data>
+  <data name="Tweak_NoBackup" xml:space="preserve">
+    <value>Нет сохранённой резервной копии для этой настройки.</value>
+  </data>
+  <data name="Tweak_AlreadyReverted" xml:space="preserve">
+    <value>Настройка уже откачена.</value>
+  </data>
+  <data name="Tweak_GroupApplied" xml:space="preserve">
+    <value>Применено настроек: {0} из {1}.</value>
+  </data>
+  <data name="Tweak_GroupAppliedWithSkipped" xml:space="preserve">
+    <value>Применено настроек: {0} из {1}; требующих прав пропущено: {2} (примените их отдельно).</value>
+  </data>
+  <data name="Tweak_GroupReverted" xml:space="preserve">
+    <value>Откачено настроек: {0} из {1}.</value>
+  </data>
+  <data name="Tweak_BackupRequiredFailed" xml:space="preserve">
+    <value>Изменение не выполнено — не удалось сохранить резервную копию: {0}</value>
+  </data>
+  <data name="Tweak_VerifiedFalse" xml:space="preserve">
+    <value>Значение записано, но проверка не подтвердила изменение.</value>
+  </data>
+  <data name="Tweak_AppliedVerified" xml:space="preserve">
+    <value>Применено и проверено.</value>
+  </data>
+  <data name="Tweak_RevertVerifyFailed" xml:space="preserve">
+    <value>Откат записан, но проверка не подтвердила восстановление исходного значения.</value>
+  </data>
+  <data name="Tweak_Reverted" xml:space="preserve">
+    <value>Откачено.</value>
+  </data>
+  <data name="Tweak_ElevationFailed" xml:space="preserve">
+    <value>Привилегированная операция не выполнена (запрос UAC отклонён или модуль недоступен).</value>
+  </data>
+  <data name="Tweak_NoRegistryRights" xml:space="preserve">
+    <value>Нет прав на запись в реестр (нужен привилегированный модуль).</value>
+  </data>
+  <data name="Tweak_WriteError" xml:space="preserve">
+    <value>Ошибка записи: {0}</value>
+  </data>
+  <data name="Backup_Saved" xml:space="preserve">
+    <value>Резервная копия сохранена.</value>
+  </data>
+  <data name="Backup_RecordFailed" xml:space="preserve">
+    <value>Не удалось сохранить резервную копию: {0}</value>
+  </data>
+  <data name="Backup_Reverted" xml:space="preserve">
+    <value>Откат записан в историю.</value>
+  </data>
+  <data name="Backup_RevertFailed" xml:space="preserve">
+    <value>Не удалось записать откат: {0}</value>
+  </data>
+  <data name="ValueSerializer_UnsupportedType" xml:space="preserve">
+    <value>Неподдерживаемый тип значения для резервного копирования: {0}. Поддерживаются int, long, ulong, string и null.</value>
+  </data>
+  <data name="ValueSerializer_Corrupted" xml:space="preserve">
+    <value>Повреждённая резервная копия значения: '{0}'.</value>
+  </data>
+  <data name="Scan_Stage_Hardware" xml:space="preserve">
+    <value>Сбор информации об оборудовании</value>
+  </data>
+  <data name="Scan_Stage_Windows" xml:space="preserve">
+    <value>Сбор информации о Windows</value>
+  </data>
+  <data name="Scan_Stage_Autostart" xml:space="preserve">
+    <value>Анализ автозагрузки</value>
+  </data>
+  <data name="Scan_Stage_Tweaks" xml:space="preserve">
+    <value>Анализ системных настроек</value>
+  </data>
+  <data name="Scan_Stage_Recommendations" xml:space="preserve">
+    <value>Формирование рекомендаций</value>
+  </data>
+  <data name="Scan_Stage_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="PowerPlan_Balanced" xml:space="preserve">
+    <value>Сбалансированный</value>
+  </data>
+  <data name="PowerPlan_HighPerformance" xml:space="preserve">
+    <value>Высокая производительность</value>
+  </data>
+  <data name="PowerPlan_PowerSaver" xml:space="preserve">
+    <value>Экономия энергии</value>
+  </data>
+  <data name="PowerPlan_Ultimate" xml:space="preserve">
+    <value>Максимальная производительность</value>
+  </data>
+  <data name="Rec_CpuMissing_Title" xml:space="preserve">
+    <value>Процессор не определён</value>
+  </data>
+  <data name="Rec_CpuMissing_Desc" xml:space="preserve">
+    <value>WMI не вернул данные о процессоре.</value>
+  </data>
+  <data name="Rec_CpuMissing_Rec" xml:space="preserve">
+    <value>Проверьте доступность службы WMI.</value>
+  </data>
+  <data name="Rec_RamLow_Title" xml:space="preserve">
+    <value>Недостаточно ОЗУ для современных игр</value>
+  </data>
+  <data name="Rec_RamLow_Desc" xml:space="preserve">
+    <value>Установлено {0:F1} ГБ.</value>
+  </data>
+  <data name="Rec_RamLow_Rec" xml:space="preserve">
+    <value>Для игровых задач рекомендуется не менее 16 ГБ.</value>
+  </data>
+  <data name="Rec_RamBorder_Title" xml:space="preserve">
+    <value>ОЗУ на нижней границе для игр</value>
+  </data>
+  <data name="Rec_RamBorder_Desc" xml:space="preserve">
+    <value>Установлено {0:F1} ГБ.</value>
+  </data>
+  <data name="Rec_RamBorder_Rec" xml:space="preserve">
+    <value>Рассмотрите увеличение до 16 ГБ для комфортных игр.</value>
+  </data>
+  <data name="Rec_GpuMissing_Title" xml:space="preserve">
+    <value>Видеокарта не определена</value>
+  </data>
+  <data name="Rec_GpuMissing_Desc" xml:space="preserve">
+    <value>WMI не вернул данных о видеокарте.</value>
+  </data>
+  <data name="Rec_GpuMissing_Rec" xml:space="preserve">
+    <value>Проверьте драйверы и службу WMI.</value>
+  </data>
+  <data name="Rec_IntegratedGpu_Title" xml:space="preserve">
+    <value>Используется встроенная графика</value>
+  </data>
+  <data name="Rec_IntegratedGpu_Desc" xml:space="preserve">
+    <value>Определена видеокарта: {0}.</value>
+  </data>
+  <data name="Rec_IntegratedGpu_Rec" xml:space="preserve">
+    <value>Для игр рекомендуется дискретная видеокарта.</value>
+  </data>
+  <data name="Rec_TrimOff_Title" xml:space="preserve">
+    <value>TRIM отключён</value>
+  </data>
+  <data name="Rec_TrimOff_Desc" xml:space="preserve">
+    <value>TRIM отключён на уровне системы — со временем это замедляет SSD.</value>
+  </data>
+  <data name="Rec_TrimOff_Rec" xml:space="preserve">
+    <value>Включите TRIM. Не отключайте его ради сомнительных твиков.</value>
+  </data>
+  <data name="Rec_DefenderOff_Title" xml:space="preserve">
+    <value>Windows Defender отключён</value>
+  </data>
+  <data name="Rec_DefenderOff_Desc" xml:space="preserve">
+    <value>Обнаружено, что антивирусная защита отключена.</value>
+  </data>
+  <data name="Rec_DefenderOff_Rec" xml:space="preserve">
+    <value>Включите Windows Defender. Не отключайте защиту ради прироста производительности.</value>
+  </data>
+  <data name="Rec_GameModeOff_Title" xml:space="preserve">
+    <value>Game Mode выключен</value>
+  </data>
+  <data name="Rec_GameModeOff_Desc" xml:space="preserve">
+    <value>Игровой режим Windows отключён.</value>
+  </data>
+  <data name="Rec_GameModeOff_Rec" xml:space="preserve">
+    <value>Включите Game Mode в параметрах Windows.</value>
+  </data>
+  <data name="Rec_HagsOff_Title" xml:space="preserve">
+    <value>HAGS выключен</value>
+  </data>
+  <data name="Rec_HagsOff_Desc" xml:space="preserve">
+    <value>Аппаратное планирование GPU (HAGS) отключено.</value>
+  </data>
+  <data name="Rec_HagsOff_Rec" xml:space="preserve">
+    <value>HAGS можно включить; на части систем даёт прирост, на части — нет. Проверьте индивидуально.</value>
+  </data>
+  <data name="Rec_ManyAutostart_Title" xml:space="preserve">
+    <value>Много программ в автозагрузке</value>
+  </data>
+  <data name="Rec_ManyAutostart_Desc" xml:space="preserve">
+    <value>Обнаружено {0} записей автозагрузки.</value>
+  </data>
+  <data name="Rec_ManyAutostart_Rec" xml:space="preserve">
+    <value>Отключите неиспользуемые программы, чтобы ускорить загрузку и снизить фоновую нагрузку.</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>MEI PC Assistant — отчёт о состоянии ПК</value>
+  </data>
+  <data name="Report_Generated" xml:space="preserve">
+    <value>Сформировано: {0:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="Report_Section_Hardware" xml:space="preserve">
+    <value>Оборудование</value>
+  </data>
+  <data name="Report_Cpu" xml:space="preserve">
+    <value>CPU: {0}</value>
+  </data>
+  <data name="Report_Gpu" xml:space="preserve">
+    <value>GPU: {0} (драйвер {1})</value>
+  </data>
+  <data name="Report_Ram" xml:space="preserve">
+    <value>RAM: {0}</value>
+  </data>
+  <data name="Report_Motherboard" xml:space="preserve">
+    <value>Материнская плата: {0}</value>
+  </data>
+  <data name="Report_Section_Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Report_GameMode" xml:space="preserve">
+    <value>Game Mode: {0}</value>
+  </data>
+  <data name="Report_Hags" xml:space="preserve">
+    <value>HAGS: {0}</value>
+  </data>
+  <data name="Report_Defender" xml:space="preserve">
+    <value>Defender: {0}</value>
+  </data>
+  <data name="Report_Trim" xml:space="preserve">
+    <value>TRIM: {0}</value>
+  </data>
+  <data name="Report_PowerPlan" xml:space="preserve">
+    <value>Схема питания: {0}</value>
+  </data>
+  <data name="Report_Section_Findings" xml:space="preserve">
+    <value>Найденные проблемы</value>
+  </data>
+  <data name="Report_NoFindings" xml:space="preserve">
+    <value>Проблем не обнаружено.</value>
+  </data>
+  <data name="Report_FindingFormat" xml:space="preserve">
+    <value>- [{0}] {1}: {2} Рекомендация: {3}</value>
+  </data>
+  <data name="Report_Section_Autostart" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="Report_AutostartEmpty" xml:space="preserve">
+    <value>Пусто.</value>
+  </data>
+  <data name="Report_HtmlTitle" xml:space="preserve">
+    <value>MEI отчёт</value>
+  </data>
+  <data name="Report_Bool_Unknown" xml:space="preserve">
+    <value>не определено</value>
+  </data>
+  <data name="Report_Bool_Enabled" xml:space="preserve">
+    <value>включено</value>
+  </data>
+  <data name="Report_Bool_Disabled" xml:space="preserve">
+    <value>выключено</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="Scan_Stage_Devices" xml:space="preserve">
+    <value>Сканирование устройств</value>
+  </data>
+  <data name="Diag_Section_Devices" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="Diag_DevicesSummary" xml:space="preserve">
+    <value>Устройств: {0}, с проблемами: {1}</value>
+  </data>
+  <data name="Diag_DevicesExpand" xml:space="preserve">
+    <value>Список устройств</value>
+  </data>
+  <data name="Diag_DevicesEmpty" xml:space="preserve">
+    <value>Устройства не обнаружены.</value>
+  </data>
+  <data name="DeviceCategory_Processor" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="DeviceCategory_Graphics" xml:space="preserve">
+    <value>Видеоадаптер</value>
+  </data>
+  <data name="DeviceCategory_Monitor" xml:space="preserve">
+    <value>Монитор</value>
+  </data>
+  <data name="DeviceCategory_Chipset" xml:space="preserve">
+    <value>Чипсет / система</value>
+  </data>
+  <data name="DeviceCategory_Storage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="DeviceCategory_Ethernet" xml:space="preserve">
+    <value>Ethernet</value>
+  </data>
+  <data name="DeviceCategory_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="DeviceCategory_Bluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="DeviceCategory_Audio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="DeviceCategory_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="DeviceCategory_Input" xml:space="preserve">
+    <value>Устройства ввода</value>
+  </data>
+  <data name="DeviceCategory_Printer" xml:space="preserve">
+    <value>Принтеры</value>
+  </data>
+  <data name="DeviceCategory_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Device_DriverFormat" xml:space="preserve">
+    <value>Драйвер: {0} · {1} · {2}</value>
+  </data>
+  <data name="Device_DriverUnknown" xml:space="preserve">
+    <value>Данные о драйвере недоступны</value>
+  </data>
+  <data name="Device_ProblemFormat" xml:space="preserve">
+    <value>Код проблемы: {0}</value>
+  </data>
+  <data name="Device_State_Ok" xml:space="preserve">
+    <value>Работает нормально</value>
+  </data>
+  <data name="Device_HardwareIdFormat" xml:space="preserve">
+    <value>HWID: {0}</value>
+  </data>
+  <data name="Report_Section_Devices" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="Report_DevicesEmpty" xml:space="preserve">
+    <value>PnP-устройства не найдены.</value>
+  </data>
+  <data name="Report_DeviceFormat" xml:space="preserve">
+    <value>- {0} [{1}] — {2}; драйвер: {3}; состояние: {4}; HWID: {5}</value>
+  </data>
+  <data name="Report_DeviceDriverUnknown" xml:space="preserve">
+    <value>нет данных</value>
+  </data>
+  <data name="Report_DeviceStatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Report_DeviceProblemFormat" xml:space="preserve">
+    <value>код проблемы {0}</value>
+  </data>
+  <data name="Rec_DeviceProblem_Title" xml:space="preserve">
+    <value>{0}: код проблемы {1}</value>
+  </data>
+  <data name="Rec_DeviceProblem_Desc" xml:space="preserve">
+    <value>Windows сообщает код проблемы {0} для устройства «{1}» (класс {2}).</value>
+  </data>
+  <data name="Rec_DeviceProblem_Rec" xml:space="preserve">
+    <value>Откройте Диспетчер устройств, проверьте подключение устройства и при необходимости установите официальный драйвер производителя ПК или устройства.</value>
+  </data>
+  <data name="Nav_Drivers" xml:space="preserve">
+    <value>Драйверы</value>
+  </data>
+  <data name="Drivers_Title" xml:space="preserve">
+    <value>Драйверы</value>
+  </data>
+  <data name="Drivers_Subtitle" xml:space="preserve">
+    <value>Инвентаризация устройств по данным Plug and Play и поиск обновлений драйверов через Windows Update. На этой странице изменения не вносятся.</value>
+  </data>
+  <data name="Drivers_DevicesSection" xml:space="preserve">
+    <value>Устройства и драйверы</value>
+  </data>
+  <data name="Drivers_RefreshDevices" xml:space="preserve">
+    <value>Обновить устройства</value>
+  </data>
+  <data name="Drivers_OpenSource" xml:space="preserve">
+    <value>Официальная страница</value>
+  </data>
+  <data name="Drivers_DevicesInitial" xml:space="preserve">
+    <value>Список устройств ещё не загружен.</value>
+  </data>
+  <data name="Drivers_DevicesLoading" xml:space="preserve">
+    <value>Загрузка устройств...</value>
+  </data>
+  <data name="Drivers_DevicesEmpty" xml:space="preserve">
+    <value>Устройства не обнаружены.</value>
+  </data>
+  <data name="Drivers_DevicesLoaded" xml:space="preserve">
+    <value>Устройств: {0}, с проблемами: {1}</value>
+  </data>
+  <data name="Drivers_DevicesLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить список устройств: {0}</value>
+  </data>
+  <data name="Drivers_OpenLinkFailed" xml:space="preserve">
+    <value>Не удалось открыть ссылку: {0}</value>
+  </data>
+  <data name="Drivers_UpdatesSection" xml:space="preserve">
+    <value>Обновления драйверов (Windows Update)</value>
+  </data>
+  <data name="Drivers_UpdatesHint" xml:space="preserve">
+    <value>Здесь выполняется только поиск доступных обновлений драйверов через Windows Update. Ничего не скачивается и не устанавливается автоматически. Установка — отдельный следующий этап.</value>
+  </data>
+  <data name="Drivers_CheckUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Drivers_OpenWindowsUpdate" xml:space="preserve">
+    <value>Открыть Windows Update</value>
+  </data>
+  <data name="Drivers_UpdateStatus_NotChecked" xml:space="preserve">
+    <value>Проверка обновлений драйверов ещё не выполнялась.</value>
+  </data>
+  <data name="Drivers_CheckInProgress" xml:space="preserve">
+    <value>Проверка Windows Update...</value>
+  </data>
+  <data name="Drivers_NoUpdatesFound" xml:space="preserve">
+    <value>В Windows Update не найдено обновлений драйверов.</value>
+  </data>
+  <data name="Drivers_UpdatesFound" xml:space="preserve">
+    <value>Найдено обновлений драйверов: {0}</value>
+  </data>
+  <data name="Drivers_CheckFailed" xml:space="preserve">
+    <value>Не удалось проверить Windows Update: {0}</value>
+  </data>
+  <data name="Drivers_CheckedAtFormat" xml:space="preserve">
+    <value>проверено {0:g}</value>
+  </data>
+  <data name="Drivers_CandidateSummary" xml:space="preserve">
+    <value>{0} · {1} · {2} · дата драйвера {3} · HWID: {4}</value>
+  </data>
+  <data name="Drivers_UnknownValue" xml:space="preserve">
+    <value>неизвестно</value>
+  </data>
+  <data name="Drivers_InstructionsTitle" xml:space="preserve">
+    <value>Как будет выполняться установка</value>
+  </data>
+  <data name="Drivers_InstructionsText" xml:space="preserve">
+    <value>На этом этапе приложение только показывает устройства, версии драйверов и доступные обновления драйверов Windows Update. Установка драйверов пока не автоматизирована: она появится на следующем этапе и будет выполняться только штатными и безопасными механизмами Windows или через официальную страницу загрузки производителя с понятной инструкцией.</value>
+  </data>
+  <data name="Nav_Catalog" xml:space="preserve">
+    <value>Каталог программ</value>
+  </data>
+  <data name="Software_Title" xml:space="preserve">
+    <value>Каталог программ</value>
+  </data>
+  <data name="Software_Subtitle" xml:space="preserve">
+    <value>Популярные программы с официальными источниками. Выберите программу, посмотрите описание и подтвердите установку. Размер и версия показываются только если их сообщает источник; иначе помечаются как неизвестные.</value>
+  </data>
+  <data name="Software_CatalogSection" xml:space="preserve">
+    <value>Каталог и фильтры</value>
+  </data>
+  <data name="Software_SearchLabel" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="Software_CategoryLabel" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="Software_Refresh" xml:space="preserve">
+    <value>Обновить каталог</value>
+  </data>
+  <data name="Software_Install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="Software_OpenSite" xml:space="preserve">
+    <value>Открыть сайт</value>
+  </data>
+  <data name="Software_CatalogLoading" xml:space="preserve">
+    <value>Загрузка каталога...</value>
+  </data>
+  <data name="Software_WingetChecking" xml:space="preserve">
+    <value>Проверка доступности WinGet...</value>
+  </data>
+  <data name="Software_ItemsCountFormat" xml:space="preserve">
+    <value>Показано: {0} из {1}</value>
+  </data>
+  <data name="Software_CatalogLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить каталог: {0}</value>
+  </data>
+  <data name="Software_CatalogRefreshing" xml:space="preserve">
+    <value>Обновление каталога...</value>
+  </data>
+  <data name="Software_CatalogRefreshFailed" xml:space="preserve">
+    <value>Не удалось обновить каталог: {0}. Сохранена последняя корректная версия.</value>
+  </data>
+  <data name="Software_CatalogUnavailable" xml:space="preserve">
+    <value>Каталог недоступен.</value>
+  </data>
+  <data name="Software_CatalogBuiltIn" xml:space="preserve">
+    <value>Встроенный каталог, версия {0}</value>
+  </data>
+  <data name="Software_CatalogCached" xml:space="preserve">
+    <value>Кэшированный каталог, версия {0}</value>
+  </data>
+  <data name="Software_CatalogRefreshed" xml:space="preserve">
+    <value>Каталог обновлён, версия {0}</value>
+  </data>
+  <data name="Software_WingetAvailable" xml:space="preserve">
+    <value>WinGet: {0}</value>
+  </data>
+  <data name="Software_WingetUnavailable" xml:space="preserve">
+    <value>WinGet недоступен: {0}. Доступны только официальные сайты.</value>
+  </data>
+  <data name="Software_UnknownError" xml:space="preserve">
+    <value>неизвестная ошибка</value>
+  </data>
+  <data name="Software_Installing" xml:space="preserve">
+    <value>Устанавливается: {0}...</value>
+  </data>
+  <data name="Software_InstallSuccess" xml:space="preserve">
+    <value>{0}: установка завершена и проверена через WinGet.</value>
+  </data>
+  <data name="Software_InstallUnverified" xml:space="preserve">
+    <value>{0}: команда WinGet завершилась, но подтвердить установку не удалось.</value>
+  </data>
+  <data name="Software_InstallFailed" xml:space="preserve">
+    <value>{0}: установка не выполнена — {1}</value>
+  </data>
+  <data name="Software_LinkFailed" xml:space="preserve">
+    <value>Не удалось открыть ссылку: {0}</value>
+  </data>
+  <data name="Software_ConfirmTitle" xml:space="preserve">
+    <value>Подтверждение установки</value>
+  </data>
+  <data name="Software_ConfirmInstall" xml:space="preserve">
+    <value>Установить «{0}» через WinGet? Пакет: {1}. MEI PC Assistant не скачивает файлы самостоятельно и использует официальный источник WinGet.</value>
+  </data>
+  <data name="Software_VersionUnknown" xml:space="preserve">
+    <value>версия не указана</value>
+  </data>
+  <data name="Software_SizeUnknown" xml:space="preserve">
+    <value>размер неизвестен</value>
+  </data>
+  <data name="Software_LicenseUnknown" xml:space="preserve">
+    <value>не указана</value>
+  </data>
+  <data name="Software_SizeGBFormat" xml:space="preserve">
+    <value>{0:F2} ГБ</value>
+  </data>
+  <data name="Software_SizeMBFormat" xml:space="preserve">
+    <value>{0:F1} МБ</value>
+  </data>
+  <data name="Software_SizeKBFormat" xml:space="preserve">
+    <value>{0:F0} КБ</value>
+  </data>
+  <data name="Software_SizeBytesFormat" xml:space="preserve">
+    <value>{0} Б</value>
+  </data>
+  <data name="Software_Compat_Win10And11" xml:space="preserve">
+    <value>Windows 10/11</value>
+  </data>
+  <data name="Software_Compat_Win10" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="Software_Compat_Win11" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="Software_Compat_Unsupported" xml:space="preserve">
+    <value>поддержка не заявлена</value>
+  </data>
+  <data name="Software_Method_Winget" xml:space="preserve">
+    <value>WinGet</value>
+  </data>
+  <data name="Software_Method_OfficialLink" xml:space="preserve">
+    <value>официальный сайт</value>
+  </data>
+  <data name="SoftwareCategory_All" xml:space="preserve">
+    <value>Все категории</value>
+  </data>
+  <data name="SoftwareCategory_Browsers" xml:space="preserve">
+    <value>Браузеры</value>
+  </data>
+  <data name="SoftwareCategory_Archives" xml:space="preserve">
+    <value>Архивы</value>
+  </data>
+  <data name="SoftwareCategory_Gaming" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="SoftwareCategory_Multimedia" xml:space="preserve">
+    <value>Мультимедиа</value>
+  </data>
+  <data name="SoftwareCategory_Communication" xml:space="preserve">
+    <value>Общение</value>
+  </data>
+  <data name="SoftwareCategory_Office" xml:space="preserve">
+    <value>Офис</value>
+  </data>
+  <data name="SoftwareCategory_Utilities" xml:space="preserve">
+    <value>Утилиты</value>
+  </data>
+  <data name="SoftwareCategory_Runtimes" xml:space="preserve">
+    <value>Компоненты</value>
+  </data>
+  <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve">
+    <value>Отключить рекомендации в параметрах</value>
+  </data>
+  <data name="Tweak_disable_settings_recommendations_Description" xml:space="preserve">
+    <value>Отключает рекомендации на главной странице параметров Windows.</value>
+  </data>
+  <data name="Tweak_disable_settings_recommendations_Reason" xml:space="preserve">
+    <value>Меньше рекламных блоков и предложений контента в параметрах.</value>
+  </data>
+  <data name="Tweak_disable_settings_recommendations_ExpectedEffect" xml:space="preserve">
+    <value>Более чистая главная страница параметров и меньше фоновых запросов контента.</value>
+  </data>
+  <data name="Tweak_disable_settings_recommendations_Risks" xml:space="preserve">
+    <value>Некоторые советы и подсказки Microsoft не будут отображаться.</value>
+  </data>
+  <data name="Tweak_disable_settings_tips_Title" xml:space="preserve">
+    <value>Отключить подсказки в параметрах</value>
+  </data>
+  <data name="Tweak_disable_settings_tips_Description" xml:space="preserve">
+    <value>Отключает советы и подсказки внутри приложения «Параметры Windows».</value>
+  </data>
+  <data name="Tweak_disable_settings_tips_Reason" xml:space="preserve">
+    <value>Убирает необязательные подсказки, которые могут загружать онлайн-контент.</value>
+  </data>
+  <data name="Tweak_disable_settings_tips_ExpectedEffect" xml:space="preserve">
+    <value>Меньше предложений в параметрах.</value>
+  </data>
+  <data name="Tweak_disable_settings_tips_Risks" xml:space="preserve">
+    <value>Некоторые советы Windows не будут отображаться.</value>
+  </data>
+  <data name="Tweak_disable_settings_suggestions_Title" xml:space="preserve">
+    <value>Отключить карточки предложений в параметрах</value>
+  </data>
+  <data name="Tweak_disable_settings_suggestions_Description" xml:space="preserve">
+    <value>Отключает карточки предложений, отображаемые в параметрах Windows.</value>
+  </data>
+  <data name="Tweak_disable_settings_suggestions_Reason" xml:space="preserve">
+    <value>Уменьшает количество рекламного и рекомендуемого контента в параметрах.</value>
+  </data>
+  <data name="Tweak_disable_settings_suggestions_ExpectedEffect" xml:space="preserve">
+    <value>В параметрах будет меньше автоматических карточек с предложениями.</value>
+  </data>
+  <data name="Tweak_disable_settings_suggestions_Risks" xml:space="preserve">
+    <value>Некоторые предлагаемые настройки не будут отображаться.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_694_Title" xml:space="preserve">
+    <value>Отключить пакет контента параметров 353694</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_694_Description" xml:space="preserve">
+    <value>Отключает необязательный пакет предложений Content Delivery Manager 353694.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_694_Reason" xml:space="preserve">
+    <value>Останавливает необязательный фоновый канал предложений Windows.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_694_ExpectedEffect" xml:space="preserve">
+    <value>Меньше уведомлений с предложениями и фоновых запросов контента.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_694_Risks" xml:space="preserve">
+    <value>Некоторые необязательные предложения Windows не появятся.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_696_Title" xml:space="preserve">
+    <value>Отключить пакет контента параметров 353696</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_696_Description" xml:space="preserve">
+    <value>Отключает необязательный пакет предложений Content Delivery Manager 353696.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_696_Reason" xml:space="preserve">
+    <value>Останавливает необязательный фоновый канал предложений Windows.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_696_ExpectedEffect" xml:space="preserve">
+    <value>Меньше уведомлений с предложениями и фоновых запросов контента.</value>
+  </data>
+  <data name="Tweak_disable_settings_notifications_696_Risks" xml:space="preserve">
+    <value>Некоторые необязательные предложения Windows не появятся.</value>
+  </data>
+  <data name="Tweak_disable_advertising_id_Title" xml:space="preserve">
+    <value>Отключить идентификатор рекламы</value>
+  </data>
+  <data name="Tweak_disable_advertising_id_Description" xml:space="preserve">
+    <value>Запрещает приложениям использовать идентификатор рекламы Windows для персонализированной рекламы.</value>
+  </data>
+  <data name="Tweak_disable_advertising_id_Reason" xml:space="preserve">
+    <value>Уменьшает персонализацию рекламы и отслеживание между приложениями Магазина.</value>
+  </data>
+  <data name="Tweak_disable_advertising_id_ExpectedEffect" xml:space="preserve">
+    <value>Приложения не смогут использовать постоянный идентификатор рекламы для таргетинга.</value>
+  </data>
+  <data name="Tweak_disable_advertising_id_Risks" xml:space="preserve">
+    <value>Реклама может стать менее релевантной; некоторые функции персонализации приложений могут измениться.</value>
+  </data>
+  <data name="Tweak_disable_copilot_button_Title" xml:space="preserve">
+    <value>Скрыть кнопку Copilot</value>
+  </data>
+  <data name="Tweak_disable_copilot_button_Description" xml:space="preserve">
+    <value>Скрывает кнопку Copilot в Windows 11. Компонент Copilot не удаляется.</value>
+  </data>
+  <data name="Tweak_disable_copilot_button_Reason" xml:space="preserve">
+    <value>Убирает необязательный вход в AI-функции с панели задач или Проводника в поддерживаемых сборках Windows 11.</value>
+  </data>
+  <data name="Tweak_disable_copilot_button_ExpectedEffect" xml:space="preserve">
+    <value>Меньше визуальных элементов; основные компоненты Windows не изменяются.</value>
+  </data>
+  <data name="Tweak_disable_copilot_button_Risks" xml:space="preserve">
+    <value>Copilot может оставаться доступным через другие точки входа. Настройку можно откатить в любой момент.</value>
+  </data>
+  <data name="Tweak_disable_background_apps_Title" xml:space="preserve">
+    <value>Отключить фоновую активность приложений Магазина</value>
+  </data>
+  <data name="Tweak_disable_background_apps_Description" xml:space="preserve">
+    <value>Глобально отключает фоновую активность UWP-приложений и приложений Магазина.</value>
+  </data>
+  <data name="Tweak_disable_background_apps_Reason" xml:space="preserve">
+    <value>Снижает фоновую активность приложений Магазина.</value>
+  </data>
+  <data name="Tweak_disable_background_apps_ExpectedEffect" xml:space="preserve">
+    <value>Меньше фоновых задач и уведомлений от приложений Магазина.</value>
+  </data>
+  <data name="Tweak_disable_background_apps_Risks" xml:space="preserve">
+    <value>Приложения Магазина могут перестать показывать уведомления или обновляться в фоне; некоторые приложения могут работать неожиданно, если им нужен фоновый доступ. Это индивидуальная настройка, она не применяется кнопкой «Применить безопасные».</value>
+  </data>
+  <data name="Tweak_disable_start_recommendations_Title" xml:space="preserve">
+    <value>Отключить рекомендации в меню «Пуск»</value>
+  </data>
+  <data name="Tweak_disable_start_recommendations_Description" xml:space="preserve">
+    <value>Отключает рекомендуемые элементы в меню «Пуск» Windows 11.</value>
+  </data>
+  <data name="Tweak_disable_start_recommendations_Reason" xml:space="preserve">
+    <value>Убирает предлагаемые документы, приложения и рекламные элементы из меню «Пуск».</value>
+  </data>
+  <data name="Tweak_disable_start_recommendations_ExpectedEffect" xml:space="preserve">
+    <value>Более чистое меню «Пуск» с меньшим количеством предложений.</value>
+  </data>
+  <data name="Tweak_disable_start_recommendations_Risks" xml:space="preserve">
+    <value>Рекомендуемые элементы не будут отображаться; закреплённые приложения и папки не затронуты.</value>
+  </data>
+  <data name="Opt_Group_AdsAndRecommendations" xml:space="preserve">
+    <value>Реклама и рекомендации</value>
+  </data>
+  <data name="Opt_Group_Privacy" xml:space="preserve">
+    <value>Приватность</value>
+  </data>
+  <data name="Opt_Group_Copilot" xml:space="preserve">
+    <value>Copilot и AI</value>
+  </data>
+  <data name="Opt_Group_BackgroundApps" xml:space="preserve">
+    <value>Фоновые приложения</value>
+  </data>
+  <data name="Opt_NotApplicableOnThisWindows" xml:space="preserve">
+    <value>Эта настройка не применима к данной версии Windows.</value>
+  </data>
+  <data name="Opt_NotApplicable" xml:space="preserve">
+    <value>Не применимо для этой версии Windows</value>
+  </data>
+  <data name="Opt_NothingToApply" xml:space="preserve">
+    <value>Нет настроек, которые требуется изменить.</value>
+  </data>
+  <data name="Opt_ConfirmApplyAllTitle" xml:space="preserve">
+    <value>Подтверждение изменений</value>
+  </data>
+  <data name="Opt_ConfirmApplyAll" xml:space="preserve">
+    <value>Применить все применимые безопасные настройки, отличающиеся от рекомендуемых? Исходные значения будут сохранены в резервной копии и могут быть восстановлены.</value>
+  </data>
+  <data name="Opt_ConfirmRevertAllTitle" xml:space="preserve">
+    <value>Подтверждение отката</value>
+  </data>
+  <data name="Opt_ConfirmRevertAll" xml:space="preserve">
+    <value>Отменить все изменения, сделанные MEI PC Assistant? Исходные значения будут восстановлены из сохранённых резервных копий.</value>
+  </data>
+  <data name="Opt_ManualTitle" xml:space="preserve">
+    <value>Ручные рекомендации</value>
+  </data>
+  <data name="Opt_ManualOneDrive" xml:space="preserve">
+    <value>OneDrive: приложение не удаляет файлы и не отключает синхронизацию автоматически. Проверьте параметры синхронизации в настройках OneDrive.</value>
+  </data>
+  <data name="Opt_ManualPreinstalledApps" xml:space="preserve">
+    <value>Предустановленные приложения: удаление не автоматизировано. Используйте «Параметры Windows → Приложения», если приложение больше не нужно.</value>
+  </data>
+  <data name="Opt_ManualOptionalComponents" xml:space="preserve">
+    <value>Дополнительные компоненты Windows управляются в «Включение или отключение компонентов Windows»; приложение не удаляет системные компоненты.</value>
+  </data>
+  <data name="Opt_ManualRestore" xml:space="preserve">
+    <value>Автоматические настройки защищены резервными копиями. Точки восстановления Windows управляются отдельно средствами Windows.</value>
+  </data>
+  <data name="Tweak_GroupAppliedWithSkippedTotal" xml:space="preserve">
+    <value>Применено настроек: {0} из {1}; пропущено: {2} (неприменимы или требуют прав администратора).</value>
+  </data>
+  <data name="Nav_Background" xml:space="preserve">
+    <value>Автосканирование</value>
+  </data>
+  <data name="Background_Title" xml:space="preserve">
+    <value>Автоматическое сканирование</value>
+  </data>
+  <data name="Background_Section" xml:space="preserve">
+    <value>Фоновый мониторинг и трей</value>
+  </data>
+  <data name="Background_Enable" xml:space="preserve">
+    <value>Включить автоматическую проверку обновлений драйверов</value>
+  </data>
+  <data name="Background_Pause" xml:space="preserve">
+    <value>Приостановить мониторинг</value>
+  </data>
+  <data name="Background_RunOnLogon" xml:space="preserve">
+    <value>Также проверять драйверы при входе в Windows</value>
+  </data>
+  <data name="Background_AutoStart" xml:space="preserve">
+    <value>Запускать MEI PC Assistant вместе с Windows (трей)</value>
+  </data>
+  <data name="Background_CloseToTray" xml:space="preserve">
+    <value>Кнопка закрытия сворачивает окно в трей</value>
+  </data>
+  <data name="Background_Apply" xml:space="preserve">
+    <value>Сохранить и применить</value>
+  </data>
+  <data name="Background_Hint" xml:space="preserve">
+    <value>Если включено, планировщик задач Windows запускает MEI PC Assistant в фоне. Постоянная служба Windows не используется. Мониторинг можно приостановить в любой момент.</value>
+  </data>
+  <data name="Schedule_ModeLabel" xml:space="preserve">
+    <value>Режим проверки</value>
+  </data>
+  <data name="Schedule_Mode_Off" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="Schedule_Mode_Daily" xml:space="preserve">
+    <value>Ежедневно</value>
+  </data>
+  <data name="Schedule_Mode_1h" xml:space="preserve">
+    <value>Каждый час</value>
+  </data>
+  <data name="Schedule_Mode_3h" xml:space="preserve">
+    <value>Каждые 3 часа</value>
+  </data>
+  <data name="Schedule_Mode_6h" xml:space="preserve">
+    <value>Каждые 6 часов</value>
+  </data>
+  <data name="Schedule_Mode_12h" xml:space="preserve">
+    <value>Каждые 12 часов</value>
+  </data>
+  <data name="Schedule_Mode_Custom" xml:space="preserve">
+    <value>Выбранные дни недели</value>
+  </data>
+  <data name="Schedule_StartTimeLabel" xml:space="preserve">
+    <value>Время начала (ЧЧ:мм)</value>
+  </data>
+  <data name="Schedule_EndTimeLabel" xml:space="preserve">
+    <value>Время окончания (ЧЧ:мм)</value>
+  </data>
+  <data name="Schedule_Applying" xml:space="preserve">
+    <value>Применение расписания…</value>
+  </data>
+  <data name="Schedule_Applied" xml:space="preserve">
+    <value>Расписание и параметры автозапуска сохранены</value>
+  </data>
+  <data name="Schedule_ErrorTime" xml:space="preserve">
+    <value>Укажите время в формате ЧЧ:мм, например 14:30.</value>
+  </data>
+  <data name="Schedule_ErrorDays" xml:space="preserve">
+    <value>Выберите хотя бы один день недели для расписания.</value>
+  </data>
+  <data name="Schedule_ErrorScheduler" xml:space="preserve">
+    <value>Не удалось обновить планировщик задач: {0}</value>
+  </data>
+  <data name="Schedule_ErrorStartup" xml:space="preserve">
+    <value>Не удалось обновить автозагрузку: {0}</value>
+  </data>
+  <data name="Day_Monday" xml:space="preserve">
+    <value>Пн</value>
+  </data>
+  <data name="Day_Tuesday" xml:space="preserve">
+    <value>Вт</value>
+  </data>
+  <data name="Day_Wednesday" xml:space="preserve">
+    <value>Ср</value>
+  </data>
+  <data name="Day_Thursday" xml:space="preserve">
+    <value>Чт</value>
+  </data>
+  <data name="Day_Friday" xml:space="preserve">
+    <value>Пт</value>
+  </data>
+  <data name="Day_Saturday" xml:space="preserve">
+    <value>Сб</value>
+  </data>
+  <data name="Day_Sunday" xml:space="preserve">
+    <value>Вс</value>
+  </data>
+  <data name="Notify_Title" xml:space="preserve">
+    <value>Найдены обновления драйверов</value>
+  </data>
+  <data name="Notify_Message" xml:space="preserve">
+    <value>Доступны новые обновления драйверов: {0}. Просмотрите их в центре драйверов. Автоматическая установка не выполняется.</value>
+  </data>
+  <data name="Notify_View" xml:space="preserve">
+    <value>Посмотреть</value>
+  </data>
+  <data name="Notify_Install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="Notify_Remind" xml:space="preserve">
+    <value>Напомнить позже</value>
+  </data>
+  <data name="Notify_Ignore" xml:space="preserve">
+    <value>Игнорировать</value>
+  </data>
+  <data name="Notify_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Tray_CheckDrivers" xml:space="preserve">
+    <value>Проверить драйверы</value>
+  </data>
+  <data name="Tray_RecentUpdates" xml:space="preserve">
+    <value>Последние обновления</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Tray_Pause" xml:space="preserve">
+    <value>Приостановить мониторинг</value>
+  </data>
+  <data name="Tray_Resume" xml:space="preserve">
+    <value>Возобновить мониторинг</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Tray_Title" xml:space="preserve">
+    <value>MEI PC Assistant</value>
+  </data>
+  <data name="Tray_MinimizedText" xml:space="preserve">
+    <value>Приложение продолжает работать в трее. Нажмите правой кнопкой на значок, чтобы открыть настройки или выйти.</value>
+  </data>
+  <data name="Tray_PausedText" xml:space="preserve">
+    <value>Автоматический мониторинг приостановлен.</value>
+  </data>
+  <data name="Tray_ResumedText" xml:space="preserve">
+    <value>Автоматический мониторинг возобновлён.</value>
+  </data>
+  <data name="Recent_Title" xml:space="preserve">
+    <value>Последняя проверка обновлений</value>
+  </data>
+  <data name="Recent_NoData" xml:space="preserve">
+    <value>Фоновая проверка ещё не выполнялась.</value>
+  </data>
+  <data name="Recent_StatusOk" xml:space="preserve">
+    <value>выполнено</value>
+  </data>
+  <data name="Recent_StatusFailed" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="Recent_Body" xml:space="preserve">
+    <value>Последняя проверка: {0:g}</value>
+  </data>
+  <data name="Recent_BodyFull" xml:space="preserve">
+    <value>Последняя проверка: {0:g}; найдено обновлений: {1}; результат: {2}</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Обновление приложения</value>
+  </data>
+  <data name="Update_CheckButton" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Update_OpenReleasePage" xml:space="preserve">
+    <value>Страница релиза</value>
+  </data>
+  <data name="Update_OpenReleasesPage" xml:space="preserve">
+    <value>Все релизы</value>
+  </data>
+  <data name="Update_LatestLabel" xml:space="preserve">
+    <value>Новая версия:</value>
+  </data>
+  <data name="Update_NotesLabel" xml:space="preserve">
+    <value>Что нового:</value>
+  </data>
+  <data name="Update_InstallButton" xml:space="preserve">
+    <value>Установить обновление</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Обновления скачиваются со страницы GitHub Releases, проверяются по SHA-256 и подписи Authenticode (при наличии) и устанавливаются только после вашего подтверждения.</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Проверка обновлений...</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления: {0}</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Публичный релиз пока не найден (установленная версия {0}).</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Установлена актуальная версия ({0}).</value>
+  </data>
+  <data name="Update_FoundManual" xml:space="preserve">
+    <value>Доступна версия {0}. Автоматическая установка недоступна для этого релиза — используйте страницу релиза.</value>
+  </data>
+  <data name="Update_Found" xml:space="preserve">
+    <value>Доступна новая версия {0}.</value>
+  </data>
+  <data name="Update_ManualOnly" xml:space="preserve">
+    <value>Автоматическая установка для этого релиза недоступна. Откройте страницу релиза.</value>
+  </data>
+  <data name="Update_ConfirmDownload" xml:space="preserve">
+    <value>Скачать обновление {0} с GitHub и проверить его?</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Скачивание обновления... {0}%</value>
+  </data>
+  <data name="Update_DownloadFailed" xml:space="preserve">
+    <value>Не удалось скачать проверенное обновление: {0}</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Обновление отменено.</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>Не удалось запустить установщик: {0}</value>
+  </data>
+  <data name="Update_Installing" xml:space="preserve">
+    <value>Установщик запущен. Приложение закроется; после обновления версия будет проверена.</value>
+  </data>
+  <data name="Update_OpenLinkFailed" xml:space="preserve">
+    <value>Не удалось открыть ссылку.</value>
+  </data>
+  <data name="Update_ErrorHttp" xml:space="preserve">
+    <value>GitHub вернул HTTP {0}.</value>
+  </data>
+  <data name="Update_ErrorTimeout" xml:space="preserve">
+    <value>Превышено время ожидания запроса.</value>
+  </data>
+  <data name="Update_ErrorDownload" xml:space="preserve">
+    <value>Не удалось скачать установщик.</value>
+  </data>
+  <data name="Update_ErrorBadUrl" xml:space="preserve">
+    <value>Ссылка на установщик релиза не является доверенной.</value>
+  </data>
+  <data name="Update_ErrorNoChecksum" xml:space="preserve">
+    <value>В релизе нет контрольной суммы SHA-256 для установщика.</value>
+  </data>
+  <data name="Update_ErrorChecksum" xml:space="preserve">
+    <value>Контрольная сумма установщика не совпадает с опубликованной SHA-256.</value>
+  </data>
+  <data name="Update_ErrorSignature" xml:space="preserve">
+    <value>У установщика недействительная подпись Authenticode.</value>
+  </data>
+  <data name="Update_ErrorDownloadDetail" xml:space="preserve">
+    <value>Не удалось скачать установщик: {0}</value>
+  </data>
+  <data name="Update_ErrorInstallerMissing" xml:space="preserve">
+    <value>Файл установщика не найден.</value>
+  </data>
+  <data name="Update_ErrorLaunch" xml:space="preserve">
+    <value>Не удалось запустить установщик: {0}</value>
+  </data>
+  <data name="Update_ErrorLaunchDetail" xml:space="preserve">
+    <value>Не удалось запустить установщик ({0}).</value>
+  </data>
+  <data name="Update_LastInstallFailed" xml:space="preserve">
+    <value>Предыдущее обновление до версии {0} не подтверждено.</value>
+  </data>
+  <data name="Update_LastInstallInstalled" xml:space="preserve">
+    <value>Обновление до версии {0} установлено.</value>
+  </data>
+  <data name="Update_UnsignedWarning" xml:space="preserve">
+    <value>У установщика нет подписи Authenticode. Продолжайте только если доверяете источнику.</value>
+  </data>
+  <data name="Update_SignatureErrorWarning" xml:space="preserve">
+    <value>Не удалось проверить подпись Authenticode. Продолжайте только если доверяете источнику.</value>
+  </data>
+  <data name="Update_ConfirmInstall" xml:space="preserve">
+    <value>Установить обновление {0}? Приложение будет закрыто.</value>
+  </data>
+  <data name="Nav_Community" xml:space="preserve">
+    <value>Сообщество</value>
+  </data>
+  <data name="Nav_Support" xml:space="preserve">
+    <value>Поддержать</value>
+  </data>
+  <data name="Community_Title" xml:space="preserve">
+    <value>Сообщество</value>
+  </data>
+  <data name="Community_JoinTitle" xml:space="preserve">
+    <value>Telegram-сообщество</value>
+  </data>
+  <data name="Community_JoinText" xml:space="preserve">
+    <value>Обсуждайте MEI PC Assistant, предлагайте идеи и сообщайте об ошибках в Telegram-группе.</value>
+  </data>
+  <data name="Community_SuggestIdea" xml:space="preserve">
+    <value>Предложить идею</value>
+  </data>
+  <data name="Community_ReportBug" xml:space="preserve">
+    <value>Сообщить об ошибке</value>
+  </data>
+  <data name="Community_Open" xml:space="preserve">
+    <value>Открыть сообщество</value>
+  </data>
+  <data name="Community_TemplatesHint" xml:space="preserve">
+    <value>Первые две кнопки копируют шаблон сообщения в буфер обмена и открывают Telegram. При необходимости прикрепите логи вручную.</value>
+  </data>
+  <data name="Community_IdeaLabel" xml:space="preserve">
+    <value>Шаблон идеи</value>
+  </data>
+  <data name="Community_BugLabel" xml:space="preserve">
+    <value>Шаблон ошибки</value>
+  </data>
+  <data name="Community_IdeaTemplate" xml:space="preserve">
+    <value>Идея для MEI PC Assistant
+
+Что добавить или улучшить:
+Зачем это нужно:
+
+Версия приложения:</value>
+  </data>
+  <data name="Community_BugTemplate" xml:space="preserve">
+    <value>Отчёт об ошибке MEI PC Assistant
+
+Версия приложения: {0}
+Windows: {1}
+Шаги воспроизведения:
+Ожидаемый результат:
+Фактический результат:</value>
+  </data>
+  <data name="Community_PrivacyTitle" xml:space="preserve">
+    <value>Приватность</value>
+  </data>
+  <data name="Community_PrivacyText" xml:space="preserve">
+    <value>Приложение не отправляет логи и телеметрию автоматически. Шаблоны копируются локально; вы сами решаете, чем поделиться.</value>
+  </data>
+  <data name="Community_TemplateCopied" xml:space="preserve">
+    <value>Шаблон скопирован в буфер обмена, Telegram открыт.</value>
+  </data>
+  <data name="Community_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть Telegram.</value>
+  </data>
+  <data name="Community_CopyFailed" xml:space="preserve">
+    <value>Не удалось скопировать шаблон в буфер обмена.</value>
+  </data>
+  <data name="Community_CopyAndOpenFailed" xml:space="preserve">
+    <value>Не удалось скопировать шаблон и открыть Telegram.</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>Поддержать разработчика</value>
+  </data>
+  <data name="Support_SupportTitle" xml:space="preserve">
+    <value>Поддержать MEI</value>
+  </data>
+  <data name="Support_Text" xml:space="preserve">
+    <value>MEI PC Assistant — бесплатное приложение с открытым кодом. Добровольная поддержка помогает развитию.</value>
+  </data>
+  <data name="Support_Button" xml:space="preserve">
+    <value>Поддержать MEI ❤️</value>
+  </data>
+  <data name="Support_NoObligation" xml:space="preserve">
+    <value>Поддержка необязательна и не открывает дополнительные функции. Платежи проходят на DonateX, вне приложения.</value>
+  </data>
+  <data name="Support_LinksTitle" xml:space="preserve">
+    <value>Ссылки</value>
+  </data>
+  <data name="Support_GitHub" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="Support_Telegram" xml:space="preserve">
+    <value>Telegram</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть ссылку.</value>
+  </data>
 </root>

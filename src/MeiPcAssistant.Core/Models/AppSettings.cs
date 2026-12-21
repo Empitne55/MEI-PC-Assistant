@@ -53,4 +53,19 @@ public sealed class AppSettings
 
     /// <summary>Unix-время, до которого уведомления отложены (snooze).</summary>
     public long SnoozeUntilUnix { get; set; }
+
+    /// <summary>Версия, установка которой была запущена (для проверки после перезапуска).</summary>
+    public string PendingUpdateVersion { get; set; } = "";
+
+    /// <summary>Путь к загруженному установщику обновления.</summary>
+    public string PendingUpdateInstallerPath { get; set; } = "";
+
+    /// <summary>Unix-время запуска установщика обновления.</summary>
+    public long PendingUpdateStartedUnix { get; set; }
+
+    /// <summary>Результат последней попытки обновления: installed / failed / пусто.</summary>
+    public string LastUpdateResult { get; set; } = "";
+
+    /// <summary>Версия, к которой относился LastUpdateResult.</summary>
+    public string LastUpdateVersion { get; set; } = "";
 }

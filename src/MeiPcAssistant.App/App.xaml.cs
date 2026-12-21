@@ -8,10 +8,13 @@ using MeiPcAssistant.App.Views;
 using MeiPcAssistant.App.ViewModels;
 using MeiPcAssistant.Core;
 using MeiPcAssistant.Core.Contracts;
+using MeiPcAssistant.Core.Enums;
 using MeiPcAssistant.Core.Localization;
 using MeiPcAssistant.Core.Models;
+using MeiPcAssistant.Core.Updates;
 using MeiPcAssistant.Infrastructure;
 using MeiPcAssistant.Infrastructure.Monitoring;
+using MeiPcAssistant.Infrastructure.Windows;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MeiPcAssistant.App;
@@ -24,6 +27,7 @@ public partial class App : Application
     private static bool _selfTestMonitoring;
     private static bool _selfTestDrivers;
     private static bool _selfTestCatalog;
+    private static bool _selfTestUpdate;
     private static bool _backgroundCheck;
     private static bool _trayMode;
     private static bool _openDrivers;
@@ -43,6 +47,7 @@ public partial class App : Application
         RegisterGlobalExceptionHandlers();
         Services = MeiServices.CreateServiceProvider();
         InitializeLocalization(Services);
+        VerifyPendingUpdate(Services);
 
         if (_selfTest)
         {
@@ -65,6 +70,12 @@ public partial class App : Application
         if (_selfTestCatalog)
         {
             RunSelfTestCatalog(Services);
+            return;
+        }
+
+        if (_selfTestUpdate)
+        {
+            RunSelfTestUpdate(Services);
             return;
         }
 
@@ -114,6 +125,9 @@ public partial class App : Application
                     break;
                 case "--self-test-catalog":
                     _selfTestCatalog = true;
+                    break;
+                case "--self-test-update":
+                    _selfTestUpdate = true;
                     break;
                 case "--background-check":
                     _backgroundCheck = true;
@@ -286,6 +300,78 @@ public partial class App : Application
             File.WriteAllText(logPath, "FAIL" + Environment.NewLine + ex);
         }
         Shutdown(exitCode);
+    }
+
+    /// <summary>Головная проверка обновления приложения через GitHub Releases (без скачивания/установки).</summary>
+    private void RunSelfTestUpdate(IServiceProvider sp)
+    {
+        var logPath = Path.Combine(AppContext.BaseDirectory, "update-self-test.log");
+        var exitCode = 0;
+        try
+        {
+            var service = sp.GetRequiredService<IAppUpdateService>();
+            var current = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
+            var result = service.CheckAsync(current).GetAwaiter().GetResult();
+            var exe = Environment.ProcessPath ?? "";
+            var (signature, signer) = string.IsNullOrWhiteSpace(exe)
+                ? (UpdateSignatureStatus.Error, (string?)null)
+                : AuthenticodeVerifier.Verify(exe);
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"current_version={current}");
+            sb.AppendLine($"succeeded={result.Succeeded}");
+            sb.AppendLine($"error={result.Error}");
+            sb.AppendLine($"no_release_published={result.NoReleasePublished}");
+            sb.AppendLine($"latest_version={result.LatestVersion}");
+            sb.AppendLine($"update_available={result.IsUpdateAvailable}");
+            sb.AppendLine($"release_page={result.ReleasePageUrl}");
+            sb.AppendLine($"installer_name={result.InstallerName}");
+            sb.AppendLine($"installer_size={result.InstallerSizeBytes}");
+            sb.AppendLine($"has_checksum={!string.IsNullOrWhiteSpace(result.ExpectedSha256)}");
+            sb.AppendLine($"self_signature={signature}");
+            sb.AppendLine($"self_signer={signer}");
+            sb.AppendLine();
+            sb.AppendLine("release_notes:");
+            sb.AppendLine(result.ReleaseNotes);
+            File.WriteAllText(logPath, sb.ToString());
+            if (!result.Succeeded) exitCode = 1;
+        }
+        catch (Exception ex)
+        {
+            exitCode = 1;
+            File.WriteAllText(logPath, "FAIL" + Environment.NewLine + ex);
+        }
+        Shutdown(exitCode);
+    }
+
+    /// <summary>Подтверждаем результат предыдущего обновления только после реальной смены версии.</summary>
+    private static void VerifyPendingUpdate(IServiceProvider services)
+    {
+        var settingsService = services.GetRequiredService<ISettingsService>();
+        var settings = settingsService.Load();
+        if (string.IsNullOrWhiteSpace(settings.PendingUpdateVersion)) return;
+
+        var current = typeof(App).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
+        var installed = string.Equals(
+            GitHubReleaseParser.NormalizeVersion(current),
+            GitHubReleaseParser.NormalizeVersion(settings.PendingUpdateVersion),
+            StringComparison.OrdinalIgnoreCase);
+
+        settings.LastUpdateResult = installed ? "installed" : "failed";
+        settings.LastUpdateVersion = settings.PendingUpdateVersion;
+        settings.PendingUpdateVersion = "";
+        settings.PendingUpdateInstallerPath = "";
+        settings.PendingUpdateStartedUnix = 0;
+        settingsService.Save(settings);
+    }
+
+    public static void ShutdownForUpdate()
+    {
+        if (Current is not App app) return;
+        app._exiting = true;
+        app._tray?.Dispose();
+        app._tray = null;
+        app.Shutdown(0);
     }
 
     /// <summary>Фоновая проверка обновлений драйверов. При находках показывает окно-уведомление.</summary>
