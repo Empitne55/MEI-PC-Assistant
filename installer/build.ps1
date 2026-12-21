@@ -1,0 +1,53 @@
+param(
+    [string]$Configuration = 'Release',
+    [string]$Version = ''
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+
+if (-not $Version) {
+    [xml]$buildProps = Get-Content (Join-Path $repo 'Directory.Build.props') -Raw
+    $Version = (($buildProps.Project.PropertyGroup | Select-Object -First 1).Version)
+}
+if (-not $Version) { throw 'Could not determine AppVersion from Directory.Build.props' }
+
+$dotnet = $null
+$dotnetCandidates = @()
+$dotnetCommand = Get-Command dotnet.exe -ErrorAction SilentlyContinue
+if ($dotnetCommand) { $dotnetCandidates += $dotnetCommand.Source }
+$dotnetCandidates += (Join-Path $env:USERPROFILE '.dotnet\dotnet.exe')
+foreach ($candidate in $dotnetCandidates) {
+    if (-not (Test-Path $candidate)) { continue }
+    $sdks = & $candidate --list-sdks 2>$null
+    if ($LASTEXITCODE -eq 0 -and $sdks) { $dotnet = $candidate; break }
+}
+if (-not $dotnet) { throw 'dotnet SDK not found' }
+
+$iscc = (Get-Command iscc.exe -ErrorAction SilentlyContinue).Source
+if (-not $iscc) {
+    $candidates = @(
+        'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+        'C:\Program Files\Inno Setup 6\ISCC.exe',
+        (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+    )
+    $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+}
+if (-not $iscc) {
+    throw 'Inno Setup compiler (ISCC.exe) not found. Install Inno Setup 6 first.'
+}
+
+$publishDir = Join-Path $repo 'artifacts\publish'
+if (Test-Path $publishDir) {
+    Remove-Item -LiteralPath $publishDir -Recurse -Force
+}
+New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
+
+& $dotnet publish (Join-Path $repo 'src\MeiPcAssistant.App\MeiPcAssistant.App.csproj') `
+    -c $Configuration -r win-x64 --self-contained true -o $publishDir --nologo
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+& $iscc "/DAppVersion=$Version" (Join-Path $PSScriptRoot 'MeiPcAssistant.iss')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Output "Installer built in $(Join-Path $repo 'artifacts\installer')"

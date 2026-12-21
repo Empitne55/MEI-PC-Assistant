@@ -1,0 +1,55 @@
+name: Bug report / Сообщение об ошибке
+description: Report a reproducible problem / Сообщить о проблеме
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. Не прикладывайте пароли, токены, личные файлы и полные системные отчёты без необходимости.
+        Thanks for reporting. Do not attach passwords, tokens, personal files or full system reports unless necessary.
+  - type: input
+    id: app_version
+    attributes:
+      label: Версия приложения / App version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Версия Windows / Windows version
+      placeholder: "Windows 11 24H2 build 26100"
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Оборудование / Hardware
+      description: CPU, GPU, драйвер GPU, RAM, материнская плата (если важно) / CPU, GPU, driver, RAM, motherboard (if relevant)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения / Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение / Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение / Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи или скриншоты / Logs or screenshots
+      description: Только если это безопасно и не содержит персональных данных / Only if safe and free of personal data.

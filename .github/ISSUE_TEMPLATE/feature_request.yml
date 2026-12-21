@@ -1,0 +1,41 @@
+name: Feature request / Предложение
+description: Suggest an improvement / Предложить улучшение
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите задачу и ограничения. Предложения не должны нарушать стабильность Windows, сети и безопасности.
+        Describe the task and constraints. Proposals must not compromise Windows stability, networking or security.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема или задача / Problem or task
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение / Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы и риски / Alternatives and risks
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область / Area
+      options:
+        - Diagnostics / Диагностика
+        - Drivers / Драйверы
+        - Windows optimization / Оптимизация Windows
+        - Software catalog / Каталог программ
+        - Background monitoring / Фоновый мониторинг
+        - Localization / Локализация
+        - Installer / Установщик
+        - Other / Другое
+    validations:
+      required: true

@@ -21,12 +21,12 @@
 | Отчёт о состоянии ПК | реализовано (MVP) |
 | Инвентаризация устройств и драйверов | реализовано (этап 2) |
 | Проверка обновлений драйверов | реализовано (этап 3: только поиск Windows Update и официальные ссылки; установка не автоматизирована) |
-| Установщик Inno Setup с выбором языка RU/EN | запланировано |
+| Установщик Inno Setup с выбором языка RU/EN | реализовано (этап 8; скомпилирован локально, установка/удаление и передача языка end-to-end не проверены) |
 | Фоновое сканирование, планировщик, уведомления, трей | реализовано (этап 6; системный Windows toast пока не подключён, ограничения проверки — в документации) |
 | Каталог программ (этап 4: 18 программ, WinGet и официальные ссылки) | реализовано |
 | Обновление приложения через GitHub Releases (проверка, SHA-256, Authenticode, подтверждение установки) | реализовано (этап 7) |
 | Сообщество (Telegram-шаблоны) и поддержка разработчика (DonateX) | реализовано (этап 7) |
-| GitHub CI | запланировано (этап 8) |
+| GitHub CI | файлы workflow добавлены локально (этап 8; Actions ещё не запускались) |
 
 GPU-разгон/undervolting не входит в v1. Windows 10 поддерживается на уровне совместимых API; полноценная физическая проверка на Windows 10 ещё не проводилась.
 
@@ -58,6 +58,12 @@ MeiPcAssistant.App.exe --lang en
 dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiPcAssistant.Core.Tests/bin/Debug/net10.0-windows/win-x64/MeiPcAssistant.Core.Tests.dll
 ```
 
+Установщик (нужен Inno Setup 6):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
+```
+
 ## Структура
 
 - `src/MeiPcAssistant.Core` — доменные модели, контракты, перечисления, локализация.
@@ -66,6 +72,7 @@ dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiPcAssistant.
 - `src/MeiPcAssistant.Elevated` — привилегированный модуль (UAC).
 - `tests/MeiPcAssistant.Core.Tests` — unit-тесты.
 - `tools/TestRunner` — резервный раннер тестов для окружений, где `dotnet test` заблокирован.
+- `installer/` — скрипт Inno Setup и сборка установщика.
 
 ## Официальные ссылки
 
@@ -85,5 +92,8 @@ dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiPcAssistant.
 - [Оптимизация Windows и откат (этап 5)](docs/09-windows-optimization.md)
 - [Фоновый мониторинг, планировщик, уведомления и трей (этап 6)](docs/10-background-monitoring.md)
 - [Обновление приложения и интеграции (этап 7)](docs/11-app-update-and-integrations.md)
+- [Установщик и GitHub CI (этап 8)](docs/12-installer-and-ci.md)
 - [Официальные ссылки](docs/links.md)
 - [Сторонние компоненты и лицензии](THIRD-PARTY-NOTICES.md)
+
+English version: [README.en.md](README.en.md)

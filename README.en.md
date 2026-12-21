@@ -1,0 +1,96 @@
+# MEI PC ASSISTANT
+
+**Your PC. Your Control.**
+
+Desktop application for diagnostics and safe optimization of Windows 10/11 x64 PCs.
+
+- **Stack:** C# / .NET 10 / WPF / MVVM / SQLite / WMI / LibreHardwareMonitor.
+- **License:** MIT (see `LICENSE`).
+- **Principle:** maximum benefit without breaking Windows stability, networking, security or appearance. Every change is reversible and confirmed by the user. No fake results and no empty buttons.
+
+## Status
+
+| Module | Status |
+|---|---|
+| RU/EN localization, live language switch | implemented (stage 1) |
+| PC diagnostics (hardware + Windows) | implemented (MVP) |
+| CPU/GPU/RAM monitoring | implemented (MVP) |
+| Autostart inventory (read-only analysis) | implemented (MVP) |
+| Windows optimization (17 tweaks, groups, Win11 applicability, confirmations) | implemented (stage 5) |
+| Backup and rollback | implemented (MVP) |
+| PC state report | implemented (MVP) |
+| Device and driver inventory | implemented (stage 2) |
+| Driver update check | implemented (stage 3: Windows Update search and official links only; no automatic driver installation) |
+| Inno Setup installer with RU/EN language selection | implemented (stage 8; compiled locally, end-to-end install/uninstall not verified yet) |
+| Background scanning, scheduler, notifications, tray | implemented (stage 6; native Windows toast is not connected yet; limitations are documented) |
+| Software catalog (stage 4: 18 apps, WinGet and official links) | implemented |
+| App updates via GitHub Releases (check, SHA-256, Authenticode, confirmed install) | implemented (stage 7) |
+| Community (Telegram templates) and developer support (DonateX) | implemented (stage 7) |
+| GitHub CI | workflow files added (stage 8; Actions not executed yet) |
+
+GPU overclocking/undervolting is out of scope for v1. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
+
+## Build
+
+.NET 10 SDK is required. The app is published self-contained.
+
+```powershell
+dotnet build MeiPcAssistant.slnx -c Release
+```
+
+Run:
+
+```powershell
+dotnet run --project src/MeiPcAssistant.App/MeiPcAssistant.App.csproj
+# or: src/MeiPcAssistant.App/bin/Release/net10.0-windows/win-x64/MeiPcAssistant.App.exe
+```
+
+Explicit language:
+
+```powershell
+MeiPcAssistant.App.exe --lang en
+```
+
+Tests:
+
+```powershell
+dotnet run --project tools/TestRunner/TestRunner.csproj -- tests/MeiPcAssistant.Core.Tests/bin/Debug/net10.0-windows/win-x64/MeiPcAssistant.Core.Tests.dll
+```
+
+Installer (Inno Setup 6 required):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
+```
+
+## Structure
+
+- `src/MeiPcAssistant.Core` — domain models, contracts, enums, localization.
+- `src/MeiPcAssistant.Infrastructure` — services (WMI, registry, LHM, SQLite, tweaks, backup, reports, settings, drivers, catalog, background monitoring).
+- `src/MeiPcAssistant.App` — WPF UI (MVVM).
+- `src/MeiPcAssistant.Elevated` — privileged helper (UAC).
+- `tests/MeiPcAssistant.Core.Tests` — unit tests.
+- `tools/TestRunner` — fallback test runner for environments where `dotnet test` is blocked.
+- `installer/` — Inno Setup script and build script.
+
+## Official links
+
+- GitHub: https://github.com/Empitne55/MEI-PC-Assistant
+- Telegram community: https://t.me/meipcassis
+- Support the developer: https://donatex.gg/donate/emp1
+
+## Documentation
+
+- [Architecture and integration plan](docs/01-architecture.md)
+- [Security audit](docs/02-security-audit.md)
+- [Monitoring validation](docs/03-monitoring-validation.md)
+- [RU/EN localization](docs/05-localization.md)
+- [Device inventory (stage 2)](docs/06-hardware-inventory.md)
+- [Drivers and update checks (stage 3)](docs/07-drivers.md)
+- [Software catalog (stage 4)](docs/08-software-catalog.md)
+- [Windows optimization and rollback (stage 5)](docs/09-windows-optimization.md)
+- [Background monitoring, scheduler, notifications, tray (stage 6)](docs/10-background-monitoring.md)
+- [App update and integrations (stage 7)](docs/11-app-update-and-integrations.md)
+- [Installer and GitHub CI (stage 8)](docs/12-installer-and-ci.md)
+- [Official links](docs/links.md)
+- [Third-party components and licenses](THIRD-PARTY-NOTICES.md)

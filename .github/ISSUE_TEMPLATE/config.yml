@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram community / Сообщество
+    url: https://t.me/meipcassis
+    about: Ask questions and discuss ideas with the community / Задать вопрос и обсудить идеи
+  - name: Security report / Сообщение об уязвимости
+    url: https://github.com/Empitne55/MEI-PC-Assistant/security/advisories/new
+    about: Privately report a security issue / Приватно сообщить о проблеме безопасности

@@ -1,0 +1,79 @@
+name: Release (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'App version without v, for example 0.1.0'
+        required: true
+        default: '0.1.0'
+      tag:
+        description: 'Git tag, for example v0.1.0'
+        required: true
+        default: 'v0.1.0'
+      create_release:
+        description: 'Create a GitHub Release (requires explicit confirmation)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore MeiPcAssistant.slnx
+
+      - name: Build
+        run: dotnet build MeiPcAssistant.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test MeiPcAssistant.slnx -c Release --no-build --logger "console;verbosity=normal"
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc.exe -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build installer
+        shell: pwsh
+        run: ./installer/build.ps1 -Configuration Release -Version "${{ inputs.version }}"
+
+      - name: Compute SHA-256
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem 'artifacts/installer/*.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'Installer artifact not found' }
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash
+          "$hash  $($installer.Name)" | Set-Content 'artifacts/installer/SHA256SUMS.txt' -Encoding ascii
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MEI-PC-Assistant-Setup
+          path: |
+            artifacts/installer/*.exe
+            artifacts/installer/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: ${{ inputs.create_release == true }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ inputs.tag }}"
+          gh release create $tag artifacts/installer/*.exe artifacts/installer/SHA256SUMS.txt --title "MEI PC Assistant ${{ inputs.version }}" --notes-file CHANGELOG.md

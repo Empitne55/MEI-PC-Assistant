@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using MeiPcAssistant.App.Views;
 using MeiPcAssistant.App.ViewModels;
 using MeiPcAssistant.Core;
@@ -157,7 +158,7 @@ public partial class App : Application
             ? _languageArg
             : !string.IsNullOrWhiteSpace(settings.Language)
                 ? settings.Language
-                : LocalizationManager.DetectSystemLanguage();
+                : ReadInstallerLanguage() ?? LocalizationManager.DetectSystemLanguage();
 
         var normalized = LocalizationManager.NormalizeLanguageCode(language);
         LocalizationManager.Instance.Initialize(normalized);
@@ -166,6 +167,20 @@ public partial class App : Application
         {
             settings.Language = normalized;
             settingsService.Save(settings);
+        }
+    }
+
+    /// <summary>Язык, выбранный в установщике Inno Setup (используется только до первого сохранения настроек).</summary>
+    private static string? ReadInstallerLanguage()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\MeiPcAssistant");
+            return key?.GetValue("InstallerLanguage") as string;
+        }
+        catch
+        {
+            return null;
         }
     }
 
