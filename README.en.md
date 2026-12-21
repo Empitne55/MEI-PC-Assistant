@@ -15,7 +15,8 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | RU/EN localization, live language switch | implemented (stage 1) |
 | Appearance: dark and light themes, switch in Settings | implemented (UI follow-up) |
 | PC diagnostics (hardware + Windows) | implemented (MVP) |
-| CPU/GPU/RAM monitoring | implemented (MVP) |
+| Hardware monitoring (7 categories, 60-second charts, real sensors only) | implemented (stage 11) |
+| Design system, Home dashboard, unified components and adaptive top bar | implemented (stage 11) |
 | Autostart inventory and enable/disable | implemented (UI follow-up; toggled through StartupApproved) |
 | Windows optimization (17 tweaks, groups, Win11 applicability, confirmations) | implemented (stage 5) |
 | Backup and rollback | implemented (MVP) |
@@ -28,7 +29,7 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | App updates via GitHub Releases (check, SHA-256, Authenticode, confirmed install) | implemented (stage 7) |
 | Community (single "Open community" button) and developer support (DonateX) | implemented (stage 7 and UI follow-up) |
 | GitHub CI | workflow files updated locally (stage 9: input validation, exact artifacts, split permissions; Actions not executed yet) |
-| Final QA stabilization and UI follow-up | completed (stage 10: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; added themes, autostart management, moved background settings into Settings and unified the richer style; **90 passed / 0 failed / 0 skipped** — see `docs/14-qa-report.md`) |
+| Final QA, design system and UI follow-up | completed (stages 10–11: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; added themes, autostart management, moved background settings into Settings, dashboard, expanded monitoring and a unified design system; **112 passed / 0 failed / 0 skipped** — see `docs/14-qa-report.md` and `docs/15-design-system.md`) |
 
 GPU overclocking/undervolting is out of scope for v1. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
 
@@ -96,5 +97,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
 - [Installer and GitHub CI (stage 8)](docs/12-installer-and-ci.md)
 - [Stabilization before v1 (stage 9)](docs/13-stage9-stabilization.md)
 - [Final QA stabilization (stage 10)](docs/14-qa-report.md)
+- [Design system and monitoring (stage 11)](docs/15-design-system.md)
 - [Official links](docs/links.md)
 - [Third-party components and licenses](THIRD-PARTY-NOTICES.md)

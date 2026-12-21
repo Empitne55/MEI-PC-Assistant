@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1699,5 +1699,344 @@ Actual result:</value>
   </data>
   <data name="Auto_Status_ToggleError" xml:space="preserve">
     <value>Could not change startup entry {0}: {1}</value>
+  </data>
+  <data name="TopBar_Ready" xml:space="preserve">
+    <value>System ready</value>
+  </data>
+  <data name="TopBar_NeedsScan" xml:space="preserve">
+    <value>Scan needed</value>
+  </data>
+  <data name="TopBar_MonitoringOn" xml:space="preserve">
+    <value>Monitoring active</value>
+  </data>
+  <data name="TopBar_MonitoringOff" xml:space="preserve">
+    <value>Monitoring off</value>
+  </data>
+  <data name="Dash_Status_Title" xml:space="preserve">
+    <value>System status</value>
+  </data>
+  <data name="Dash_Status_Ready" xml:space="preserve">
+    <value>System is ready</value>
+  </data>
+  <data name="Dash_Status_NeedsScan" xml:space="preserve">
+    <value>Run a PC scan</value>
+  </data>
+  <data name="Dash_Status_Findings" xml:space="preserve">
+    <value>Findings: {0} · critical: {1}</value>
+  </data>
+  <data name="Dash_Cpu_Title" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Dash_Gpu_Title" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Dash_Ram_Title" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Dash_Storage_Title" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Dash_NoData" xml:space="preserve">
+    <value>No data — run a scan</value>
+  </data>
+  <data name="Dash_Cpu_Detail" xml:space="preserve">
+    <value>{0} cores · {1} threads</value>
+  </data>
+  <data name="Dash_Gpu_Detail" xml:space="preserve">
+    <value>Driver {0}</value>
+  </data>
+  <data name="Dash_Ram_Detail" xml:space="preserve">
+    <value>{0} of {1} · {2}</value>
+  </data>
+  <data name="Dash_Storage_Detail" xml:space="preserve">
+    <value>{0} drives</value>
+  </data>
+  <data name="Dash_Recent_Title" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="Dash_Recent_Empty" xml:space="preserve">
+    <value>No operations yet</value>
+  </data>
+  <data name="Dash_Recommendations_Title" xml:space="preserve">
+    <value>Recommendations</value>
+  </data>
+  <data name="Dash_Recommendations_Empty" xml:space="preserve">
+    <value>No recommendations</value>
+  </data>
+  <data name="Dash_Quick_Title" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="Dash_Action_Diagnostics" xml:space="preserve">
+    <value>PC diagnostics</value>
+  </data>
+  <data name="Dash_Action_Monitoring" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="Dash_Action_Drivers" xml:space="preserve">
+    <value>Drivers</value>
+  </data>
+  <data name="Dash_Action_Optimization" xml:space="preserve">
+    <value>Optimization</value>
+  </data>
+  <data name="Dash_Action_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Dash_Action_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Dash_ActiveProfile" xml:space="preserve">
+    <value>Profile: {0}</value>
+  </data>
+  <data name="Page_Diagnostics_Subtitle" xml:space="preserve">
+    <value>Hardware, Windows and recommendations from the scan</value>
+  </data>
+  <data name="Page_Optimization_Subtitle" xml:space="preserve">
+    <value>Safe tweaks with backup and rollback for every change</value>
+  </data>
+  <data name="Page_Autostart_Subtitle" xml:space="preserve">
+    <value>Manage programs that start with Windows</value>
+  </data>
+  <data name="Page_History_Subtitle" xml:space="preserve">
+    <value>Scan history and applied changes</value>
+  </data>
+  <data name="Page_Community_Subtitle" xml:space="preserve">
+    <value>Join the MEI PC Assistant community</value>
+  </data>
+  <data name="Page_Support_Subtitle" xml:space="preserve">
+    <value>The project grows with the community</value>
+  </data>
+  <data name="Page_Settings_Subtitle" xml:space="preserve">
+    <value>Appearance, language, background monitoring and updates</value>
+  </data>
+  <data name="Monitor_Cat_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Monitor_Cat_Cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Monitor_Cat_Gpu" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Monitor_Cat_Ram" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Monitor_Cat_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Monitor_Cat_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Monitor_Cat_Sensors" xml:space="preserve">
+    <value>More sensors</value>
+  </data>
+  <data name="Monitor_Status_Running" xml:space="preserve">
+    <value>Monitoring active</value>
+  </data>
+  <data name="Monitor_Status_Stopped" xml:space="preserve">
+    <value>Monitoring stopped</value>
+  </data>
+  <data name="Monitor_NoData" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="Monitor_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Monitor_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Monitor_Clock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="Monitor_Power" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="Monitor_Fan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="Monitor_Voltage" xml:space="preserve">
+    <value>Voltage</value>
+  </data>
+  <data name="Monitor_Hotspot" xml:space="preserve">
+    <value>Hotspot</value>
+  </data>
+  <data name="Monitor_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Monitor_Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Monitor_MemoryClock" xml:space="preserve">
+    <value>Memory clock</value>
+  </data>
+  <data name="Monitor_Vram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Monitor_VramUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Monitor_RamTotal" xml:space="preserve">
+    <value>Total RAM</value>
+  </data>
+  <data name="Monitor_RamUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Monitor_RamFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Monitor_RamAvailable" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Monitor_RamUsage" xml:space="preserve">
+    <value>RAM usage</value>
+  </data>
+  <data name="Monitor_RamFrequency" xml:space="preserve">
+    <value>RAM frequency</value>
+  </data>
+  <data name="Monitor_DiskUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Monitor_DiskFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Monitor_DiskActivity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Monitor_DiskRead" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Monitor_DiskWrite" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="Monitor_DiskLetter" xml:space="preserve">
+    <value>Drive letter</value>
+  </data>
+  <data name="Monitor_NetInterface" xml:space="preserve">
+    <value>Active interface</value>
+  </data>
+  <data name="Monitor_NetDown" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Monitor_NetUp" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Monitor_NetReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Monitor_NetSent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Monitor_History_Temp" xml:space="preserve">
+    <value>Temperature, °C</value>
+  </data>
+  <data name="Monitor_History_Load" xml:space="preserve">
+    <value>Load, %</value>
+  </data>
+  <data name="Monitor_History_Clock" xml:space="preserve">
+    <value>Clock, MHz</value>
+  </data>
+  <data name="Monitor_History_Ram" xml:space="preserve">
+    <value>RAM usage, %</value>
+  </data>
+  <data name="Monitor_History_Down" xml:space="preserve">
+    <value>Download speed</value>
+  </data>
+  <data name="Monitor_History_Up" xml:space="preserve">
+    <value>Upload speed</value>
+  </data>
+  <data name="Monitor_History_Activity" xml:space="preserve">
+    <value>Activity, %</value>
+  </data>
+  <data name="Monitor_History_Caption" xml:space="preserve">
+    <value>last 60 seconds</value>
+  </data>
+  <data name="Monitor_NoSensors" xml:space="preserve">
+    <value>No additional sensors found</value>
+  </data>
+  <data name="Monitor_NoStorage" xml:space="preserve">
+    <value>No storage drives found</value>
+  </data>
+  <data name="Monitor_NoNetwork" xml:space="preserve">
+    <value>Network interface not found</value>
+  </data>
+  <data name="Monitor_OtherSensors" xml:space="preserve">
+    <value>Sensors</value>
+  </data>
+  <data name="Monitor_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="Monitor_Sensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="Monitor_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_MHz" xml:space="preserve">
+    <value>MHz</value>
+  </data>
+  <data name="Unit_Rpm" xml:space="preserve">
+    <value>RPM</value>
+  </data>
+  <data name="Unit_W" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Unit_V" xml:space="preserve">
+    <value>V</value>
+  </data>
+  <data name="Unit_C" xml:space="preserve">
+    <value>°C</value>
+  </data>
+  <data name="Unit_Percent" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="Unit_KBps" xml:space="preserve">
+    <value>KB/s</value>
+  </data>
+  <data name="Unit_MBps" xml:space="preserve">
+    <value>MB/s</value>
+  </data>
+  <data name="Monitor_Hardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="Monitor_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Monitor_SensorsHint" xml:space="preserve">
+    <value>Hardware sensors</value>
+  </data>
+  <data name="Home_Greeting_Morning" xml:space="preserve">
+    <value>Good morning</value>
+  </data>
+  <data name="Home_Greeting_Day" xml:space="preserve">
+    <value>Good afternoon</value>
+  </data>
+  <data name="Home_Greeting_Evening" xml:space="preserve">
+    <value>Good evening</value>
+  </data>
+  <data name="Home_Greeting_Night" xml:space="preserve">
+    <value>Good night</value>
+  </data>
+  <data name="Dash_Ram_Static" xml:space="preserve">
+    <value>{0} · {1} MT/s</value>
+  </data>
+  <data name="TopBar_LocalOnly" xml:space="preserve">
+    <value>Local mode</value>
+  </data>
+  <data name="Theme_Toggle" xml:space="preserve">
+    <value>Toggle theme</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="History_EmptyChanges" xml:space="preserve">
+    <value>No applied changes yet.</value>
+  </data>
+  <data name="History_EmptyScans" xml:space="preserve">
+    <value>No scans have been performed yet.</value>
+  </data>
+  <data name="Home_LastScan_Short" xml:space="preserve">
+    <value>Last scan: {0:g}</value>
   </data>
 </root>

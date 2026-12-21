@@ -1,20 +1,26 @@
-﻿<UserControl x:Class="MeiPcAssistant.App.Views.DiagnosticsPage"
+<UserControl x:Class="MeiPcAssistant.App.Views.DiagnosticsPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
-             xmlns:coreloc="clr-namespace:MeiPcAssistant.Core.Localization;assembly=MeiPcAssistant.Core">
+             xmlns:coreloc="clr-namespace:MeiPcAssistant.Core.Localization;assembly=MeiPcAssistant.Core"
+             xmlns:controls="clr-namespace:MeiPcAssistant.App.Controls">
     <ScrollViewer>
         <StackPanel>
-            <DockPanel>
-                <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Diag_Title}" DockPanel.Dock="Left"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <controls:PageHeader Title="{loc:Loc Diag_Title}" Subtitle="{loc:Loc Page_Diagnostics_Subtitle}"
+                                     Glyph="&#xE9D9;" Margin="0,0,14,0"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
                     <Button Content="{loc:Loc Diag_ScanButton}" Command="{Binding ScanCommand}" Style="{StaticResource GhostButton}"/>
                     <Button Content="{loc:Loc Diag_ExportButton}" Command="{Binding ExportReportCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
                 </StackPanel>
-            </DockPanel>
+            </Grid>
 
             <ProgressBar Height="6" Value="{Binding Progress, Mode=OneWay}" Maximum="100" Margin="0,8,0,4"
-                         Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderBrush}"/>
+                         Foreground="{DynamicResource AccentPrimary}" Background="{DynamicResource BorderPrimary}"/>
             <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,0,0,12"/>
 
             <Border Style="{StaticResource Card}">
@@ -36,12 +42,12 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Diag_Section_Devices}"/>
                     <TextBlock Style="{StaticResource Secondary}" Text="{Binding DevicesSummary}" Margin="0,0,0,6"/>
-                    <Expander Header="{loc:Loc Diag_DevicesExpand}" Foreground="{DynamicResource TextPrimaryBrush}">
+                    <Expander Header="{loc:Loc Diag_DevicesExpand}" Foreground="{DynamicResource TextPrimary}">
                         <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
                             <ItemsControl ItemsSource="{Binding Devices}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,6,0,8">
+                                        <Border BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="0,0,0,1" Padding="0,6,0,8">
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                                 <TextBlock Text="{Binding CategoryText}" Style="{StaticResource Secondary}" Margin="0,2,0,0"/>
@@ -50,10 +56,10 @@
                                                 <TextBlock Text="{Binding StateText}" FontSize="11" Margin="0,2,0,0">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
-                                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource StatusSuccess}"/>
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding IsProblem}" Value="True">
-                                                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                                    <Setter Property="Foreground" Value="{DynamicResource StatusWarning}"/>
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -98,13 +104,13 @@
                                 <TextBlock FontSize="11" Margin="0,2,0,4">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource StatusInfo}"/>
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Severity}" Value="Critical"><Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/></DataTrigger>
-                                                <DataTrigger Binding="{Binding Severity}" Value="Important"><Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/></DataTrigger>
-                                                <DataTrigger Binding="{Binding Severity}" Value="Check"><Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/></DataTrigger>
-                                                <DataTrigger Binding="{Binding Severity}" Value="Ok"><Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/></DataTrigger>
-                                                <DataTrigger Binding="{Binding Severity}" Value="NotSupported"><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="Critical"><Setter Property="Foreground" Value="{DynamicResource StatusError}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="Important"><Setter Property="Foreground" Value="{DynamicResource StatusWarning}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="Check"><Setter Property="Foreground" Value="{DynamicResource StatusInfo}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="Ok"><Setter Property="Foreground" Value="{DynamicResource StatusSuccess}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="NotSupported"><Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/></DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </TextBlock.Style>
@@ -116,7 +122,7 @@
                                     </TextBlock.Text>
                                 </TextBlock>
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource Secondary}"/>
-                                <TextBlock Text="{Binding Recommendation}" Style="{StaticResource Secondary}" Foreground="{DynamicResource InfoBrush}"/>
+                                <TextBlock Text="{Binding Recommendation}" Style="{StaticResource Secondary}" Foreground="{DynamicResource StatusInfo}"/>
                             </StackPanel>
                         </Border>
                     </DataTemplate>

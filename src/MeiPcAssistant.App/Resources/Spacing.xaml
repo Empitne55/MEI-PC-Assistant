@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Thickness x:Key="PageMargin">28,20,28,24</Thickness>
+    <Thickness x:Key="CardMargin">0,0,0,14</Thickness>
+    <Thickness x:Key="CardPadding">18</Thickness>
+    <Thickness x:Key="CardPaddingSmall">14</Thickness>
+    <Thickness x:Key="CardPaddingLarge">22</Thickness>
+    <Thickness x:Key="SectionMargin">0,4,0,10</Thickness>
+    <Thickness x:Key="MetricPadding">16</Thickness>
+    <CornerRadius x:Key="CardCorner">14</CornerRadius>
+    <CornerRadius x:Key="ControlCorner">10</CornerRadius>
+    <CornerRadius x:Key="SmallCorner">8</CornerRadius>
+    <CornerRadius x:Key="PillCorner">20</CornerRadius>
+</ResourceDictionary>

@@ -139,6 +139,7 @@ public sealed class SettingsViewModel : ViewModelBase
         _selectedLanguage = Languages.First(l => l.Code == code);
         _selectedTheme = Themes.First(t => t.Code == ThemeManager.Normalize(settings.Theme));
         _version = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
+        ThemeManager.ThemeChanged += OnThemeChanged;
 
         CheckUpdateCommand = new AsyncRelayCommand(CheckUpdateAsync);
         InstallUpdateCommand = new AsyncRelayCommand(InstallUpdateAsync);
@@ -149,6 +150,14 @@ public sealed class SettingsViewModel : ViewModelBase
             SetUpdateStatus("Update_LastInstallFailed", settings.LastUpdateVersion);
         else if (settings.LastUpdateResult == "installed")
             SetUpdateStatus("Update_LastInstallInstalled", settings.LastUpdateVersion);
+    }
+
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        var option = Themes.FirstOrDefault(t => t.Code == ThemeManager.Current);
+        if (option is null || ReferenceEquals(_selectedTheme, option)) return;
+        _selectedTheme = option;
+        OnPropertyChanged(nameof(SelectedTheme));
     }
 
     private async Task CheckUpdateAsync()

@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Colors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="AppBackground" Color="{StaticResource LightAppBackground}"/>
+    <SolidColorBrush x:Key="SidebarBackground" Color="{StaticResource LightSidebarBackground}"/>
+    <SolidColorBrush x:Key="TopBarBackground" Color="{StaticResource LightTopBarBackground}"/>
+    <SolidColorBrush x:Key="SurfaceBackground" Color="{StaticResource LightSurfaceBackground}"/>
+    <SolidColorBrush x:Key="SurfaceSecondary" Color="{StaticResource LightSurfaceSecondary}"/>
+    <SolidColorBrush x:Key="SurfaceNested" Color="{StaticResource LightSurfaceNested}"/>
+    <SolidColorBrush x:Key="SurfaceHover" Color="{StaticResource LightSurfaceHover}"/>
+    <SolidColorBrush x:Key="SurfaceSelected" Color="{StaticResource LightSurfaceSelected}"/>
+    <SolidColorBrush x:Key="BorderPrimary" Color="{StaticResource LightBorderPrimary}"/>
+    <SolidColorBrush x:Key="BorderSecondary" Color="{StaticResource LightBorderSecondary}"/>
+    <SolidColorBrush x:Key="BorderActive" Color="{StaticResource LightBorderActive}"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource LightTextPrimary}"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource LightTextSecondary}"/>
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource LightTextMuted}"/>
+    <SolidColorBrush x:Key="AccentPrimary" Color="{StaticResource LightAccentPrimary}"/>
+    <SolidColorBrush x:Key="AccentSecondary" Color="{StaticResource LightAccentSecondary}"/>
+    <SolidColorBrush x:Key="AccentHover" Color="{StaticResource LightAccentHover}"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="{StaticResource LightAccentSoft}"/>
+    <SolidColorBrush x:Key="AccentGlow" Color="{StaticResource LightAccentGlow}"/>
+    <SolidColorBrush x:Key="StatusSuccess" Color="{StaticResource LightStatusSuccess}"/>
+    <SolidColorBrush x:Key="StatusWarning" Color="{StaticResource LightStatusWarning}"/>
+    <SolidColorBrush x:Key="StatusError" Color="{StaticResource LightStatusError}"/>
+    <SolidColorBrush x:Key="StatusInfo" Color="{StaticResource LightStatusInfo}"/>
+    <SolidColorBrush x:Key="ChartBackground" Color="{StaticResource LightChartBackground}"/>
+    <SolidColorBrush x:Key="ChartGrid" Color="{StaticResource LightChartGrid}"/>
+    <SolidColorBrush x:Key="ChartPrimary" Color="{StaticResource LightChartPrimary}"/>
+    <SolidColorBrush x:Key="ChartSecondary" Color="{StaticResource LightChartSecondary}"/>
+    <SolidColorBrush x:Key="OnAccent" Color="{StaticResource LightOnAccent}"/>
+</ResourceDictionary>

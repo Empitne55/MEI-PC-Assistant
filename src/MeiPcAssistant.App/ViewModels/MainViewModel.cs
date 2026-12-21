@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Collections.ObjectModel;
 using Microsoft.Extensions.DependencyInjection;
+using MeiPcAssistant.App.Themes;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Localization;
 
@@ -29,6 +30,7 @@ public sealed class MainViewModel : ViewModelBase
 {
     private NavItem _selected = null!;
     private object _currentPage = null!;
+    private readonly ISettingsService _settingsService;
 
     public ObservableCollection<NavItem> NavItems { get; } = new();
 
@@ -49,9 +51,20 @@ public sealed class MainViewModel : ViewModelBase
         set
         {
             if (SetProperty(ref _selected, value) && value != null)
+            {
                 CurrentPage = value.Page;
+                if (value.Page is HistoryViewModel history)
+                    history.RefreshCommand.Execute(null);
+            }
         }
     }
+
+    public string ThemeGlyph =>
+        ThemeManager.Current == ThemeManager.Light ? "\uE706" : "\uE708";
+
+    public string ThemeTooltip => LocalizationManager.Instance.Get("Theme_Toggle");
+
+    public RelayCommand ToggleThemeCommand { get; }
 
     public MainViewModel(IServiceProvider services)
     {
@@ -60,6 +73,7 @@ public sealed class MainViewModel : ViewModelBase
         var db = services.GetRequiredService<IAppDatabase>();
         var recommendations = services.GetRequiredService<IRecommendationService>();
         var settings = services.GetRequiredService<ISettingsService>();
+        _settingsService = settings;
         var tweaks = services.GetRequiredService<ITweakService>();
         var monitor = services.GetRequiredService<IMonitoringService>();
         var autostart = services.GetRequiredService<IAutostartService>();
@@ -71,6 +85,12 @@ public sealed class MainViewModel : ViewModelBase
         var scheduler = services.GetRequiredService<ISchedulerService>();
         var startup = services.GetRequiredService<IStartupRegistrationService>();
         var appUpdates = services.GetRequiredService<IAppUpdateService>();
+        ToggleThemeCommand = new RelayCommand(ToggleTheme);
+        ThemeManager.ThemeChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(ThemeGlyph));
+            OnPropertyChanged(nameof(ThemeTooltip));
+        };
 
         var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
         var home = new HomeViewModel(diagnostics, db);
@@ -92,7 +112,23 @@ public sealed class MainViewModel : ViewModelBase
         NavItems.Add(new NavItem("Nav_Settings", "☰",
             new SettingsViewModel(settings, appUpdates, links, background)));
 
+        home.OpenDiagnostics = () => Selected = NavItems.First(n => n.TitleKey == "Nav_Diagnostics");
+        home.OpenMonitoring = () => Selected = NavItems.First(n => n.TitleKey == "Nav_Monitoring");
+        home.OpenDrivers = () => Selected = NavItems.First(n => n.TitleKey == "Nav_Drivers");
+        home.OpenOptimization = () => Selected = NavItems.First(n => n.TitleKey == "Nav_Optimization");
+        home.OpenHistory = () => Selected = NavItems.First(n => n.TitleKey == "Nav_History");
+        home.OpenSettings = () => Selected = NavItems.First(n => n.TitleKey == "Nav_Settings");
+
         Selected = NavItems[0];
+    }
+
+    private void ToggleTheme()
+    {
+        var next = ThemeManager.Current == ThemeManager.Light ? ThemeManager.Dark : ThemeManager.Light;
+        ThemeManager.Apply(next);
+        var settings = _settingsService.Load();
+        settings.Theme = next;
+        _settingsService.Save(settings);
     }
 
     public void OpenDrivers(bool checkNow = false)
@@ -110,5 +146,6 @@ public sealed class MainViewModel : ViewModelBase
     protected override void OnLanguageChanged()
     {
         OnPropertyChanged(nameof(FooterVersion));
+        OnPropertyChanged(nameof(ThemeTooltip));
     }
 }

@@ -5,6 +5,11 @@
 Базовый коммит: `7938b0c`
 Публикаций, push, тегов и GitHub Releases на этом этапе не было.
 
+> Исторические числа ниже (90 тестов, установщик 54 046 058 / `97958B3B…`) относятся
+> к этапу 10. После исправления `TestRunner` (он не запускал `[Theory]`) и этапа 11
+> актуальные результаты — 112 тестов и установщик `69FA557C…`; см. раздел
+> «Дополнение Stage 11» в конце документа.
+
 ## Что проверено
 
 - чистая Release-сборка и Debug-сборка решения;
@@ -128,3 +133,68 @@
 - `src/MeiPcAssistant.App/Themes/ThemeManager.cs` (новый), `src/MeiPcAssistant.App/Views/SettingsPage.xaml`, `CommunityPage.xaml`, `BackgroundPage.xaml`, `AutostartPage.xaml`, `src/MeiPcAssistant.App/Localization/Converters.cs`
 - `src/MeiPcAssistant.Core/Autostart/StartupApproval.cs` (новый), `src/MeiPcAssistant.Core/Contracts/IAutostartService.cs`, `src/MeiPcAssistant.Core/Models/AppSettings.cs`, `AutostartEntry.cs`, `src/MeiPcAssistant.Infrastructure/Autostart/AutostartService.cs`, `src/MeiPcAssistant.Elevated/Program.cs`
 - `tests/MeiPcAssistant.Core.Tests/StartupApprovalTests.cs`, `AutostartServiceTests.cs` (новые)
+
+## Дополнение Stage 11: дизайн-система, мониторинг и дашборд
+
+Дата: 2026-12-21. Ветка: `stage11/premium-ui`, базовый коммит `66de375`.
+Push, теги и GitHub Releases не выполнялись.
+
+### Что изменено
+
+- Создана дизайн-система в `src/MeiPcAssistant.App/Resources/`: `Colors.xaml` (примитивные
+  цвета), `Theme.Dark.xaml`/`Theme.Light.xaml` (28 семантических кистей), `Typography.xaml`,
+  `Spacing.xaml`, `Cards.xaml`, `Buttons.xaml`, `Inputs.xaml`, `Navigation.xaml`,
+  `Tables.xaml`, `Charts.xaml`, `Dialogs.xaml`, `Monitoring.xaml`.
+  `ThemeManager` переключает словари темы на лету; выбор хранится в `AppSettings.Theme`.
+  Все brush-ссылки в XAML переведены на `DynamicResource`; добавлены светлая тема,
+  стили `CheckBox`, `ComboBox`, карточек, кнопок и таблиц.
+- Создан `Controls/PageHeader.xaml`; все 11 страниц используют единый заголовок с иконкой.
+  `MainWindow` переработан: шапка приложения, верхняя панель с названием раздела,
+  индикатором «Локальный режим» и кнопкой темы, боковая панель с фирменной иконкой.
+  Системная строка заголовка окрашивается через `DwmSetWindowAttribute`.
+- Дашборд «Главная» (`HomeViewModel`/`HomePage`) показывает приветствие, время последнего
+  сканирования, статус и профиль питания, четыре карточки состояния ПК, последние действия
+  из SQLite, рекомендации из фактических находок и быстрые переходы. Дашборд обновляется
+  после сканирования.
+- `MonitoringViewModel` переработан: 7 категорий (Обзор, Процессор, Видеокарта, Память,
+  Накопители, Сеть, Доп. датчики), 60-секундные графики (`Controls/LineChart`), реальные
+  показания сенсоров LHM, отсутствующие значения не подменяются. Чистая логика вынесена
+  в `Core/Monitoring/MonitoringRules.cs` и покрыта тестами.
+- `HistoryPage` получила карточки и пустые состояния; список сканов обновляется после
+  сканирования и при переходе на вкладку.
+- `tools/TestRunner`: добавлена поддержка `[Theory]`/`[InlineData]` с приведением
+  аргументов к типам параметров. Раньше Theory-тесты молча не выполнялись.
+- Имена CPU/GPU из WMI обрезаются от хвостовых пробелов; на дашборде используются
+  компактные подписи. RESX RU/EN синхронизированы (672 ключа).
+
+### Проверки
+
+- `dotnet clean -c Release` + `dotnet build MeiPcAssistant.slnx -c Release --no-restore --no-incremental`:
+  **0 ошибок, 0 предупреждений**.
+- `tools/TestRunner` Release: **PASSED: 112, FAILED: 0, SKIPPED: 0** (включая
+  `MonitoringRulesTests`, `StartupApprovalTests`, HKCU-тесты и все прежние тесты).
+- UI Automation (Windows 11, обычный пользователь): 11 разделов навигации; переключение
+  языка RU/EN и темы dark/light с сохранением после перезапуска; все 11 страниц открываются;
+  реальный скан ПК; после скана дашборд показывает Ryzen 5 8400F, RTX 4060, 32 ГБ и
+  накопители, «История» показывает запись скана; мониторинг запускается и строит графики;
+  переключение внутренних категорий мониторинга работает. Скриншоты — в `docs/15`.
+- Финальный установщик: `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe`
+  - размер: **54 056 789 байт**;
+  - SHA-256: **`69FA557CC519D5FFCEBA39B92EF9E23AE69923766805302C0D7E67B8F74E4CC5`**;
+  - исходный установщик этапа 8 не перезаписывался: `CA3B02DB7E43FFA5CB076EA5B898CFB2217E6697D786F639C1FDA22755EAC15D`.
+- Runtime-проверка финального установщика (EN, silent): 298 файлов, 0 `.pdb`, ярлыки Пуск
+  и рабочего стола созданы, tray-процесс запускается; после `unins000.exe` удалены
+  install-dir, uninstall-ключ, ярлыки и папка Пуск, пользовательские данные не изменились.
+  RU-сценарий, задача `MeiPcAssistant-BackgroundCheck`, Run-значения и переустановка
+  проверялись на сборке после Low-integrity fix; интерактивный мастер на финальной
+  пересборке не перепроверялся.
+
+### Ограничения
+
+- отдельных сюжетных анимаций нет: используются нативные переходы состояний WPF;
+- Windows 10 физически не тестировалась;
+- HKLM-переключение автозагрузки через UAC и прямое нажатие кнопок в скрытой области трея
+  автоматически не проверялись; HKCU-логика покрыта тестами;
+- `winget` и Windows Update COM в песочнице недоступны; восстановление точки Windows
+  не реализовано (используются собственные бэкапы);
+- GitHub Actions и подпись установщика не запускались; действия остаются на major-тегах.

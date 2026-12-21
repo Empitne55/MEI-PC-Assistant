@@ -1,19 +1,25 @@
-﻿<UserControl x:Class="MeiPcAssistant.App.Views.OptimizationPage"
+<UserControl x:Class="MeiPcAssistant.App.Views.OptimizationPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization">
+             xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
+             xmlns:controls="clr-namespace:MeiPcAssistant.App.Controls">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
     <ScrollViewer>
         <StackPanel>
-            <DockPanel>
-                <TextBlock Style="{StaticResource H1}" Text="{loc:Loc Opt_Title}" DockPanel.Dock="Left"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <controls:PageHeader Title="{loc:Loc Opt_Title}" Subtitle="{loc:Loc Page_Optimization_Subtitle}"
+                                     Glyph="&#xE713;" Margin="0,0,14,0"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
                     <Button Content="{loc:Loc Opt_ApplyAllSafe}" Click="OnApplyAllSafeClick" Style="{StaticResource GhostButton}"/>
                     <Button Content="{loc:Loc Opt_RevertAll}" Click="OnRevertAllClick" Style="{StaticResource DangerButton}" Margin="8,0,0,0"/>
                 </StackPanel>
-            </DockPanel>
+            </Grid>
             <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,4,0,8"/>
 
             <ItemsControl ItemsSource="{Binding Groups}">
@@ -21,7 +27,7 @@
                     <DataTemplate>
                         <StackPanel Margin="0,0,0,10">
                             <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,8"/>
+                                       Foreground="{DynamicResource AccentPrimary}" Margin="0,6,0,8"/>
                             <ItemsControl ItemsSource="{Binding Items}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -29,9 +35,9 @@
                                             <StackPanel>
                                                 <TextBlock Text="{Binding Definition.Title}" FontWeight="SemiBold" FontSize="15"/>
                                                 <TextBlock Text="{Binding Definition.Description}" Style="{StaticResource Secondary}" Margin="0,3,0,6"/>
-                                                <TextBlock Text="{Binding Definition.Reason}" Style="{StaticResource Secondary}" Foreground="{DynamicResource InfoBrush}"/>
+                                                <TextBlock Text="{Binding Definition.Reason}" Style="{StaticResource Secondary}" Foreground="{DynamicResource StatusInfo}"/>
                                                 <TextBlock Text="{Binding Definition.ExpectedEffect}" Style="{StaticResource Secondary}" Margin="0,0,0,6"/>
-                                                <TextBlock Text="{Binding Definition.Risks}" Style="{StaticResource Secondary}" Foreground="{DynamicResource WarningBrush}" Margin="0,0,0,10"/>
+                                                <TextBlock Text="{Binding Definition.Risks}" Style="{StaticResource Secondary}" Foreground="{DynamicResource StatusWarning}" Margin="0,0,0,10"/>
 
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -44,15 +50,15 @@
                                                     </StackPanel>
                                                     <StackPanel Grid.Column="1">
                                                         <TextBlock Text="{loc:Loc Opt_ProposedState}" Style="{StaticResource Secondary}"/>
-                                                        <TextBlock Text="{Binding Definition.RecommendedStateText}" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                                                        <TextBlock Text="{Binding Definition.RecommendedStateText}" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimary}"/>
                                                     </StackPanel>
                                                 </Grid>
 
-                                                <TextBlock Text="{loc:Loc Opt_AppliedByMe}" Foreground="{DynamicResource SuccessBrush}" Margin="0,10,0,0"
+                                                <TextBlock Text="{loc:Loc Opt_AppliedByMe}" Foreground="{DynamicResource StatusSuccess}" Margin="0,10,0,0"
                                                            Visibility="{Binding AppliedByMe, Converter={StaticResource BoolToVis}}"/>
-                                                <TextBlock Text="{loc:Loc Opt_RequiresElevation}" Foreground="{DynamicResource DangerBrush}" Margin="0,10,0,0"
+                                                <TextBlock Text="{loc:Loc Opt_RequiresElevation}" Foreground="{DynamicResource StatusError}" Margin="0,10,0,0"
                                                            Visibility="{Binding RequiresElevationUnmet, Converter={StaticResource BoolToVis}}"/>
-                                                <TextBlock Text="{loc:Loc Opt_NotApplicable}" Foreground="{DynamicResource WarningBrush}" Margin="0,10,0,0"
+                                                <TextBlock Text="{loc:Loc Opt_NotApplicable}" Foreground="{DynamicResource StatusWarning}" Margin="0,10,0,0"
                                                            Visibility="{Binding IsNotApplicable, Converter={StaticResource BoolToVis}}"/>
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">

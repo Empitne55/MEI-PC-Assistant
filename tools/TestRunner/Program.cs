@@ -29,28 +29,34 @@ foreach (var type in asm.GetTypes().Where(t => t.IsClass && !t.IsAbstract))
 {
     foreach (var m in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
     {
-        var isFact = m.GetCustomAttributes(false)
-            .Any(a => a.GetType().FullName == "Xunit.FactAttribute");
-        if (!isFact) continue;
+        var attributes = m.GetCustomAttributes(false);
+        var isFact = attributes.Any(a => a.GetType().FullName == "Xunit.FactAttribute");
+        var isTheory = attributes.Any(a => a.GetType().FullName == "Xunit.TheoryAttribute");
+        if (!isFact && !isTheory) continue;
 
-        try
+        var rows = isTheory ? GetTheoryRows(m).ToList() : new List<object?[]> { Array.Empty<object?>() };
+        foreach (var rowArgs in rows)
         {
-            var instance = Activator.CreateInstance(type);
-            await InvokeTestAsync(m, instance!);
-            passed++;
-        }
-        catch (Exception ex)
-        {
-            var actual = Unwrap(ex);
-            if (actual.GetType().FullName == "MeiPcAssistant.Core.Tests.TestSkippedException")
+            try
             {
-                skipped++;
-                skips.Add($"{type.Name}.{m.Name}: {actual.Message}");
+                var instance = Activator.CreateInstance(type);
+                await InvokeTestAsync(m, instance!, rowArgs);
+                passed++;
             }
-            else
+            catch (Exception ex)
             {
-                failed++;
-                failures.Add($"{type.Name}.{m.Name}: {actual}");
+                var actual = Unwrap(ex);
+                if (actual.GetType().FullName == "MeiPcAssistant.Core.Tests.TestSkippedException")
+                {
+                    skipped++;
+                    skips.Add($"{type.Name}.{m.Name}: {actual.Message}");
+                }
+                else
+                {
+                    failed++;
+                    var suffix = isTheory ? " [" + string.Join(", ", rowArgs.Select(a => a?.ToString() ?? "null")) + "]" : "";
+                    failures.Add($"{type.Name}.{m.Name}{suffix}: {actual}");
+                }
             }
         }
     }
@@ -73,9 +79,44 @@ static Exception Unwrap(Exception ex)
     return ex;
 }
 
-static async Task InvokeTestAsync(MethodInfo method, object instance)
+static IEnumerable<object?[]> GetTheoryRows(MethodInfo method)
 {
-    var result = method.Invoke(instance, null);
+    foreach (var attribute in method.GetCustomAttributes(false)
+                 .Where(a => a.GetType().FullName == "Xunit.InlineDataAttribute"))
+    {
+        var getData = attribute.GetType().GetMethod("GetData");
+        if (getData?.Invoke(attribute, new object[] { method }) is IEnumerable<object?[]> rows)
+        {
+            foreach (var row in rows)
+                yield return row;
+            continue;
+        }
+        var field = attribute.GetType().GetField("_data", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (field?.GetValue(attribute) is object?[] data)
+            yield return data;
+    }
+}
+
+static async Task InvokeTestAsync(MethodInfo method, object instance, object?[] args)
+{
+    var parameters = method.GetParameters();
+    var normalized = new object?[args.Length];
+    for (var i = 0; i < args.Length; i++)
+    {
+        var value = args[i];
+        var targetType = parameters[i].ParameterType;
+        var underlying = Nullable.GetUnderlyingType(targetType) ?? targetType;
+        if (value is not null && !underlying.IsInstanceOfType(value))
+        {
+            if (underlying.IsEnum)
+                value = Enum.ToObject(underlying, value);
+            else
+                value = Convert.ChangeType(value, underlying, System.Globalization.CultureInfo.InvariantCulture);
+        }
+        normalized[i] = value;
+    }
+
+    var result = method.Invoke(instance, normalized);
     if (result is Task task)
     {
         await task.ConfigureAwait(false);

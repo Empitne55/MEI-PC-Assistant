@@ -18,7 +18,7 @@ public sealed class WmiHardwareInfoService : IHardwareInfoService
             {
                 info.Cpu = new CpuInfo
                 {
-                    Name = WmiHelper.Str(cpu, "Name") ?? "",
+                    Name = (WmiHelper.Str(cpu, "Name") ?? "").Trim(),
                     Manufacturer = WmiHelper.Str(cpu, "Manufacturer") ?? "",
                     Cores = (int)(WmiHelper.U32(cpu, "NumberOfCores") ?? 0),
                     LogicalProcessors = (int)(WmiHelper.U32(cpu, "NumberOfLogicalProcessors") ?? 0),
@@ -30,7 +30,7 @@ public sealed class WmiHardwareInfoService : IHardwareInfoService
             foreach (var gpu in WmiHelper.Query(
                 "SELECT Name, AdapterCompatibility, DriverVersion, DriverDate, AdapterRAM, PNPDeviceID, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate FROM Win32_VideoController"))
             {
-                var name = WmiHelper.Str(gpu, "Name") ?? "";
+                var name = (WmiHelper.Str(gpu, "Name") ?? "").Trim();
                 info.Gpus.Add(new GpuInfo
                 {
                     Name = name,

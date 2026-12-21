@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1699,5 +1699,344 @@ Windows: {1}
   </data>
   <data name="Auto_Status_ToggleError" xml:space="preserve">
     <value>Не удалось изменить запись автозагрузки {0}: {1}</value>
+  </data>
+  <data name="TopBar_Ready" xml:space="preserve">
+    <value>Система готова</value>
+  </data>
+  <data name="TopBar_NeedsScan" xml:space="preserve">
+    <value>Нужно сканирование</value>
+  </data>
+  <data name="TopBar_MonitoringOn" xml:space="preserve">
+    <value>Мониторинг активен</value>
+  </data>
+  <data name="TopBar_MonitoringOff" xml:space="preserve">
+    <value>Мониторинг выключен</value>
+  </data>
+  <data name="Dash_Status_Title" xml:space="preserve">
+    <value>Состояние системы</value>
+  </data>
+  <data name="Dash_Status_Ready" xml:space="preserve">
+    <value>Система готова к работе</value>
+  </data>
+  <data name="Dash_Status_NeedsScan" xml:space="preserve">
+    <value>Нужно выполнить сканирование</value>
+  </data>
+  <data name="Dash_Status_Findings" xml:space="preserve">
+    <value>Найдено проблем: {0} · критических: {1}</value>
+  </data>
+  <data name="Dash_Cpu_Title" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Dash_Gpu_Title" xml:space="preserve">
+    <value>Видеокарта</value>
+  </data>
+  <data name="Dash_Ram_Title" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Dash_Storage_Title" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Dash_NoData" xml:space="preserve">
+    <value>Нет данных — выполните сканирование</value>
+  </data>
+  <data name="Dash_Cpu_Detail" xml:space="preserve">
+    <value>{0} ядер · {1} потоков</value>
+  </data>
+  <data name="Dash_Gpu_Detail" xml:space="preserve">
+    <value>Драйвер {0}</value>
+  </data>
+  <data name="Dash_Ram_Detail" xml:space="preserve">
+    <value>{0} из {1} · {2}</value>
+  </data>
+  <data name="Dash_Storage_Detail" xml:space="preserve">
+    <value>{0} накопителей</value>
+  </data>
+  <data name="Dash_Recent_Title" xml:space="preserve">
+    <value>Последние действия</value>
+  </data>
+  <data name="Dash_Recent_Empty" xml:space="preserve">
+    <value>Операций пока не было</value>
+  </data>
+  <data name="Dash_Recommendations_Title" xml:space="preserve">
+    <value>Рекомендации</value>
+  </data>
+  <data name="Dash_Recommendations_Empty" xml:space="preserve">
+    <value>Рекомендаций нет</value>
+  </data>
+  <data name="Dash_Quick_Title" xml:space="preserve">
+    <value>Быстрые действия</value>
+  </data>
+  <data name="Dash_Action_Diagnostics" xml:space="preserve">
+    <value>Диагностика ПК</value>
+  </data>
+  <data name="Dash_Action_Monitoring" xml:space="preserve">
+    <value>Мониторинг</value>
+  </data>
+  <data name="Dash_Action_Drivers" xml:space="preserve">
+    <value>Драйверы</value>
+  </data>
+  <data name="Dash_Action_Optimization" xml:space="preserve">
+    <value>Оптимизация</value>
+  </data>
+  <data name="Dash_Action_History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="Dash_Action_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Dash_ActiveProfile" xml:space="preserve">
+    <value>Профиль: {0}</value>
+  </data>
+  <data name="Page_Diagnostics_Subtitle" xml:space="preserve">
+    <value>Оборудование, Windows и рекомендации по результатам сканирования</value>
+  </data>
+  <data name="Page_Optimization_Subtitle" xml:space="preserve">
+    <value>Безопасные настройки с резервной копией и откатом каждого изменения</value>
+  </data>
+  <data name="Page_Autostart_Subtitle" xml:space="preserve">
+    <value>Управляйте программами, которые запускаются вместе с Windows</value>
+  </data>
+  <data name="Page_History_Subtitle" xml:space="preserve">
+    <value>История сканирований и применённых настроек</value>
+  </data>
+  <data name="Page_Community_Subtitle" xml:space="preserve">
+    <value>Присоединяйтесь к сообществу MEI PC Assistant</value>
+  </data>
+  <data name="Page_Support_Subtitle" xml:space="preserve">
+    <value>Проект развивается благодаря сообществу</value>
+  </data>
+  <data name="Page_Settings_Subtitle" xml:space="preserve">
+    <value>Оформление, язык, фоновый мониторинг и обновления</value>
+  </data>
+  <data name="Monitor_Cat_Overview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Monitor_Cat_Cpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Monitor_Cat_Gpu" xml:space="preserve">
+    <value>Видеокарта</value>
+  </data>
+  <data name="Monitor_Cat_Ram" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Monitor_Cat_Storage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="Monitor_Cat_Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="Monitor_Cat_Sensors" xml:space="preserve">
+    <value>Доп. датчики</value>
+  </data>
+  <data name="Monitor_Status_Running" xml:space="preserve">
+    <value>Мониторинг активен</value>
+  </data>
+  <data name="Monitor_Status_Stopped" xml:space="preserve">
+    <value>Мониторинг остановлен</value>
+  </data>
+  <data name="Monitor_NoData" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="Monitor_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="Monitor_Load" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Monitor_Clock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="Monitor_Power" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="Monitor_Fan" xml:space="preserve">
+    <value>Вентилятор</value>
+  </data>
+  <data name="Monitor_Voltage" xml:space="preserve">
+    <value>Напряжение</value>
+  </data>
+  <data name="Monitor_Hotspot" xml:space="preserve">
+    <value>Hotspot</value>
+  </data>
+  <data name="Monitor_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Monitor_Cores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="Monitor_MemoryClock" xml:space="preserve">
+    <value>Частота памяти</value>
+  </data>
+  <data name="Monitor_Vram" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="Monitor_VramUsed" xml:space="preserve">
+    <value>Использовано</value>
+  </data>
+  <data name="Monitor_RamTotal" xml:space="preserve">
+    <value>Всего ОЗУ</value>
+  </data>
+  <data name="Monitor_RamUsed" xml:space="preserve">
+    <value>Использовано</value>
+  </data>
+  <data name="Monitor_RamFree" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="Monitor_RamAvailable" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="Monitor_RamUsage" xml:space="preserve">
+    <value>Использование ОЗУ</value>
+  </data>
+  <data name="Monitor_RamFrequency" xml:space="preserve">
+    <value>Частота ОЗУ</value>
+  </data>
+  <data name="Monitor_DiskUsed" xml:space="preserve">
+    <value>Занято</value>
+  </data>
+  <data name="Monitor_DiskFree" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="Monitor_DiskActivity" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="Monitor_DiskRead" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="Monitor_DiskWrite" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Monitor_DiskLetter" xml:space="preserve">
+    <value>Буква диска</value>
+  </data>
+  <data name="Monitor_NetInterface" xml:space="preserve">
+    <value>Активный интерфейс</value>
+  </data>
+  <data name="Monitor_NetDown" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Monitor_NetUp" xml:space="preserve">
+    <value>Отдача</value>
+  </data>
+  <data name="Monitor_NetReceived" xml:space="preserve">
+    <value>Получено</value>
+  </data>
+  <data name="Monitor_NetSent" xml:space="preserve">
+    <value>Отправлено</value>
+  </data>
+  <data name="Monitor_History_Temp" xml:space="preserve">
+    <value>Температура, °C</value>
+  </data>
+  <data name="Monitor_History_Load" xml:space="preserve">
+    <value>Загрузка, %</value>
+  </data>
+  <data name="Monitor_History_Clock" xml:space="preserve">
+    <value>Частота, МГц</value>
+  </data>
+  <data name="Monitor_History_Ram" xml:space="preserve">
+    <value>Использование ОЗУ, %</value>
+  </data>
+  <data name="Monitor_History_Down" xml:space="preserve">
+    <value>Скорость загрузки</value>
+  </data>
+  <data name="Monitor_History_Up" xml:space="preserve">
+    <value>Скорость отдачи</value>
+  </data>
+  <data name="Monitor_History_Activity" xml:space="preserve">
+    <value>Активность, %</value>
+  </data>
+  <data name="Monitor_History_Caption" xml:space="preserve">
+    <value>за последние 60 секунд</value>
+  </data>
+  <data name="Monitor_NoSensors" xml:space="preserve">
+    <value>Дополнительные датчики не найдены</value>
+  </data>
+  <data name="Monitor_NoStorage" xml:space="preserve">
+    <value>Накопители не найдены</value>
+  </data>
+  <data name="Monitor_NoNetwork" xml:space="preserve">
+    <value>Сетевой интерфейс не найден</value>
+  </data>
+  <data name="Monitor_OtherSensors" xml:space="preserve">
+    <value>Датчики</value>
+  </data>
+  <data name="Monitor_Updated" xml:space="preserve">
+    <value>Обновлено</value>
+  </data>
+  <data name="Monitor_Sensor" xml:space="preserve">
+    <value>Датчик</value>
+  </data>
+  <data name="Monitor_Value" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Unit_MHz" xml:space="preserve">
+    <value>МГц</value>
+  </data>
+  <data name="Unit_Rpm" xml:space="preserve">
+    <value>об/мин</value>
+  </data>
+  <data name="Unit_W" xml:space="preserve">
+    <value>Вт</value>
+  </data>
+  <data name="Unit_V" xml:space="preserve">
+    <value>В</value>
+  </data>
+  <data name="Unit_C" xml:space="preserve">
+    <value>°C</value>
+  </data>
+  <data name="Unit_Percent" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="Unit_KBps" xml:space="preserve">
+    <value>КБ/с</value>
+  </data>
+  <data name="Unit_MBps" xml:space="preserve">
+    <value>МБ/с</value>
+  </data>
+  <data name="Monitor_Hardware" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="Monitor_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Monitor_SensorsHint" xml:space="preserve">
+    <value>Датчики оборудования</value>
+  </data>
+  <data name="Home_Greeting_Morning" xml:space="preserve">
+    <value>Доброе утро</value>
+  </data>
+  <data name="Home_Greeting_Day" xml:space="preserve">
+    <value>Добрый день</value>
+  </data>
+  <data name="Home_Greeting_Evening" xml:space="preserve">
+    <value>Добрый вечер</value>
+  </data>
+  <data name="Home_Greeting_Night" xml:space="preserve">
+    <value>Доброй ночи</value>
+  </data>
+  <data name="Dash_Ram_Static" xml:space="preserve">
+    <value>{0} · {1} МТ/с</value>
+  </data>
+  <data name="TopBar_LocalOnly" xml:space="preserve">
+    <value>Локальный режим</value>
+  </data>
+  <data name="Theme_Toggle" xml:space="preserve">
+    <value>Переключить тему</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>ТБ</value>
+  </data>
+  <data name="History_EmptyChanges" xml:space="preserve">
+    <value>Применённых изменений пока нет.</value>
+  </data>
+  <data name="History_EmptyScans" xml:space="preserve">
+    <value>История сканирований пока пуста.</value>
+  </data>
+  <data name="Home_LastScan_Short" xml:space="preserve">
+    <value>Последнее сканирование: {0:g}</value>
   </data>
 </root>

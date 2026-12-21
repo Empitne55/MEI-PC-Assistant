@@ -64,6 +64,7 @@ public sealed class LibreHardwareMonitorService : IMonitoringService
                             continue;
                         _snapshot.Add(new SensorReading
                         {
+                            HardwareType = hw.HardwareType.ToString(),
                             HardwareName = hw.Name,
                             SensorName = s.Name,
                             SensorType = s.SensorType.ToString(),

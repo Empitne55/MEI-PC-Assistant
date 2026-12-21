@@ -32,6 +32,8 @@ public sealed class HistoryViewModel : ViewModelBase
     public ObservableCollection<HistoryChangeItem> Changes { get; } = new();
 
     public string Status { get => _status; private set => SetProperty(ref _status, value); }
+    public bool HasChanges => Changes.Count > 0;
+    public bool HasHistory => History.Count > 0;
 
     public AsyncRelayCommand RefreshCommand { get; }
     public AsyncRelayCommand RevertAllCommand { get; }
@@ -68,6 +70,8 @@ public sealed class HistoryViewModel : ViewModelBase
                 Changes.Add(new HistoryChangeItem(ch, description));
             }
             Status = "";
+            OnPropertyChanged(nameof(HasChanges));
+            OnPropertyChanged(nameof(HasHistory));
         }
         catch (Exception ex)
         {

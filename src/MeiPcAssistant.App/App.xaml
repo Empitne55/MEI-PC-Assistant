@@ -8,8 +8,18 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Themes/Colors.xaml"/>
-                <ResourceDictionary Source="Themes/Styles.xaml"/>
+                <ResourceDictionary Source="Resources/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Theme.Dark.xaml"/>
+                <ResourceDictionary Source="Resources/Spacing.xaml"/>
+                <ResourceDictionary Source="Resources/Typography.xaml"/>
+                <ResourceDictionary Source="Resources/Cards.xaml"/>
+                <ResourceDictionary Source="Resources/Buttons.xaml"/>
+                <ResourceDictionary Source="Resources/Inputs.xaml"/>
+                <ResourceDictionary Source="Resources/Navigation.xaml"/>
+                <ResourceDictionary Source="Resources/Tables.xaml"/>
+                <ResourceDictionary Source="Resources/Charts.xaml"/>
+                <ResourceDictionary Source="Resources/Dialogs.xaml"/>
+                <ResourceDictionary Source="Resources/Monitoring.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Локализация: конвертеры для enum/форматированных строк -->
