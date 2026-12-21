@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'App version without v, for example 0.1.1'
+        description: 'App version without v, for example 0.1.2'
         required: true
-        default: '0.1.1'
+        default: '0.1.2'
       tag:
-        description: 'Git tag, for example v0.1.1'
+        description: 'Git tag, for example v0.1.2'
         required: true
-        default: 'v0.1.1'
+        default: 'v0.1.2'
       create_release:
         description: 'Create a GitHub Release (requires explicit confirmation)'
         type: boolean

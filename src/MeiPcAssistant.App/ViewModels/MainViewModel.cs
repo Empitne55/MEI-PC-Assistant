@@ -37,7 +37,7 @@ public sealed class MainViewModel : ViewModelBase
     public string FooterVersion =>
         LocalizationManager.Instance.Format(
             "Footer_Version",
-            typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.1");
+            typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.2");
 
     public object CurrentPage
     {

@@ -22,7 +22,7 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | Backup and rollback | implemented (MVP) |
 | PC state report | implemented (MVP) |
 | Device and driver inventory | implemented (stage 2) |
-| Driver Center 0.1.1 | implemented: Windows Update, NVIDIA, AMD and ASUS, HWID/signature/SHA-256 verification, queue, progress, cancellation, SQLite history, Markdown report; installation only after confirmation and UAC |
+| Driver Center 0.1.2 | implemented: Windows Update, NVIDIA, AMD and ASUS, HWID/signature/SHA-256 verification, queue, progress, cancellation, SQLite history, Markdown report; installation only after confirmation and UAC |
 | Inno Setup installer with RU/EN language selection | implemented (stages 8–10 and UI follow-up; RU/EN silent install and uninstall verified; uninstall cleanup, language sync and Low integrity label fixed; icons and desktop shortcut enabled by default added) |
 | Background scanning, scheduler, notifications, tray | implemented (stage 6; settings moved into Settings; native Windows toast is not connected yet; limitations are documented) |
 | Software catalog (stage 4: 18 apps, WinGet and official links) | implemented |
@@ -30,7 +30,7 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | Community (single "Open community" button) and developer support (DonateX) | implemented (stage 7 and UI follow-up) |
 | GitHub CI | build and manual release workflows; build, tests and installer |
 | Final QA, design system and UI follow-up | completed (stages 10–11: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; added themes, autostart management, moved background settings into Settings, dashboard, expanded monitoring, a unified design system, Windows Update driver installation and an updated logo) |
-| QA of version 0.1.1 | Release build without warnings; `TestRunner` — **128 passed / 0 failed / 7 skipped** (HKCU tests blocked by the sandbox); live driver search and official ASUS package verification; see `docs/16-driver-center.md` and `docs/17-release-0.1.1-final-report.md` |
+| QA of version 0.1.2 | Release build without warnings; `TestRunner` — **131 passed / 0 failed / 7 skipped** (HKCU tests blocked by the sandbox); live driver search, AMD Chipset Software 8.11.26.148 download with Authenticode verification, official ASUS package verification; see `docs/16-driver-center.md` and `docs/17-release-0.1.2-final-report.md` |
 
 GPU overclocking/undervolting is out of scope for the current release. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
 
@@ -99,8 +99,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
 - [Stabilization before v1 (stage 9)](docs/13-stage9-stabilization.md)
 - [Final QA stabilization (stage 10)](docs/14-qa-report.md)
 - [Design system and monitoring (stage 11)](docs/15-design-system.md)
-- [Driver Center 0.1.1](docs/16-driver-center.md)
-- [Release 0.1.1 final report](docs/17-release-0.1.1-final-report.md)
+- [Driver Center 0.1.2](docs/16-driver-center.md)
+- [Release 0.1.2 final report](docs/17-release-0.1.2-final-report.md)
 - [Project continuation](docs/PROJECT-CONTINUATION.md)
 - [Official links](docs/links.md)
 - [Third-party components and licenses](THIRD-PARTY-NOTICES.md)

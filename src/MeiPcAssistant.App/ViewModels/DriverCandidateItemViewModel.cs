@@ -32,7 +32,10 @@ public sealed class DriverCandidateItemViewModel : INotifyPropertyChanged
             DriverCompatibility.Blocked => L.Get("Drivers_Compat_Blocked"),
             _ => L.Get("Drivers_Compat_Unverified")
         };
-        CompatibilityReason = candidate.CompatibilityReason;
+        var compatibilityReason = candidate.CompatibilityReason?.Trim() ?? "";
+        if (string.Equals(compatibilityReason, CompatibilityText, StringComparison.OrdinalIgnoreCase))
+            compatibilityReason = "";
+        CompatibilityReason = compatibilityReason;
 
         var current = string.IsNullOrWhiteSpace(candidate.CurrentVersion) ? L.Get("Drivers_UnknownValue") : candidate.CurrentVersion;
         var available = string.IsNullOrWhiteSpace(candidate.AvailableVersion) ? L.Get("Drivers_UnknownValue") : candidate.AvailableVersion;
@@ -45,7 +48,11 @@ public sealed class DriverCandidateItemViewModel : INotifyPropertyChanged
         if (!string.IsNullOrWhiteSpace(candidate.ReleaseDate)) parts.Add(candidate.ReleaseDate);
         DetailsText = string.Join(" · ", parts);
         HardwareIdText = candidate.HardwareIds.Count > 0 ? string.Join("; ", candidate.HardwareIds.Take(4)) : "";
-        Notes = candidate.Notes;
+        var notes = candidate.Notes?.Trim() ?? "";
+        if (string.Equals(notes, CompatibilityText, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(notes, CompatibilityReason, StringComparison.OrdinalIgnoreCase))
+            notes = "";
+        Notes = notes;
         InfoUrl = candidate.InfoUrl ?? candidate.DownloadUrl;
     }
 

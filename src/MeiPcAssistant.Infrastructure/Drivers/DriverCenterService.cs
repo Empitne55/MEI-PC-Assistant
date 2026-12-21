@@ -40,6 +40,18 @@ public sealed class DriverCenterService : IDriverCenterService
         _downloadHttp = DriverHttp.CreateDownloadClient();
     }
 
+    internal DriverCenterService(
+        IEnumerable<IDriverSource> sources,
+        IDriverUpdateService wua,
+        IElevationService elevation,
+        IAppDatabase database,
+        ILogger logger,
+        HttpClient downloadHttp)
+        : this(sources, wua, elevation, database, logger)
+    {
+        _downloadHttp = downloadHttp;
+    }
+
     public async Task<DriverSearchResult> SearchAllAsync(
         DriverSearchContext context,
         IProgress<DriverSourceSearchResult>? progress = null,
@@ -355,7 +367,7 @@ public sealed class DriverCenterService : IDriverCenterService
                 if (File.Exists(part)) File.Delete(part);
                 try
                 {
-                    using var response = await SendWithRedirectsAsync(candidate.DownloadUrl!, candidate.SourceId, ct).ConfigureAwait(false);
+                    using var response = await SendWithRedirectsAsync(candidate, ct).ConfigureAwait(false);
                     var total = response.Content.Headers.ContentLength;
                     if (total is > MaxDownloadBytes)
                         return FailDownload(LocalizationManager.Instance.Get("Drivers_Download_TooLarge"));
@@ -428,15 +440,18 @@ public sealed class DriverCenterService : IDriverCenterService
         }
     }
 
-    private async Task<HttpResponseMessage> SendWithRedirectsAsync(string url, string sourceId, CancellationToken ct)
+    private async Task<HttpResponseMessage> SendWithRedirectsAsync(DriverCandidate candidate, CancellationToken ct)
     {
-        var current = new Uri(url);
+        var current = new Uri(candidate.DownloadUrl!);
+        var referer = ResolveDownloadReferer(candidate);
         for (var hop = 0; hop < 5; hop++)
         {
-            if (current.Scheme != Uri.UriSchemeHttps || !IsAllowedHost(sourceId, current.Host))
+            if (current.Scheme != Uri.UriSchemeHttps || !IsAllowedHost(candidate.SourceId, current.Host))
                 throw new InvalidOperationException("Недопустимый адрес загрузки: " + current);
             using var request = new HttpRequestMessage(HttpMethod.Get, current);
             request.Headers.UserAgent.ParseAdd("MEI-PC-Assistant/1.0");
+            if (referer is not null)
+                request.Headers.Referrer = referer;
             var response = await _downloadHttp.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
             if ((int)response.StatusCode is 301 or 302 or 303 or 307 or 308)
             {
@@ -447,9 +462,32 @@ public sealed class DriverCenterService : IDriverCenterService
                 continue;
             }
             response.EnsureSuccessStatusCode();
+            var mediaType = response.Content.Headers.ContentType?.MediaType;
+            if (!string.IsNullOrEmpty(mediaType)
+                && mediaType.StartsWith("text/html", StringComparison.OrdinalIgnoreCase))
+            {
+                response.Dispose();
+                throw new InvalidOperationException(LocalizationManager.Instance.Get("Drivers_Download_HtmlResponse"));
+            }
             return response;
         }
         throw new HttpRequestException("Слишком много перенаправлений");
+    }
+
+    /// <summary>
+    /// Официальный сервер загрузки AMD (Akamai) требует Referer с официальной страницы
+    /// поддержки AMD, иначе отвечает 302 на страницу Download-Incomplete.
+    /// </summary>
+    internal static Uri? ResolveDownloadReferer(DriverCandidate candidate)
+    {
+        if (!string.Equals(candidate.SourceId, "amd", StringComparison.OrdinalIgnoreCase)
+            || string.IsNullOrWhiteSpace(candidate.InfoUrl)
+            || !Uri.TryCreate(candidate.InfoUrl, UriKind.Absolute, out var info)
+            || info.Scheme != Uri.UriSchemeHttps)
+            return null;
+
+        var host = info.Host.ToLowerInvariant();
+        return host is "www.amd.com" or "amd.com" ? info : null;
     }
 
     private static bool IsAllowedHost(string sourceId, string host)

@@ -2134,6 +2134,9 @@ Windows: {1}
   <data name="Drivers_Download_HashMismatch" xml:space="preserve">
     <value>SHA-256 загруженного файла не совпадает.</value>
   </data>
+  <data name="Drivers_Download_HtmlResponse" xml:space="preserve">
+    <value>Сервер вернул HTML-страницу вместо файла драйвера. Повторите поиск и загрузку позже.</value>
+  </data>
   <data name="Drivers_Download_NotNeeded" xml:space="preserve">
     <value>Этот драйвер устанавливается через Windows Update; загрузка не требуется.</value>
   </data>

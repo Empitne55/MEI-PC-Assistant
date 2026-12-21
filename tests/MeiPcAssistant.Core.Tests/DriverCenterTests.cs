@@ -1,3 +1,9 @@
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using MeiPcAssistant.Core;
+using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Models;
 using MeiPcAssistant.Infrastructure.Drivers;
 using MeiPcAssistant.Infrastructure.Windows;
@@ -87,5 +93,154 @@ public class DriverCenterTests
         Assert.Equal(0, DriverParsing.ParseSizeBytes("unknown"));
         Assert.True(DriverParsing.TryParseReleaseDate("2026/12/01", out var date));
         Assert.Equal(new DateTime(2026, 12, 1), date);
+    }
+
+    private const string AmdPage = "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am5/b650.html";
+
+    [Fact]
+    public void Download_referer_is_sent_only_for_official_amd_page()
+    {
+        var amd = new DriverCandidate { SourceId = "amd", InfoUrl = AmdPage };
+        Assert.Equal(new Uri(AmdPage), DriverCenterService.ResolveDownloadReferer(amd));
+
+        Assert.Null(DriverCenterService.ResolveDownloadReferer(new DriverCandidate
+        {
+            SourceId = "amd",
+            InfoUrl = "https://example.com/amd-driver.html"
+        }));
+        Assert.Null(DriverCenterService.ResolveDownloadReferer(new DriverCandidate
+        {
+            SourceId = "amd",
+            InfoUrl = "http://www.amd.com/en/support/downloads/drivers.html"
+        }));
+        Assert.Null(DriverCenterService.ResolveDownloadReferer(new DriverCandidate
+        {
+            SourceId = "nvidia",
+            InfoUrl = AmdPage
+        }));
+    }
+
+    [Fact]
+    public async Task Amd_download_request_contains_referer()
+    {
+        var handler = new StubHandler(() => BinaryResponse("fake-amd-driver"));
+        var service = CreateDownloadService(handler);
+        var candidate = new DriverCandidate
+        {
+            Id = "amd:test",
+            SourceId = "amd",
+            Title = "AMD chipset test",
+            PackageKind = DriverPackageKind.Inf,
+            DownloadUrl = "https://drivers.amd.com/drivers/amd_chipset_software_test.exe",
+            InfoUrl = AmdPage
+        };
+        var oldData = AppPaths.DataDirectory;
+        var temp = Path.Combine(AppContext.BaseDirectory, "test-temp", Guid.NewGuid().ToString("N"));
+        AppPaths.SetDataDirectory(temp);
+        try
+        {
+            var result = await service.DownloadAsync(candidate);
+            Assert.True(result.Success, result.Error);
+            Assert.Equal(new Uri(AmdPage), Assert.Single(handler.Referrers));
+        }
+        finally
+        {
+            AppPaths.SetDataDirectory(oldData);
+            if (Directory.Exists(temp)) Directory.Delete(temp, true);
+        }
+    }
+
+    [Fact]
+    public async Task Html_response_is_rejected_instead_of_saved_as_driver()
+    {
+        var handler = new StubHandler(() =>
+        {
+            var content = new StringContent("<html>blocked</html>", Encoding.UTF8, "text/html");
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+        });
+        var service = CreateDownloadService(handler);
+        var candidate = new DriverCandidate
+        {
+            Id = "amd:html-test",
+            SourceId = "amd",
+            Title = "HTML guard test",
+            PackageKind = DriverPackageKind.Inf,
+            DownloadUrl = "https://drivers.amd.com/drivers/package.exe",
+            InfoUrl = AmdPage
+        };
+        var oldData = AppPaths.DataDirectory;
+        var temp = Path.Combine(AppContext.BaseDirectory, "test-temp", Guid.NewGuid().ToString("N"));
+        AppPaths.SetDataDirectory(temp);
+        try
+        {
+            var result = await service.DownloadAsync(candidate);
+            Assert.False(result.Success);
+            Assert.NotEqual("", result.Error);
+        }
+        finally
+        {
+            AppPaths.SetDataDirectory(oldData);
+            if (Directory.Exists(temp)) Directory.Delete(temp, true);
+        }
+    }
+
+    private static DriverCenterService CreateDownloadService(HttpMessageHandler handler)
+        => new(
+            Array.Empty<IDriverSource>(),
+            new UnusedDriverUpdates(),
+            new UnusedElevation(),
+            new UnusedDatabase(),
+            Serilog.Log.Logger,
+            new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan });
+
+    private static HttpResponseMessage BinaryResponse(string text)
+    {
+        var content = new ByteArrayContent(Encoding.UTF8.GetBytes(text));
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+    }
+
+    private sealed class StubHandler : HttpMessageHandler
+    {
+        private readonly Func<HttpResponseMessage> _response;
+
+        public StubHandler(Func<HttpResponseMessage> response) => _response = response;
+
+        public List<Uri?> Referrers { get; } = new();
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Referrers.Add(request.Headers.Referrer);
+            return Task.FromResult(_response());
+        }
+    }
+
+    private sealed class UnusedDriverUpdates : IDriverUpdateService
+    {
+        public Task<DriverUpdateScanResult> CheckWindowsUpdateAsync(CancellationToken ct = default)
+            => throw new NotImplementedException();
+
+        public Task<DriverInstallResult> InstallDriversAsync(IReadOnlyCollection<string> updateIds, CancellationToken ct = default)
+            => throw new NotImplementedException();
+    }
+
+    private sealed class UnusedElevation : IElevationService
+    {
+        public Task<bool> RunElevatedAsync(string[] arguments, CancellationToken ct = default)
+            => throw new NotImplementedException();
+    }
+
+    private sealed class UnusedDatabase : IAppDatabase
+    {
+        public void Dispose() { }
+        public void Initialize() { }
+        public Task<long> AddHistoryAsync(ScanResult result, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<List<HistoryRecord>> GetHistoryAsync(int limit = 100, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<long> AddAppliedChangeAsync(AppliedChange change, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task MarkAppliedChangeRevertedAsync(long id, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<List<AppliedChange>> GetAppliedChangesAsync(CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<AppliedChange?> GetLatestAppliedChangeAsync(string changeKey, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<long> AddDriverOperationAsync(DriverOperationRecord record, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<List<DriverOperationRecord>> GetDriverOperationsAsync(int limit = 200, CancellationToken ct = default) => throw new NotImplementedException();
     }
 }

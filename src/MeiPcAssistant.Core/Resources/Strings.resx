@@ -2134,6 +2134,9 @@ Actual result:</value>
   <data name="Drivers_Download_HashMismatch" xml:space="preserve">
     <value>Downloaded file SHA-256 does not match.</value>
   </data>
+  <data name="Drivers_Download_HtmlResponse" xml:space="preserve">
+    <value>The server returned an HTML page instead of a driver file. Search and download again later.</value>
+  </data>
   <data name="Drivers_Download_NotNeeded" xml:space="preserve">
     <value>This driver is installed through Windows Update; no download is required.</value>
   </data>
