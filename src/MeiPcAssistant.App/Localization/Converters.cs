@@ -62,3 +62,23 @@ public sealed class LocalizedFormatConverter : IMultiValueConverter
     public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
         => throw new NotSupportedException();
 }
+
+/// <summary>Текст кнопки автозагрузки в зависимости от текущего состояния записи.</summary>
+public sealed class AutostartToggleTextConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => LocalizationManager.Instance.Get(value is true ? "Auto_Action_Disable" : "Auto_Action_Enable");
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>Локализованный статус записи автозагрузки.</summary>
+public sealed class AutostartStateTextConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => LocalizationManager.Instance.Get(value is true ? "Auto_State_Enabled" : "Auto_State_Disabled");
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}

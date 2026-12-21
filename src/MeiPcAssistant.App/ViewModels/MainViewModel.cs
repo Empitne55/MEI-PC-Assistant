@@ -76,12 +76,11 @@ public sealed class MainViewModel : ViewModelBase
         var home = new HomeViewModel(diagnostics, db);
         home.OpenDiagnostics = () => Selected = NavItems[1];
         var drivers = new DriversViewModel(deviceInventory, driverUpdates, links);
+        var background = new BackgroundViewModel(settings, scheduler, startup);
 
         NavItems.Add(new NavItem("Nav_Home", "⌂", home));
         NavItems.Add(new NavItem("Nav_Diagnostics", "▣", diagnostics));
         NavItems.Add(new NavItem("Nav_Drivers", "⤓", drivers));
-        NavItems.Add(new NavItem("Nav_Background", "⏱",
-            new BackgroundViewModel(settings, scheduler, startup)));
         NavItems.Add(new NavItem("Nav_Catalog", "▦",
             new SoftwareCatalogViewModel(catalog, softwareInstall, links)));
         NavItems.Add(new NavItem("Nav_Optimization", "⚙", new OptimizationViewModel(tweaks)));
@@ -91,7 +90,7 @@ public sealed class MainViewModel : ViewModelBase
         NavItems.Add(new NavItem("Nav_Community", "✦", new CommunityViewModel(links)));
         NavItems.Add(new NavItem("Nav_Support", "♥", new SupportViewModel(links)));
         NavItems.Add(new NavItem("Nav_Settings", "☰",
-            new SettingsViewModel(settings, appUpdates, links)));
+            new SettingsViewModel(settings, appUpdates, links, background)));
 
         Selected = NavItems[0];
     }

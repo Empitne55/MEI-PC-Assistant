@@ -43,8 +43,10 @@ internal static class Program
     private static int Set(string root, string path, string valueName, string kind, string serialized)
     {
         using var key = OpenWritable(root, path);
-        var value = ValueSerializer.Deserialize(serialized)
-            ?? throw new InvalidOperationException("set: сериализованное значение пустое.");
+        var value = string.Equals(kind, "Binary", StringComparison.OrdinalIgnoreCase)
+            ? (object)Convert.FromBase64String(serialized)
+            : ValueSerializer.Deserialize(serialized)
+              ?? throw new InvalidOperationException("set: сериализованное значение пустое.");
         key.SetValue(valueName, value, ParseKind(kind));
         return 0;
     }
@@ -100,6 +102,7 @@ internal static class Program
         "QWord" => RegistryValueKind.QWord,
         "String" => RegistryValueKind.String,
         "ExpandString" => RegistryValueKind.ExpandString,
+        "Binary" => RegistryValueKind.Binary,
         _ => RegistryValueKind.DWord
     };
 }

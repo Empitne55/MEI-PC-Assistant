@@ -23,6 +23,17 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Settings_Section_Appearance}"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Settings_ThemeLabel}"/>
+                    <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"
+                              DisplayMemberPath="DisplayName" HorizontalAlignment="Left" MinWidth="180" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <ContentControl Content="{Binding Background}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Settings_Section_Security}"/>
                     <TextBlock Style="{StaticResource Secondary}"
                                Text="{loc:Loc Settings_SecurityText1}"/>

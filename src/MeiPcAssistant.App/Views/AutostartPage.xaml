@@ -10,27 +10,52 @@
                 <Button Content="{loc:Loc Auto_Refresh}" Command="{Binding RefreshCommand}" Style="{StaticResource GhostButton}"
                         HorizontalAlignment="Right" DockPanel.Dock="Right"/>
             </DockPanel>
-            <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,4,0,8"/>
+            <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,4,0,10"/>
 
             <ItemsControl ItemsSource="{Binding Entries}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource Card}" Padding="14">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock Style="{StaticResource Secondary}" FontSize="11" Margin="8,2,0,0">
-                                        <TextBlock.Text>
-                                            <MultiBinding Converter="{StaticResource AutostartSourceText}">
-                                                <Binding Path="Source"/>
-                                                <Binding Path="CurrentLanguage" Source="{x:Static coreloc:LocalizationManager.Instance}"/>
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
+                        <Border Style="{StaticResource Card}" Padding="16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
+                                        <TextBlock Style="{StaticResource Secondary}" FontSize="11" Margin="8,2,0,0">
+                                            <TextBlock.Text>
+                                                <MultiBinding Converter="{StaticResource AutostartSourceText}">
+                                                    <Binding Path="Source"/>
+                                                    <Binding Path="CurrentLanguage" Source="{x:Static coreloc:LocalizationManager.Instance}"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Command}" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                        <TextBlock Text="{Binding Enabled, Converter={StaticResource AutoStateText}}" FontSize="11">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource Secondary}">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Publisher}" Style="{StaticResource Secondary}" FontSize="11" Margin="12,0,0,0"/>
+                                    </StackPanel>
                                 </StackPanel>
-                                <TextBlock Text="{Binding Command}" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding Publisher}" Style="{StaticResource Secondary}" FontSize="11"/>
-                            </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource GhostButton}"
+                                        Content="{Binding Enabled, Converter={StaticResource AutoToggleText}}"
+                                        Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

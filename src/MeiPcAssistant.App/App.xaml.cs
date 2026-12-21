@@ -7,6 +7,7 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using MeiPcAssistant.App.Views;
 using MeiPcAssistant.App.ViewModels;
+using MeiPcAssistant.App.Themes;
 using MeiPcAssistant.Core;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Enums;
@@ -88,6 +89,7 @@ public partial class App : Application
 
         var settingsService = Services.GetRequiredService<ISettingsService>();
         var settings = settingsService.Load();
+        ThemeManager.Apply(settings.Theme);
         var window = new MainWindow(Services);
         var viewModel = new MainViewModel(Services);
         window.DataContext = viewModel;

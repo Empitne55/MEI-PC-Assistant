@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
+using MeiPcAssistant.App.Themes;
 using MeiPcAssistant.Core;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Enums;
@@ -11,6 +12,18 @@ namespace MeiPcAssistant.App.ViewModels;
 
 public sealed record LanguageOption(string Code, string DisplayName);
 
+public sealed class ThemeOption : ViewModelBase
+{
+    public ThemeOption(string code) => Code = code;
+
+    public string Code { get; }
+    public string DisplayName => LocalizationManager.Instance.Get(
+        Code == ThemeManager.Light ? "Theme_Light" : "Theme_Dark");
+
+    protected override void OnLanguageChanged() => OnPropertyChanged(nameof(DisplayName));
+    public override string ToString() => DisplayName;
+}
+
 public sealed class SettingsViewModel : ViewModelBase
 {
     private readonly ISettingsService _settingsService;
@@ -18,6 +31,7 @@ public sealed class SettingsViewModel : ViewModelBase
     private readonly IExternalLinkService _links;
     private readonly string _version;
     private LanguageOption _selectedLanguage;
+    private ThemeOption _selectedTheme;
     private AppUpdateCheckResult? _lastUpdate;
     private bool _isUpdateBusy;
     private bool _updateAvailable;
@@ -33,6 +47,14 @@ public sealed class SettingsViewModel : ViewModelBase
         new(LocalizationManager.English, LocalizationManager.Instance.Get("Language_English"))
     };
 
+    public ObservableCollection<ThemeOption> Themes { get; } = new()
+    {
+        new(ThemeManager.Dark),
+        new(ThemeManager.Light)
+    };
+
+    public BackgroundViewModel Background { get; }
+
     public LanguageOption SelectedLanguage
     {
         get => _selectedLanguage;
@@ -44,6 +66,19 @@ public sealed class SettingsViewModel : ViewModelBase
             settings.Language = value.Code;
             _settingsService.Save(settings);
             App.SyncInstallerLanguage(value.Code);
+        }
+    }
+
+    public ThemeOption SelectedTheme
+    {
+        get => _selectedTheme;
+        set
+        {
+            if (!SetProperty(ref _selectedTheme, value) || value is null) return;
+            ThemeManager.Apply(value.Code);
+            var settings = _settingsService.Load();
+            settings.Theme = value.Code;
+            _settingsService.Save(settings);
         }
     }
 
@@ -90,16 +125,19 @@ public sealed class SettingsViewModel : ViewModelBase
     public SettingsViewModel(
         ISettingsService settingsService,
         IAppUpdateService updateService,
-        IExternalLinkService links)
+        IExternalLinkService links,
+        BackgroundViewModel background)
     {
         _settingsService = settingsService;
         _updateService = updateService;
         _links = links;
+        Background = background;
         var settings = settingsService.Load();
         var code = string.IsNullOrWhiteSpace(settings.Language)
             ? LocalizationManager.Instance.CurrentLanguage
             : LocalizationManager.NormalizeLanguageCode(settings.Language);
         _selectedLanguage = Languages.First(l => l.Code == code);
+        _selectedTheme = Themes.First(t => t.Code == ThemeManager.Normalize(settings.Theme));
         _version = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
 
         CheckUpdateCommand = new AsyncRelayCommand(CheckUpdateAsync);

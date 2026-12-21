@@ -10,7 +10,7 @@
 - чистая Release-сборка и Debug-сборка решения;
 - все доступные unit-тесты через `tools/TestRunner`;
 - self-test оборудования и каталога программ;
-- проверка 12 разделов GUI через UI Automation (WPF);
+- проверка разделов GUI через UI Automation (WPF): 12 на этапе 10, 11 после переноса фоновых настроек в «Настройки»;
 - фоновый режим (`--background-check`) при выключенном мониторинге и трей-режим (`--tray`);
 - статический аудит локализации, ключей ресурсов, обработки исключений и безопасности;
 - компиляция self-contained установщика Inno Setup;
@@ -40,14 +40,14 @@
 
 - `dotnet clean` + `dotnet build -c Release --no-incremental`: **0 ошибок, 0 предупреждений**.
 - Debug-сборка после правок: **0 ошибок, 0 предупреждений**.
-- `tools/TestRunner` (Release, финальная проверка): **PASSED: 84, FAILED: 0, SKIPPED: 0** (всего 84 теста).
-- Шесть тестов `RegistryTweakServiceTests` ранее пропускались в песочнице DSH. После запуска на обычном Windows-аккаунте они выявили дефекты тестового кода (`Registry.GetValue("HKCU\\...")` и порядок подготовки corrupted-backup теста); тесты исправлены, теперь все 84 теста выполняются и проходят. Раннер по-прежнему раздельно выводит PASSED/FAILED/SKIPPED и не считает пропуск успехом.
+- `tools/TestRunner` (Release, финальная проверка): **PASSED: 90, FAILED: 0, SKIPPED: 0** (всего 90 тестов).
+- Шесть тестов `RegistryTweakServiceTests` ранее пропускались в песочнице DSH. После запуска на обычном Windows-аккаунте они выявили дефекты тестового кода (`Registry.GetValue("HKCU\\...")` и порядок подготовки corrupted-backup теста); тесты исправлены, теперь все 90 тестов выполняются и проходят (84 теста этапа 10 + 5 `StartupApprovalTests` + 2 `AutostartServiceTests` с одним HKCU-тестом; в раннере он выполняется на изолированном ключе). Раннер по-прежнему раздельно выводит PASSED/FAILED/SKIPPED и не считает пропуск успехом.
 
 ### Функциональные проверки
 
 - `--self-test --lang en`: успешно, `findings=0`, отчёт содержит секции Hardware/Devices/Windows/Findings/Startup.
 - `--self-test-catalog --lang en`: встроенный каталог из 18 программ; `winget` из дочернего процесса недоступен (`exit code -1978335231`) — это ограничение среды, а не ошибка каталога.
-- UI Automation: приложение запущено через WMI, окно `MEI PC Assistant`, найдено 12 разделов навигации; все 12 страниц открылись и ответили, суммарно извлечены локализованные тексты (от 32 до 1648 текстовых элементов на страницу), новых crash-логов нет.
+- UI Automation: приложение запущено через WMI, окно `MEI PC Assistant`, на этапе 10 найдено 12 разделов навигации, все 12 страниц открылись и ответили; после доработки UI — 11 разделов (фоновые настройки перенесены в «Настройки»), новых crash-логов нет.
 - `--background-check --lang en` при `autoMonitoringEnabled=false`: процесс завершился с кодом 0, настройки не изменились.
 - `--tray --lang en`: процесс остаётся запущенным с скрытым главным окном; после проверки остановлен.
 - Фоновые/системные проверки: после тестов процессов `MeiPcAssistant*`, задачи `MeiPcAssistant-BackgroundCheck`, значений `HKCU\...\Run\MeiPcAssistant*` и `%LOCALAPPDATA%\MeiPcAssistant` не осталось.
@@ -56,8 +56,8 @@
 
 - Inno Setup 6.7.3; сборка `installer/build.ps1 -Configuration Release` успешна.
 - Артефакт: `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe`
-  - размер: **54 033 191 байт**
-  - SHA-256: **BDFA659934D7F785BBD69FE54F20272153C6B5EE3D14448C1F1FF586D1754B20**
+  - размер: **54 046 058 байт**
+  - SHA-256: **97958B3BA1C092E37DAD44F583A4AE8D7231B4835CDFC34325A01AD1AFA4D98A**
 - Оригинальный установщик сохранён в `artifacts/installer-original/` и не перезаписывался; его SHA-256 остаётся `CA3B02DB7E43FFA5CB076EA5B898CFB2217E6697D786F639C1FDA22755EAC15D`.
 - **Найденная и исправленная проблема Low integrity:** при запуске установщика из workspace DSH возникала ошибка `Невозможно создать папку "...\Temp\is-*.tmp". Ошибка 5: Отказано в доступе.`. Причина: файлы workspace наследуют Low mandatory integrity level (4096), и Windows запускает их с Low IL; такой процесс не может создавать каталоги в Medium `%TEMP%` (8192). Минимальный тестовый Inno Setup installer в workspace воспроизводил ту же ошибку, а его копия в `%TEMP%` устанавливалась успешно. Исправление: `installer/build.ps1` после сборки выполняет `icacls <installer> /setintegritylevel Medium`. Проверено, что WMI-запуск установщика из workspace после этого открывает интерактивный мастер (окно «Выберите язык установки») без Error 5.
 - **Runtime-проверка финальной сборки (EN и RU):**
@@ -73,8 +73,18 @@
 - Причина невидимого текста в выпадающих списках: в `Themes/Styles.xaml` не было стилей `ComboBox`/`ComboBoxItem`/`TextBox`, поэтому WPF использовал системный светлый фон с унаследованным светлым `Foreground` из тёмной темы. Добавлены тёмные шаблоны; у `Secondary` восстановлена иерархия через `BasedOn` implicit `TextBlock`, поэтому длинные подписи переносятся.
 - Добавлены `src/MeiPcAssistant.App/Assets/app.ico` и `tray.ico` (из фирменного логотипа): `ApplicationIcon` и WPF `Resource` в `MeiPcAssistant.App.csproj`, `Icon` окна, загрузка tray-иконки из pack URI с fallback, `SetupIconFile`/`UninstallDisplayIcon` и иконки ярлыков в `installer/MeiPcAssistant.iss`. Ярлык рабочего стола теперь отмечен по умолчанию.
 - UI Automation (RU): разделы Settings и Automatic scanning, ComboBox языка и расписания открываются, все пункты читаемы; скриншоты `artifacts/qa-ui-settings-open.png`, `qa-ui-background-open.png`, `qa-ui-settings-english.png` (артефакты вне git). Переключение языка через UI доводит навигацию до EN;
-- Проверка после доработки: Release **0 ошибок / 0 предупреждений**, `tools/TestRunner` — **PASSED 84, FAILED 0, SKIPPED 0** (исправлены 6 тестов `RegistryTweakServiceTests`, которые раньше не запускались в песочнице), установщик пересобран: **54 033 191 байт, SHA-256 `BDFA659934D7F785BBD69FE54F20272153C6B5EE3D14448C1F1FF586D1754B20`**;
+- Проверка после доработки: Release **0 ошибок / 0 предупреждений**, `tools/TestRunner` — **PASSED 90, FAILED 0, SKIPPED 0** (исправлены 6 тестов `RegistryTweakServiceTests`, которые раньше не запускались в песочнице; добавлены 7 тестов автозагрузки), установщик пересобран: **54 046 058 байт, SHA-256 `97958B3BA1C092E37DAD44F583A4AE8D7231B4835CDFC34325A01AD1AFA4D98A`**;
 - Проверено: EN/RU тихая установка и удаление, ярлыки Пуск/рабочий стол, встроенная иконка exe, сохранение пользовательских данных; tray-процесс запускается и остаётся жив, обе иконки подтверждены в `.g.resources` (прямой поиск иконки в скрытой области трея через UIA не дал результата — не считается доказательством).
+
+### Дополнение после доработки: темы, автозагрузка и перенос фоновых настроек
+
+- **Сообщество:** оставлена одна кнопка «Открыть сообщество»; шаблоны и копирование в буфер удалены из UI и ViewModel; устаревший текст приватности про шаблоны заменён в обоих RESX.
+- **Автоматическое сканирование:** отдельная вкладка удалена; настройки фонового мониторинга и трея перенесены в «Настройки» (карточка «Фоновый мониторинг и трей»). Навигация сократилась с 12 до 11 разделов.
+- **Автозагрузка:** добавлено включение/выключение записей через `StartupApproved` (`Run`, `Run32`, `StartupFolder`), чтение фактического состояния (`02/06` — включено, `03` — выключено) и кнопки «Включить/Выключить». Записи `Run`/`StartupFolder` не удаляются; HKCU-записи переключаются без прав администратора, HKLM/общие — через привилегированный модуль (добавлен `Binary`-режим elevated-помощника). Добавлены `StartupApproval` и тесты `StartupApprovalTests` (5), `AutostartServiceTests` (2, HKCU-тест работает в изолированном ключе).
+- **Оформление:** добавлены светлая и тёмная темы (`ThemeManager`, `AppSettings.Theme`), переключатель «Настройки → Оформление»; тема применяется на лету и сохраняется. Добавлены стили `CheckBox`/переключателей, карточек и кнопок, обновлён сайдбар с фирменной иконкой, добавлены градиентные акценты; brush-ссылки переведены на `DynamicResource`, страницы приведены к единому виду.
+- **Проверки:** Release clean build — **0 ошибок / 0 предупреждений**; `tools/TestRunner` — **PASSED 90, FAILED 0, SKIPPED 0**. UI Automation: 11 разделов; Settings содержит язык, тему и фоновый мониторинг; Community — одна кнопка; Autostart показывает фактические состояния записей (SecurityHealth/Libre Panel включены, OneDrive/Edge/Steam/Discord выключены); переключение темы через UI сохраняет `"theme": "light"`, перезапуск применяет сохранённую тему. Скриншоты: `artifacts/qa-v2-community.png`, `qa-v2-autostart.png`, `qa-v2-settings-light.png`, `qa-v3-main-dark.png`, `qa-v3-main-light.png`, `qa-v3-settings-light.png` (вне git).
+- **Новый установщик:** `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe` — **54 046 058 байт**, SHA-256 **`97958B3BA1C092E37DAD44F583A4AE8D7231B4835CDFC34325A01AD1AFA4D98A`**. Runtime-проверка установки/удаления для этой пересборки не повторялась; проверена предыдущая сборка, изменения касаются UI/ядра, установщик пересобран.
+- **Ограничения:** переключение HKLM-записей автозагрузки через UAC и интерактивное нажатие кнопок в Autostart не проверялись автоматически; HKCU-логика покрыта тестами в изолированном ключе.
 
 ## Безопасность и Git
 
@@ -91,7 +101,7 @@
 - Windows 10 физически не тестировалась; поддержка заявлена на уровне совместимых API;
 - системный Windows toast не подключён (используется собственное уведомление + трей-баллон);
 - приложение не создаёт системную точку восстановления Windows: используется собственная система бэкапов и отката (описано в `docs/09-windows-optimization.md`);
-- 6 тестов записи HKCU ранее пропускались в песочнице; после исправления тестового кода все 84 теста выполнены и прошли на обычном Windows 11 вне DSH;
+- 6 тестов записи HKCU ранее пропускались в песочнице; после исправления тестового кода все 84 теста этапа 10 выполнены и прошли на обычном Windows 11 вне DSH; после доработки UI/автозагрузки итог — 90 из 90;
 - GitHub Actions и подпись установщика Authenticode не запускались/не настроены;
 - `winget` и Windows Update COM из дочерних процессов в песочнице недоступны, поэтому реальная проверка обновлений драйверов/установки программ ограничена.
 
@@ -115,3 +125,6 @@
 - `README.md`, `README.en.md`, `docs/14-qa-report.md`
 - `installer/MeiPcAssistant.iss`, `installer/build.ps1`
 - `docs/12-installer-and-ci.md`, `docs/13-stage9-stabilization.md`, `CHANGELOG.md`
+- `src/MeiPcAssistant.App/Themes/ThemeManager.cs` (новый), `src/MeiPcAssistant.App/Views/SettingsPage.xaml`, `CommunityPage.xaml`, `BackgroundPage.xaml`, `AutostartPage.xaml`, `src/MeiPcAssistant.App/Localization/Converters.cs`
+- `src/MeiPcAssistant.Core/Autostart/StartupApproval.cs` (новый), `src/MeiPcAssistant.Core/Contracts/IAutostartService.cs`, `src/MeiPcAssistant.Core/Models/AppSettings.cs`, `AutostartEntry.cs`, `src/MeiPcAssistant.Infrastructure/Autostart/AutostartService.cs`, `src/MeiPcAssistant.Elevated/Program.cs`
+- `tests/MeiPcAssistant.Core.Tests/StartupApprovalTests.cs`, `AutostartServiceTests.cs` (новые)

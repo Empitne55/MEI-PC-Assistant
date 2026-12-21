@@ -6,6 +6,9 @@ public sealed class AppSettings
     /// <summary>Код языка интерфейса: "ru" или "en". Пустая строка — язык ещё не выбирался.</summary>
     public string Language { get; set; } = "";
 
+    /// <summary>Оформление интерфейса: "dark" или "light".</summary>
+    public string Theme { get; set; } = "dark";
+
     /// <summary>Автоматическая фоновая проверка обновлений драйверов включена.</summary>
     public bool AutoMonitoringEnabled { get; set; }
 

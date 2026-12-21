@@ -11,4 +11,16 @@ public sealed class AutostartEntry
     public bool IsPerUser { get; init; }
     public string? Publisher { get; init; }
     public string? Description { get; init; }
+
+    /// <summary>Корень реестра, в котором хранится запись StartupApproved (HKCU или HKLM).</summary>
+    public string ApprovalHive { get; init; } = "";
+
+    /// <summary>Путь к ключу StartupApproved, управляющему включением записи.</summary>
+    public string ApprovalPath { get; init; } = "";
+
+    /// <summary>Имя значения в ключе StartupApproved.</summary>
+    public string ApprovalValueName { get; init; } = "";
+
+    /// <summary>Для изменения требуется повышение прав (запись HKLM/общей папки автозагрузки).</summary>
+    public bool RequiresElevation { get; init; }
 }

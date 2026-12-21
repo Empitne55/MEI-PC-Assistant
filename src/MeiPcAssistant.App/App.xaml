@@ -16,6 +16,8 @@
             <loc:SeverityTextConverter x:Key="SeverityText"/>
             <loc:SensorTypeTextConverter x:Key="SensorTypeText"/>
             <loc:AutostartSourceTextConverter x:Key="AutostartSourceText"/>
+            <loc:AutostartToggleTextConverter x:Key="AutoToggleText"/>
+            <loc:AutostartStateTextConverter x:Key="AutoStateText"/>
             <loc:LocalizedFormatConverter x:Key="LocalizedFormat"/>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
 

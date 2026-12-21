@@ -1590,7 +1590,7 @@ Actual result:</value>
     <value>Privacy</value>
   </data>
   <data name="Community_PrivacyText" xml:space="preserve">
-    <value>The app does not send logs or telemetry automatically. Templates are copied locally; you decide what to share.</value>
+    <value>The app does not send logs or telemetry automatically. You decide what to share with the community.</value>
   </data>
   <data name="Community_TemplateCopied" xml:space="preserve">
     <value>Template copied to clipboard and Telegram opened.</value>
@@ -1654,5 +1654,50 @@ Actual result:</value>
   </data>
   <data name="Backup_ChangeNotFound" xml:space="preserve">
     <value>Change record {0} was not found.</value>
+  </data>
+  <data name="Nav_Section" xml:space="preserve">
+    <value>NAVIGATION</value>
+  </data>
+  <data name="Settings_Section_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_ThemeLabel" xml:space="preserve">
+    <value>Interface theme</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Auto_Action_Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Auto_Action_Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="Auto_State_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Auto_State_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Auto_Status_Enabled" xml:space="preserve">
+    <value>Autostart enabled: {0}</value>
+  </data>
+  <data name="Auto_Status_Disabled" xml:space="preserve">
+    <value>Autostart disabled: {0}</value>
+  </data>
+  <data name="Auto_Status_VerifyFailed" xml:space="preserve">
+    <value>Could not verify the new state of startup entry {0}.</value>
+  </data>
+  <data name="Auto_Status_AdminRequired" xml:space="preserve">
+    <value>Administrator rights are required to change this startup entry. The operation was cancelled or denied.</value>
+  </data>
+  <data name="Auto_Status_Unsupported" xml:space="preserve">
+    <value>This startup entry cannot be managed by MEI PC Assistant.</value>
+  </data>
+  <data name="Auto_Status_ToggleError" xml:space="preserve">
+    <value>Could not change startup entry {0}: {1}</value>
   </data>
 </root>

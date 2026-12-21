@@ -1590,7 +1590,7 @@ Windows: {1}
     <value>Приватность</value>
   </data>
   <data name="Community_PrivacyText" xml:space="preserve">
-    <value>Приложение не отправляет логи и телеметрию автоматически. Шаблоны копируются локально; вы сами решаете, чем поделиться.</value>
+    <value>Приложение не отправляет логи и телеметрию автоматически. Вы сами решаете, чем поделиться в сообществе.</value>
   </data>
   <data name="Community_TemplateCopied" xml:space="preserve">
     <value>Шаблон скопирован в буфер обмена, Telegram открыт.</value>
@@ -1654,5 +1654,50 @@ Windows: {1}
   </data>
   <data name="Backup_ChangeNotFound" xml:space="preserve">
     <value>Запись об изменении {0} не найдена.</value>
+  </data>
+  <data name="Nav_Section" xml:space="preserve">
+    <value>НАВИГАЦИЯ</value>
+  </data>
+  <data name="Settings_Section_Appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Settings_ThemeLabel" xml:space="preserve">
+    <value>Тема интерфейса</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Auto_Action_Enable" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="Auto_Action_Disable" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+  <data name="Auto_State_Enabled" xml:space="preserve">
+    <value>Включена</value>
+  </data>
+  <data name="Auto_State_Disabled" xml:space="preserve">
+    <value>Выключена</value>
+  </data>
+  <data name="Auto_Status_Enabled" xml:space="preserve">
+    <value>Автозагрузка включена: {0}</value>
+  </data>
+  <data name="Auto_Status_Disabled" xml:space="preserve">
+    <value>Автозагрузка выключена: {0}</value>
+  </data>
+  <data name="Auto_Status_VerifyFailed" xml:space="preserve">
+    <value>Не удалось подтвердить новое состояние записи автозагрузки {0}.</value>
+  </data>
+  <data name="Auto_Status_AdminRequired" xml:space="preserve">
+    <value>Для изменения этой записи автозагрузки требуются права администратора. Операция отменена или отклонена.</value>
+  </data>
+  <data name="Auto_Status_Unsupported" xml:space="preserve">
+    <value>Эта запись автозагрузки не может управляться MEI PC Assistant.</value>
+  </data>
+  <data name="Auto_Status_ToggleError" xml:space="preserve">
+    <value>Не удалось изменить запись автозагрузки {0}: {1}</value>
   </data>
 </root>

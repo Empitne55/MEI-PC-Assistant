@@ -13,21 +13,22 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | Module | Status |
 |---|---|
 | RU/EN localization, live language switch | implemented (stage 1) |
+| Appearance: dark and light themes, switch in Settings | implemented (UI follow-up) |
 | PC diagnostics (hardware + Windows) | implemented (MVP) |
 | CPU/GPU/RAM monitoring | implemented (MVP) |
-| Autostart inventory (read-only analysis) | implemented (MVP) |
+| Autostart inventory and enable/disable | implemented (UI follow-up; toggled through StartupApproved) |
 | Windows optimization (17 tweaks, groups, Win11 applicability, confirmations) | implemented (stage 5) |
 | Backup and rollback | implemented (MVP) |
 | PC state report | implemented (MVP) |
 | Device and driver inventory | implemented (stage 2) |
 | Driver update check | implemented (stage 3: Windows Update search and official links only; no automatic driver installation) |
 | Inno Setup installer with RU/EN language selection | implemented (stages 8–10 and UI follow-up; RU/EN silent install and uninstall verified; uninstall cleanup, language sync and Low integrity label fixed; icons and desktop shortcut enabled by default added) |
-| Background scanning, scheduler, notifications, tray | implemented (stage 6; native Windows toast is not connected yet; limitations are documented) |
+| Background scanning, scheduler, notifications, tray | implemented (stage 6; settings moved into Settings; native Windows toast is not connected yet; limitations are documented) |
 | Software catalog (stage 4: 18 apps, WinGet and official links) | implemented |
 | App updates via GitHub Releases (check, SHA-256, Authenticode, confirmed install) | implemented (stage 7) |
-| Community (Telegram templates) and developer support (DonateX) | implemented (stage 7) |
+| Community (single "Open community" button) and developer support (DonateX) | implemented (stage 7 and UI follow-up) |
 | GitHub CI | workflow files updated locally (stage 9: input validation, exact artifacts, split permissions; Actions not executed yet) |
-| Final QA stabilization | completed (stage 10: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; 84 passed / 0 failed / 0 skipped; additionally fixed dark list/input readability, added icons and shortcuts — see `docs/14-qa-report.md`) |
+| Final QA stabilization and UI follow-up | completed (stage 10: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; added themes, autostart management, moved background settings into Settings and unified the richer style; **90 passed / 0 failed / 0 skipped** — see `docs/14-qa-report.md`) |
 
 GPU overclocking/undervolting is out of scope for v1. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
 
