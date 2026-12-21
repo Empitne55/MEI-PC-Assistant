@@ -19,90 +19,114 @@ public class RegistryTweakServiceTests
     private static readonly ILogger Log = new LoggerConfiguration().CreateLogger();
 
     [Fact]
-    public void Apply_records_backup_and_writes_value()
+    public async Task Apply_records_backup_and_writes_value()
     {
-        if (RegistryWriteError() is { } err) { Skip("HKCU недоступен для записи: " + err); return; }
-        CleanKey();
-        var backup = new FakeBackupService();
-        var svc = NewService(backup, 1);
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            var backup = new FakeBackupService();
+            var svc = NewService(backup, 1);
 
-        var r = svc.ApplyAsync("value").GetAwaiter().GetResult();
+            var r = await svc.ApplyAsync("value");
 
-        Assert.True(r.Success);
-        Assert.Equal(1, backup.Count);
-        Assert.Equal("tweak:value", backup.LastRecord!.ChangeKey);
-        Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
-        CleanKey();
+            Assert.True(r.Success);
+            Assert.Equal(1, backup.Count);
+            Assert.Equal("tweak:value", backup.LastRecord!.ChangeKey);
+            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+        }
+        finally
+        {
+            CleanKey();
+        }
     }
 
     [Fact]
-    public void Apply_backup_failure_prevents_write()
+    public async Task Apply_backup_failure_prevents_write()
     {
-        if (RegistryWriteError() is { } err) { Skip("HKCU недоступен для записи: " + err); return; }
-        CleanKey();
-        var backup = new FakeBackupService { FailRecord = true };
-        var svc = NewService(backup, 1);
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            var backup = new FakeBackupService { FailRecord = true };
+            var svc = NewService(backup, 1);
 
-        var r = svc.ApplyAsync("value").GetAwaiter().GetResult();
+            var r = await svc.ApplyAsync("value");
 
-        Assert.False(r.Success);
-        Assert.Contains("Не удалось сохранить резервную копию", r.Message ?? "");
-        Assert.Equal(0, backup.Count);
-        Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
-        CleanKey();
+            Assert.False(r.Success);
+            Assert.Contains("Не удалось сохранить резервную копию", r.Message ?? "");
+            Assert.Equal(0, backup.Count);
+            Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
+        }
+        finally
+        {
+            CleanKey();
+        }
     }
 
     [Fact]
-    public void Revert_restores_original_value()
+    public async Task Revert_restores_original_value()
     {
-        if (RegistryWriteError() is { } err) { Skip("HKCU недоступен для записи: " + err); return; }
-        CleanKey();
-        using (var k = Registry.CurrentUser.CreateSubKey(TestPath, true))
-            k.SetValue("value", 5, RegistryValueKind.DWord);
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            using (var k = Registry.CurrentUser.CreateSubKey(TestPath, true))
+                k.SetValue("value", 5, RegistryValueKind.DWord);
 
-        var backup = new FakeBackupService();
-        var svc = NewService(backup, 1);
+            var backup = new FakeBackupService();
+            var svc = NewService(backup, 1);
 
-        Assert.True(svc.ApplyAsync("value").GetAwaiter().GetResult().Success);
-        Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.True((await svc.ApplyAsync("value")).Success);
+            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
 
-        var r = svc.RevertAsync("value").GetAwaiter().GetResult();
-        Assert.True(r.Success);
-        Assert.Equal(5, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
-        CleanKey();
+            var r = await svc.RevertAsync("value");
+            Assert.True(r.Success);
+            Assert.Equal(5, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+        }
+        finally
+        {
+            CleanKey();
+        }
     }
 
     [Fact]
-    public void Revert_deletes_value_when_it_did_not_exist()
+    public async Task Revert_deletes_value_when_it_did_not_exist()
     {
-        if (RegistryWriteError() is { } err) { Skip("HKCU недоступен для записи: " + err); return; }
-        CleanKey();
-        var backup = new FakeBackupService();
-        var svc = NewService(backup, 1);
+        if (RegistryWriteError() is { } err) throw new TestSkippedException("HKCU недоступен для записи: " + err);
+        try
+        {
+            CleanKey();
+            var backup = new FakeBackupService();
+            var svc = NewService(backup, 1);
 
-        Assert.True(svc.ApplyAsync("value").GetAwaiter().GetResult().Success);
-        Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
+            Assert.True((await svc.ApplyAsync("value")).Success);
+            Assert.Equal(1, (int)Registry.GetValue("HKCU\\" + TestPath, "value", null)!);
 
-        var r = svc.RevertAsync("value").GetAwaiter().GetResult();
-        Assert.True(r.Success);
-        Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
-        CleanKey();
+            var r = await svc.RevertAsync("value");
+            Assert.True(r.Success);
+            Assert.Null(Registry.GetValue("HKCU\\" + TestPath, "value", null));
+        }
+        finally
+        {
+            CleanKey();
+        }
     }
 
     [Fact]
-    public void Revert_without_backup_fails()
+    public async Task Revert_without_backup_fails()
     {
         var svc = NewService(new FakeBackupService(), 1);
-        var r = svc.RevertAsync("value").GetAwaiter().GetResult();
+        var r = await svc.RevertAsync("value");
         Assert.False(r.Success);
         Assert.Contains("Нет сохранённой резервной копии", r.Message ?? "");
     }
 
     [Fact]
-    public void Apply_unknown_id_fails()
+    public async Task Apply_unknown_id_fails()
     {
         var svc = NewService(new FakeBackupService(), 1);
-        var r = svc.ApplyAsync("nope").GetAwaiter().GetResult();
+        var r = await svc.ApplyAsync("nope");
         Assert.False(r.Success);
         Assert.Contains("не найдена", r.Message ?? "");
     }
@@ -142,8 +166,6 @@ public class RegistryTweakServiceTests
         try { Registry.CurrentUser.DeleteSubKeyTree(TestPath, false); }
         catch { /* ключа нет */ }
     }
-
-    private static void Skip(string message) => Console.WriteLine("SKIP: " + message);
 
     private sealed class FakeElevation : IElevationService
     {

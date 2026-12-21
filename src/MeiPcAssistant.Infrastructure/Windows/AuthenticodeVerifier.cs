@@ -89,16 +89,10 @@ public static class AuthenticodeVerifier
 
             if (result == 0)
             {
-                string? subject = null;
-                try
-                {
-                    subject = X509Certificate.CreateFromSignedFile(filePath).Subject;
-                }
-                catch
-                {
-                    // Подпись проверена, но извлечь subject не удалось — это не повод блокировать установку.
-                }
-                return (UpdateSignatureStatus.Valid, subject);
+                // Субъект подписи не извлекается: X509Certificate.CreateFromSignedFile
+                // устарел (SYSLIB0057), а WinVerifyTrust уже подтвердил валидность
+                // подписи. Для UI и решения об установке достаточно статуса.
+                return (UpdateSignatureStatus.Valid, null);
             }
 
             if (result is TrustENosignature or TrustESubjectFormUnknown or TrustEProviderUnknown)

@@ -51,23 +51,23 @@ public class OptimizationCatalogTests
     }
 
     [Fact]
-    public void Windows11_only_tweak_is_not_applicable_on_windows10()
+    public async Task Windows11_only_tweak_is_not_applicable_on_windows10()
     {
         var backup = new FakeBackupService();
         var svc = NewService(backup, 19045);
 
-        var state = Assert.Single(svc.GetStatesAsync().GetAwaiter().GetResult());
+        var state = Assert.Single(await svc.GetStatesAsync());
         Assert.False(state.IsApplicable);
         Assert.True(state.IsNotApplicable);
 
-        var apply = svc.ApplyAsync("win11").GetAwaiter().GetResult();
+        var apply = await svc.ApplyAsync("win11");
         Assert.False(apply.Success);
         Assert.Equal(
             LocalizationManager.Instance.Get("Opt_NotApplicableOnThisWindows"),
             apply.Message);
         Assert.Equal(0, backup.Records);
 
-        var group = svc.ApplyGroupAsync(new[] { "win11" }).GetAwaiter().GetResult();
+        var group = await svc.ApplyGroupAsync(new[] { "win11" });
         Assert.True(group.Success);
         Assert.Equal(
             LocalizationManager.Instance.Format("Tweak_GroupAppliedWithSkippedTotal", 0, 1, 1),
@@ -76,10 +76,10 @@ public class OptimizationCatalogTests
     }
 
     [Fact]
-    public void Windows11_only_tweak_is_applicable_on_windows11()
+    public async Task Windows11_only_tweak_is_applicable_on_windows11()
     {
         var svc = NewService(new FakeBackupService(), 22631);
-        var state = Assert.Single(svc.GetStatesAsync().GetAwaiter().GetResult());
+        var state = Assert.Single(await svc.GetStatesAsync());
         Assert.True(state.IsApplicable);
         Assert.False(state.IsNotApplicable);
     }

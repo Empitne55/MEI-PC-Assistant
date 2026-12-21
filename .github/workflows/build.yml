@@ -43,9 +43,24 @@ jobs:
         shell: pwsh
         run: ./installer/build.ps1 -Configuration Release
 
+      - name: Locate installer
+        id: locate
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content 'Directory.Build.props' -Raw
+          $version = ($props.Project.PropertyGroup | Select-Object -First 1).Version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid app version: $version" }
+          $installer = Join-Path 'artifacts/installer' "MEI-PC-Assistant-Setup-$version.exe"
+          if (-not (Test-Path -LiteralPath $installer)) { throw "Installer not found: $installer" }
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
+          "$hash  $(Split-Path -Leaf $installer)" | Set-Content 'artifacts/installer/SHA256SUMS.txt' -Encoding ascii
+          "path=$installer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: MEI-PC-Assistant-Setup
-          path: artifacts/installer/*.exe
+          path: |
+            ${{ steps.locate.outputs.path }}
+            artifacts/installer/SHA256SUMS.txt
           if-no-files-found: error

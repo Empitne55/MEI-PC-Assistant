@@ -162,11 +162,41 @@ public partial class App : Application
 
         var normalized = LocalizationManager.NormalizeLanguageCode(language);
         LocalizationManager.Instance.Initialize(normalized);
+        SyncInstallerLanguage(normalized);
 
         if (!string.Equals(settings.Language, normalized, StringComparison.OrdinalIgnoreCase))
         {
             settings.Language = normalized;
             settingsService.Save(settings);
+        }
+    }
+
+    private const string InnoUninstallKey =
+        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{E3C0A6D9-7B28-4F13-9E53-9C4A1B2D6E70}_is1";
+
+    /// <summary>
+    /// Синхронизирует язык приложения с установщиком, чтобы при обновлении
+    /// диалог выбора языка установщика по умолчанию совпадал с выбором пользователя.
+    /// </summary>
+    public static void SyncInstallerLanguage(string languageCode)
+    {
+        try
+        {
+            var code = LocalizationManager.NormalizeLanguageCode(languageCode);
+            using (var key = Registry.CurrentUser.CreateSubKey(@"Software\MeiPcAssistant"))
+            {
+                key?.SetValue("InstallerLanguage", code, RegistryValueKind.String);
+            }
+
+            using var uninstall = Registry.CurrentUser.OpenSubKey(InnoUninstallKey, writable: true);
+            uninstall?.SetValue(
+                "Inno Setup: Language",
+                code == LocalizationManager.Russian ? "russian" : "english",
+                RegistryValueKind.String);
+        }
+        catch
+        {
+            // Реестр недоступен (например, в ограниченной среде) — не блокируем запуск.
         }
     }
 

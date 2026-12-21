@@ -11,6 +11,9 @@ if (-not $Version) {
     $Version = (($buildProps.Project.PropertyGroup | Select-Object -First 1).Version)
 }
 if (-not $Version) { throw 'Could not determine AppVersion from Directory.Build.props' }
+if ($Version -notmatch '^\d+\.\d+\.\d+$') {
+    throw "Invalid app version '$Version'. Expected format: major.minor.patch"
+}
 
 $dotnet = $null
 $dotnetCandidates = @()
@@ -42,6 +45,11 @@ if (Test-Path $publishDir) {
     Remove-Item -LiteralPath $publishDir -Recurse -Force
 }
 New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
+$installerDir = Join-Path $repo 'artifacts\installer'
+if (Test-Path $installerDir) {
+    Remove-Item -LiteralPath $installerDir -Recurse -Force
+}
+New-Item -ItemType Directory -Force -Path $installerDir | Out-Null
 
 & $dotnet publish (Join-Path $repo 'src\MeiPcAssistant.App\MeiPcAssistant.App.csproj') `
     -c $Configuration -r win-x64 --self-contained true -o $publishDir --nologo
@@ -50,4 +58,8 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $iscc "/DAppVersion=$Version" (Join-Path $PSScriptRoot 'MeiPcAssistant.iss')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Output "Installer built in $(Join-Path $repo 'artifacts\installer')"
+$expectedInstaller = Join-Path $installerDir "MEI-PC-Assistant-Setup-$Version.exe"
+if (-not (Test-Path -LiteralPath $expectedInstaller)) {
+    throw "Installer was not created: $expectedInstaller"
+}
+Write-Output "Installer built: $expectedInstaller"

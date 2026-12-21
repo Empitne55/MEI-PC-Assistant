@@ -11,19 +11,19 @@ public class BackupServiceTests
     public BackupServiceTests() => LocalizationManager.Instance.SetLanguage(LocalizationManager.Russian);
 
     [Fact]
-    public void RecordAsync_db_failure_returns_fail_not_throw()
+    public async Task RecordAsync_db_failure_returns_fail_not_throw()
     {
         var svc = new BackupService(new ThrowingDb());
-        var r = svc.RecordAsync(new AppliedChange { ChangeKey = "tweak:x" }).GetAwaiter().GetResult();
+        var r = await svc.RecordAsync(new AppliedChange { ChangeKey = "tweak:x" });
         Assert.False(r.Success);
         Assert.Contains("Не удалось сохранить резервную копию", r.Message ?? "");
     }
 
     [Fact]
-    public void MarkRevertedAsync_db_failure_returns_fail_not_throw()
+    public async Task MarkRevertedAsync_db_failure_returns_fail_not_throw()
     {
         var svc = new BackupService(new ThrowingDb());
-        var r = svc.MarkRevertedAsync(1).GetAwaiter().GetResult();
+        var r = await svc.MarkRevertedAsync(1);
         Assert.False(r.Success);
         Assert.Contains("Не удалось записать откат", r.Message ?? "");
     }

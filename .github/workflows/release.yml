@@ -18,11 +18,13 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: windows-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,30 +52,63 @@ jobs:
 
       - name: Build installer
         shell: pwsh
-        run: ./installer/build.ps1 -Configuration Release -Version "${{ inputs.version }}"
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if ($env:INPUT_VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version format: $env:INPUT_VERSION" }
+          if ($env:INPUT_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw "Invalid tag format: $env:INPUT_TAG" }
+          if ($env:INPUT_TAG -ne "v$($env:INPUT_VERSION)") { throw "Tag must match v$($env:INPUT_VERSION)" }
+          ./installer/build.ps1 -Configuration Release -Version $env:INPUT_VERSION
 
       - name: Compute SHA-256
+        id: locate
         shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          $installer = Get-ChildItem 'artifacts/installer/*.exe' | Select-Object -First 1
-          if (-not $installer) { throw 'Installer artifact not found' }
-          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash
-          "$hash  $($installer.Name)" | Set-Content 'artifacts/installer/SHA256SUMS.txt' -Encoding ascii
+          $installer = Join-Path 'artifacts/installer' "MEI-PC-Assistant-Setup-$($env:INPUT_VERSION).exe"
+          if (-not (Test-Path -LiteralPath $installer)) { throw "Installer artifact not found: $installer" }
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
+          "$hash  $(Split-Path -Leaf $installer)" | Set-Content 'artifacts/installer/SHA256SUMS.txt' -Encoding ascii
+          "path=$installer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MEI-PC-Assistant-Setup
+          name: mei-pc-assistant-installer
           path: |
-            artifacts/installer/*.exe
+            ${{ steps.locate.outputs.path }}
             artifacts/installer/SHA256SUMS.txt
           if-no-files-found: error
 
+  release:
+    needs: build
+    if: ${{ inputs.create_release == true }}
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mei-pc-assistant-installer
+          path: artifacts/installer
+
       - name: Create GitHub Release
-        if: ${{ inputs.create_release == true }}
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          $tag = "${{ inputs.tag }}"
-          gh release create $tag artifacts/installer/*.exe artifacts/installer/SHA256SUMS.txt --title "MEI PC Assistant ${{ inputs.version }}" --notes-file CHANGELOG.md
+          if ($env:INPUT_VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version format: $env:INPUT_VERSION" }
+          if ($env:INPUT_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw "Invalid tag format: $env:INPUT_TAG" }
+          if ($env:INPUT_TAG -ne "v$($env:INPUT_VERSION)") { throw "Tag must match v$($env:INPUT_VERSION)" }
+          $installer = Join-Path 'artifacts/installer' "MEI-PC-Assistant-Setup-$($env:INPUT_VERSION).exe"
+          if (-not (Test-Path -LiteralPath $installer)) { throw "Installer not found: $installer" }
+          if (-not (Test-Path -LiteralPath 'artifacts/installer/SHA256SUMS.txt')) { throw 'SHA256SUMS.txt not found' }
+          gh release create $env:INPUT_TAG $installer 'artifacts/installer/SHA256SUMS.txt' --title "MEI PC Assistant $($env:INPUT_VERSION)" --notes-file CHANGELOG.md

@@ -162,23 +162,23 @@ public class BackgroundCheckServiceTests
     }
 
     [Fact]
-    public void Disabled_or_paused_monitoring_is_skipped_without_checking()
+    public async Task Disabled_or_paused_monitoring_is_skipped_without_checking()
     {
         var (service, settings, updates) = Create(new AppSettings { AutoMonitoringEnabled = false });
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
         Assert.False(result.Executed);
         Assert.Equal("disabled", result.SkipReason);
         Assert.Equal(0, updates.Calls);
 
         settings.Settings = new AppSettings { AutoMonitoringEnabled = true, PauseMonitoring = true };
-        result = service.RunAsync().GetAwaiter().GetResult();
+        result = await service.RunAsync();
         Assert.False(result.Executed);
         Assert.Equal("paused", result.SkipReason);
         Assert.Equal(0, updates.Calls);
     }
 
     [Fact]
-    public void Successful_check_filters_ignored_and_already_notified_updates()
+    public async Task Successful_check_filters_ignored_and_already_notified_updates()
     {
         var settings = new AppSettings
         {
@@ -192,7 +192,7 @@ public class BackgroundCheckServiceTests
         updates.Result.Updates.Add(Update("id2", "Update 2"));
         updates.Result.Updates.Add(Update("id3", "Update 3"));
 
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
 
         Assert.True(result.Executed);
         Assert.True(result.Succeeded);
@@ -205,13 +205,13 @@ public class BackgroundCheckServiceTests
     }
 
     [Fact]
-    public void Failed_check_records_error_and_returns_failure()
+    public async Task Failed_check_records_error_and_returns_failure()
     {
         var (service, settingsService, updates) = Create();
         updates.Result.Succeeded = false;
         updates.Result.Error = "Windows Update unavailable";
 
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
 
         Assert.True(result.Executed);
         Assert.False(result.Succeeded);
@@ -222,13 +222,13 @@ public class BackgroundCheckServiceTests
     }
 
     [Fact]
-    public void Mark_notified_then_next_run_returns_no_new_updates()
+    public async Task Mark_notified_then_next_run_returns_no_new_updates()
     {
         var (service, _, updates) = Create();
         updates.Result.Updates.Add(Update("id1"));
 
         service.MarkNotified(new[] { "id1" });
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
 
         Assert.Equal(1, result.UpdateCount);
         Assert.Empty(result.NewUpdates);
@@ -236,7 +236,7 @@ public class BackgroundCheckServiceTests
     }
 
     [Fact]
-    public void Ignore_removes_id_from_notified_and_hides_future_updates()
+    public async Task Ignore_removes_id_from_notified_and_hides_future_updates()
     {
         var (service, settings, updates) = Create();
         updates.Result.Updates.Add(Update("id1"));
@@ -246,12 +246,12 @@ public class BackgroundCheckServiceTests
 
         Assert.Contains("id1", settings.Settings.IgnoredUpdateIds);
         Assert.DoesNotContain("id1", settings.Settings.NotifiedUpdateIds);
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
         Assert.Empty(result.NewUpdates);
     }
 
     [Fact]
-    public void Snooze_suppresses_notifications_until_deadline_and_clears_notified_flag()
+    public async Task Snooze_suppresses_notifications_until_deadline_and_clears_notified_flag()
     {
         var now = DateTimeOffset.FromUnixTimeSeconds(2_000_000);
         var (service, settings, updates) = Create(now: () => now);
@@ -262,22 +262,22 @@ public class BackgroundCheckServiceTests
         Assert.DoesNotContain("id1", settings.Settings.NotifiedUpdateIds);
         Assert.Equal(now.AddHours(1).ToUnixTimeSeconds(), settings.Settings.SnoozeUntilUnix);
 
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
         Assert.Empty(result.NewUpdates);
 
         now = now.AddHours(2);
-        result = service.RunAsync().GetAwaiter().GetResult();
+        result = await service.RunAsync();
         Assert.Single(result.NewUpdates);
     }
 
     [Fact]
-    public void Update_id_falls_back_to_title_when_update_id_is_empty()
+    public async Task Update_id_falls_back_to_title_when_update_id_is_empty()
     {
         var (service, _, updates) = Create();
         updates.Result.Updates.Add(Update("", "Driver title"));
         service.MarkNotified(new[] { "Driver title" });
 
-        var result = service.RunAsync().GetAwaiter().GetResult();
+        var result = await service.RunAsync();
         Assert.Empty(result.NewUpdates);
     }
 }

@@ -21,12 +21,12 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | PC state report | implemented (MVP) |
 | Device and driver inventory | implemented (stage 2) |
 | Driver update check | implemented (stage 3: Windows Update search and official links only; no automatic driver installation) |
-| Inno Setup installer with RU/EN language selection | implemented (stage 8; compiled locally, end-to-end install/uninstall not verified yet) |
+| Inno Setup installer with RU/EN language selection | implemented (stages 8–9; uninstall cleanup and language sync added; install/uninstall not verified in sandbox, needs Windows 11 verification) |
 | Background scanning, scheduler, notifications, tray | implemented (stage 6; native Windows toast is not connected yet; limitations are documented) |
 | Software catalog (stage 4: 18 apps, WinGet and official links) | implemented |
 | App updates via GitHub Releases (check, SHA-256, Authenticode, confirmed install) | implemented (stage 7) |
 | Community (Telegram templates) and developer support (DonateX) | implemented (stage 7) |
-| GitHub CI | workflow files added (stage 8; Actions not executed yet) |
+| GitHub CI | workflow files updated locally (stage 9: input validation, exact artifacts, split permissions; Actions not executed yet) |
 
 GPU overclocking/undervolting is out of scope for v1. Windows 10 is supported at the compatible API level; full physical testing on Windows 10 has not been performed yet.
 
@@ -92,5 +92,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
 - [Background monitoring, scheduler, notifications, tray (stage 6)](docs/10-background-monitoring.md)
 - [App update and integrations (stage 7)](docs/11-app-update-and-integrations.md)
 - [Installer and GitHub CI (stage 8)](docs/12-installer-and-ci.md)
+- [Stabilization before v1 (stage 9)](docs/13-stage9-stabilization.md)
 - [Official links](docs/links.md)
 - [Third-party components and licenses](THIRD-PARTY-NOTICES.md)

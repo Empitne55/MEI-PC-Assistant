@@ -43,6 +43,7 @@ public sealed class SettingsViewModel : ViewModelBase
             LocalizationManager.Instance.SetLanguage(value.Code);
             _settings.Language = value.Code;
             _settingsService.Save(_settings);
+            App.SyncInstallerLanguage(value.Code);
         }
     }
 
