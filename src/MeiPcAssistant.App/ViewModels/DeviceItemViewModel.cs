@@ -7,7 +7,7 @@ namespace MeiPcAssistant.App.ViewModels;
 /// <summary>Отображаемая строка списка устройств (локализуется при смене языка пересозданием).</summary>
 public sealed class DeviceItemViewModel
 {
-    public DeviceItemViewModel(DeviceInfo device, DriverUpdateScanResult? updateScan = null)
+    public DeviceItemViewModel(DeviceInfo device, DriverCandidate? matchedCandidate = null, bool searchCompleted = false)
     {
         Device = device;
         var L = LocalizationManager.Instance;
@@ -16,10 +16,8 @@ public sealed class DeviceItemViewModel
         Manufacturer = device.Manufacturer;
         IsProblem = device.ProblemCode != 0;
         IsMissingDriver = DriverMatcher.IsMissingDriver(device);
-        MatchedUpdate = IsMissingDriver
-            ? DriverMatcher.FindBestUpdate(device, updateScan?.Updates)
-            : null;
-        CanInstallDriver = MatchedUpdate is not null && !string.IsNullOrWhiteSpace(MatchedUpdate.UpdateId);
+        MatchedCandidate = IsMissingDriver ? matchedCandidate : null;
+        CanInstallDriver = MatchedCandidate is not null && MatchedCandidate.IsInstallable;
 
         var parts = new[] { device.DriverVersion, device.DriverDate, device.DriverProvider }
             .Where(s => !string.IsNullOrWhiteSpace(s))
@@ -44,29 +42,14 @@ public sealed class DeviceItemViewModel
         InstallHint = "";
         if (IsMissingDriver)
         {
-            if (MatchedUpdate is not null)
+            if (MatchedCandidate is not null)
             {
-                InstallHint = L.Format("Drivers_InstallAvailableFormat", MatchedUpdate.Title);
+                InstallHint = L.Format("Drivers_InstallAvailableFormat", MatchedCandidate.Title);
             }
-            else if (updateScan is null)
-            {
+            else if (!searchCompleted)
                 InstallHint = L.Get("Drivers_InstallChecking");
-            }
-            else if (!updateScan.Succeeded)
-            {
-                var error = string.IsNullOrWhiteSpace(updateScan.Error)
-                    ? L.Get("Drivers_UnknownValue")
-                    : updateScan.Error;
-                InstallHint = L.Format("Drivers_InstallCheckFailedFormat", error);
-            }
-            else if (updateScan.Updates.Count == 0)
-            {
-                InstallHint = L.Get("Drivers_InstallNotFound");
-            }
             else
-            {
-                InstallHint = L.Get("Drivers_InstallNoMatch");
-            }
+                InstallHint = L.Get("Drivers_InstallNotFound");
         }
 
         var source = OfficialDriverSources.Resolve(device);
@@ -83,7 +66,7 @@ public sealed class DeviceItemViewModel
     public string HardwareIdText { get; }
     public bool IsProblem { get; }
     public bool IsMissingDriver { get; }
-    public DriverUpdateInfo? MatchedUpdate { get; }
+    public DriverCandidate? MatchedCandidate { get; }
     public bool CanInstallDriver { get; }
     public string InstallHint { get; }
     public string SourceName { get; }

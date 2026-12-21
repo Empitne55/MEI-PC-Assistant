@@ -14,4 +14,7 @@
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
     <PackageReference Include="System.Management" Version="11.0.1" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MeiPcAssistant.Core.Tests" />
+  </ItemGroup>
 </Project>

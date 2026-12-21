@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.IO.Compression;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Win32;
@@ -23,6 +25,7 @@ internal static class Program
             Console.Error.WriteLine("Usage: set <root> <path> <valueName> <kind> <serializedValue>");
             Console.Error.WriteLine("       del <root> <path> <valueName>");
             Console.Error.WriteLine("       driverinstall <nonce> <updateId> [updateId...]");
+            Console.Error.WriteLine("       installpackage <nonce> <exe|msi|zip|inf> <path> <hardwareIdsCsv> <expectedPublisher>");
             return 2;
         }
 
@@ -34,6 +37,7 @@ internal static class Program
                 "set" when args.Length == 6 => Set(args[1], args[2], args[3], args[4], args[5]),
                 "del" when args.Length == 4 => Delete(args[1], args[2], args[3]),
                 "driverinstall" when args.Length >= 3 => DriverInstall(args[1], args.Skip(2).ToArray()),
+                "installpackage" when args.Length == 6 => PackageInstall(args[1], args[2], args[3], args[4], args[5]),
                 _ => 2
             };
             Log($"exit: {exit}");
@@ -228,6 +232,348 @@ internal static class Program
             $out | ConvertTo-Json -Depth 4 -Compress
             """.Replace("__UPDATE_IDS__", ids);
     }
+
+    private static int PackageInstall(string nonce, string kind, string filePath, string hardwareIdsCsv, string expectedPublisher)
+    {
+        var outcome = new PackageOutcome();
+        if (!Guid.TryParseExact(nonce, "N", out _))
+        {
+            Console.Error.WriteLine("Некорректный nonce установки пакета.");
+            return 2;
+        }
+        try
+        {
+            var normalizedKind = kind.ToLowerInvariant();
+            if (normalizedKind is not ("exe" or "msi" or "zip" or "inf"))
+            {
+                outcome.Error = "Неподдерживаемый тип пакета драйвера.";
+                return WritePackageOutcome(nonce, outcome);
+            }
+            if (string.IsNullOrWhiteSpace(expectedPublisher))
+            {
+                outcome.Error = "Не указан ожидаемый издатель пакета.";
+                return WritePackageOutcome(nonce, outcome);
+            }
+            var fullPath = Path.GetFullPath(filePath);
+            if (!File.Exists(fullPath))
+            {
+                outcome.Error = "Файл пакета не найден.";
+                return WritePackageOutcome(nonce, outcome);
+            }
+            var marker = Path.DirectorySeparatorChar + "driver-cache" + Path.DirectorySeparatorChar;
+            if (!fullPath.Contains(marker, StringComparison.OrdinalIgnoreCase))
+            {
+                outcome.Error = "Пакет должен находиться в кэше загрузки приложения.";
+                return WritePackageOutcome(nonce, outcome);
+            }
+            var ids = hardwareIdsCsv
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (ids.Count == 0 || ids.Count > 64 || ids.Any(id => !Regex.IsMatch(id, @"^[A-Za-z0-9_&\\\.\-]+$")))
+            {
+                outcome.Error = "Некорректный список идентификаторов оборудования.";
+                return WritePackageOutcome(nonce, outcome);
+            }
+
+            if (normalizedKind == "exe")
+            {
+                VerifyPackagePublisher(fullPath, expectedPublisher);
+                RunInteractiveInstaller(fullPath, Array.Empty<string>(), outcome);
+            }
+            else if (normalizedKind == "msi")
+            {
+                VerifyPackagePublisher(fullPath, expectedPublisher);
+                var psi = new ProcessStartInfo
+                {
+                    FileName = "msiexec.exe",
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                psi.ArgumentList.Add("/i");
+                psi.ArgumentList.Add(fullPath);
+                psi.ArgumentList.Add("/passive");
+                psi.ArgumentList.Add("/norestart");
+                RunInstallerProcess(psi, "MSI-установка", outcome);
+            }
+            else if (normalizedKind == "zip")
+            {
+                InstallZipPackage(fullPath, nonce, ids, expectedPublisher, outcome);
+            }
+            else
+            {
+                VerifyDirectoryCatalogs(Path.GetDirectoryName(fullPath)!, expectedPublisher);
+                if (!File.ReadAllText(fullPath).ContainsAny(ids))
+                {
+                    outcome.Error = "INF-файл не содержит совместимых идентификаторов оборудования.";
+                    return WritePackageOutcome(nonce, outcome);
+                }
+                InstallInf(fullPath, outcome);
+            }
+        }
+        catch (Exception ex)
+        {
+            outcome.Succeeded = false;
+            outcome.Error = ex.Message;
+            Log("installpackage error: " + ex.Message);
+        }
+        return WritePackageOutcome(nonce, outcome);
+    }
+
+    private static void InstallZipPackage(
+        string zipPath,
+        string nonce,
+        List<string> hardwareIds,
+        string expectedPublisher,
+        PackageOutcome outcome)
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "MeiPcAssistant-driver-" + nonce);
+        try
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+            Directory.CreateDirectory(tempDir);
+            long total = 0;
+            const long maxBytes = 2L * 1024 * 1024 * 1024;
+            using (var archive = ZipFile.OpenRead(zipPath))
+            {
+                if (archive.Entries.Count > 5000)
+                    throw new InvalidOperationException("Архив содержит слишком много файлов.");
+                foreach (var entry in archive.Entries)
+                {
+                    if (string.IsNullOrWhiteSpace(entry.FullName) || entry.FullName.EndsWith('/')) continue;
+                    var relative = entry.FullName.Replace('\\', '/');
+                    if (relative.StartsWith('/') || Path.IsPathRooted(relative)
+                        || relative.Split('/').Any(p => p == ".."))
+                        throw new InvalidOperationException("Архив содержит недопустимые пути.");
+                    var dest = Path.GetFullPath(Path.Combine(tempDir, relative));
+                    var root = Path.GetFullPath(tempDir) + Path.DirectorySeparatorChar;
+                    if (!dest.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("Архив содержит недопустимые пути.");
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                    using var input = entry.Open();
+                    using var output = File.Create(dest);
+                    var buffer = new byte[81920];
+                    int read;
+                    while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        total += read;
+                        if (total > maxBytes)
+                            throw new InvalidOperationException("Распакованный пакет превышает 2 ГБ.");
+                        output.Write(buffer, 0, read);
+                    }
+                }
+            }
+
+            var infFiles = Directory.GetFiles(tempDir, "*.inf", SearchOption.AllDirectories);
+            if (infFiles.Length == 0) throw new InvalidOperationException("В архиве нет INF-файлов.");
+            var matchedInf = infFiles.Where(f => File.ReadAllText(f).ContainsAny(hardwareIds)).ToList();
+            if (matchedInf.Count == 0)
+                throw new InvalidOperationException("INF-файлы не содержат совместимых идентификаторов оборудования.");
+            VerifyDirectoryCatalogs(tempDir, expectedPublisher);
+            foreach (var inf in matchedInf)
+            {
+                InstallInf(inf, outcome);
+                if (!outcome.Succeeded) return;
+            }
+            outcome.Succeeded = true;
+        }
+        finally
+        {
+            try { if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true); } catch { }
+        }
+    }
+
+    private static void VerifyDirectoryCatalogs(string directory, string expectedPublisher)
+    {
+        var catalogs = Directory.GetFiles(directory, "*.cat", SearchOption.AllDirectories);
+        if (catalogs.Length == 0)
+            throw new InvalidOperationException("В пакете нет CAT-файлов для проверки подписи.");
+        var anyPublisher = false;
+        foreach (var catalog in catalogs)
+        {
+            var (valid, subject) = GetAuthenticode(catalog);
+            if (!valid)
+                throw new InvalidOperationException("Подпись CAT-файла недействительна: " + Path.GetFileName(catalog));
+            if (PublisherMatches(expectedPublisher, subject, allowWhqlPublisher: true)) anyPublisher = true;
+        }
+        if (!anyPublisher)
+            throw new InvalidOperationException("Подпись пакета не принадлежит ожидаемому издателю.");
+    }
+
+    private static void VerifyPackagePublisher(string filePath, string expectedPublisher)
+    {
+        var (valid, subject) = GetAuthenticode(filePath);
+        if (!valid)
+            throw new InvalidOperationException("Authenticode-подпись файла недействительна.");
+        if (!PublisherMatches(expectedPublisher, subject))
+            throw new InvalidOperationException(
+                "Подпись файла не принадлежит ожидаемому издателю: " + expectedPublisher + ".");
+    }
+
+    private static (bool Valid, string? Subject) GetAuthenticode(string filePath)
+    {
+        var script =
+            "$ErrorActionPreference='Stop'; " +
+            "$s = Get-AuthenticodeSignature -LiteralPath $env:MEI_SIGN_FILE; " +
+            "$subject = if ($s.SignerCertificate) { $s.SignerCertificate.Subject } else { '' }; " +
+            "[pscustomobject]@{ status = [string]$s.Status; subject = $subject } | ConvertTo-Json -Compress";
+        var psi = new ProcessStartInfo
+        {
+            FileName = "powershell.exe",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        psi.ArgumentList.Add("-NoProfile");
+        psi.ArgumentList.Add("-NonInteractive");
+        psi.ArgumentList.Add("-EncodedCommand");
+        psi.ArgumentList.Add(Convert.ToBase64String(Encoding.Unicode.GetBytes(script)));
+        psi.Environment["MEI_SIGN_FILE"] = filePath;
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Не удалось проверить подпись.");
+        var stdoutTask = process.StandardOutput.ReadToEndAsync();
+        var stderrTask = process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(30000))
+        {
+            try { process.Kill(true); } catch { }
+            throw new InvalidOperationException("Проверка подписи не завершилась за 30 секунд.");
+        }
+        var stdout = stdoutTask.GetAwaiter().GetResult();
+        var stderr = stderrTask.GetAwaiter().GetResult();
+        if (process.ExitCode != 0)
+            throw new InvalidOperationException("Ошибка проверки подписи: " + stderr.Trim());
+        using var doc = JsonDocument.Parse(stdout);
+        var valid = doc.RootElement.TryGetProperty("status", out var status)
+                    && string.Equals(status.GetString(), "Valid", StringComparison.OrdinalIgnoreCase);
+        var subject = doc.RootElement.TryGetProperty("subject", out var s) ? s.GetString() : null;
+        return (valid, subject);
+    }
+
+    private static bool PublisherMatches(string? expectedPublisher, string? signerSubject, bool allowWhqlPublisher = false)
+    {
+        if (string.IsNullOrWhiteSpace(expectedPublisher) || string.IsNullOrWhiteSpace(signerSubject)) return false;
+        var signer = signerSubject.ToLowerInvariant();
+        var expected = expectedPublisher.ToLowerInvariant();
+        if (allowWhqlPublisher && signer.Contains("microsoft windows hardware compatibility publisher")) return true;
+        var aliases = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["nvidia"] = new[] { "nvidia" },
+            ["amd"] = new[] { "advanced micro devices", "amd" },
+            ["advanced micro devices"] = new[] { "advanced micro devices", "amd" },
+            ["asus"] = new[] { "asustek", "asus" },
+            ["asustek"] = new[] { "asustek", "asus" },
+            ["realtek"] = new[] { "realtek" },
+            ["intel"] = new[] { "intel" },
+            ["mediatek"] = new[] { "mediatek" },
+            ["microsoft"] = new[] { "microsoft" }
+        };
+        if (aliases.TryGetValue(expected, out var tokens)) return tokens.Any(signer.Contains);
+        return signer.Contains(expected);
+    }
+
+    private static void RunInteractiveInstaller(string filePath, string[] arguments, PackageOutcome outcome)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = filePath,
+            UseShellExecute = false,
+            WorkingDirectory = Path.GetDirectoryName(filePath) ?? Environment.CurrentDirectory
+        };
+        foreach (var argument in arguments) psi.ArgumentList.Add(argument);
+        RunInstallerProcess(psi, "Установщик", outcome);
+    }
+
+    private static void RunInstallerProcess(ProcessStartInfo psi, string title, PackageOutcome outcome)
+    {
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException(title + " не запущен.");
+        if (!process.WaitForExit(30 * 60 * 1000))
+        {
+            try { process.Kill(true); } catch { }
+            throw new InvalidOperationException(title + " не завершился за 30 минут.");
+        }
+        var code = process.ExitCode;
+        if (code is 0 or 3010)
+        {
+            outcome.Succeeded = true;
+            if (code == 3010) outcome.RebootRequired = true;
+            return;
+        }
+        if (code == 1641)
+        {
+            outcome.Succeeded = true;
+            outcome.RebootRequired = true;
+            return;
+        }
+        if (code == 1602)
+            throw new InvalidOperationException("Установка отменена пользователем.");
+        throw new InvalidOperationException(title + " завершился с кодом " + code + ".");
+    }
+
+    private static void InstallInf(string infPath, PackageOutcome outcome)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = "pnputil.exe",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        psi.ArgumentList.Add("/add-driver");
+        psi.ArgumentList.Add(infPath);
+        psi.ArgumentList.Add("/install");
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("pnputil не запущен.");
+        var stdoutTask = process.StandardOutput.ReadToEndAsync();
+        var stderrTask = process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(15 * 60 * 1000))
+        {
+            try { process.Kill(true); } catch { }
+            throw new InvalidOperationException("pnputil не завершился за 15 минут.");
+        }
+        var code = process.ExitCode;
+        var error = (stderrTask.GetAwaiter().GetResult() + " " + stdoutTask.GetAwaiter().GetResult()).Trim();
+        if (code is not (0 or 3010))
+            throw new InvalidOperationException($"pnputil завершился с кодом {code}: {(error.Length > 500 ? error[..500] : error)}");
+        if (code == 3010) outcome.RebootRequired = true;
+        outcome.Succeeded = true;
+        outcome.InstalledTitles.Add(Path.GetFileName(infPath));
+    }
+
+    private static int WritePackageOutcome(string nonce, PackageOutcome outcome)
+    {
+        var json = JsonSerializer.Serialize(new
+        {
+            succeeded = outcome.Succeeded,
+            rebootRequired = outcome.RebootRequired,
+            error = outcome.Error,
+            installedTitles = outcome.InstalledTitles,
+            nonce
+        });
+        try
+        {
+            var dir = Path.GetDirectoryName(DriverInstallProtocol.ResultFilePath);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllText(DriverInstallProtocol.ResultFilePath, json, new UTF8Encoding(false));
+        }
+        catch (Exception ex)
+        {
+            Log("installpackage: cannot write result: " + ex.Message);
+            return 1;
+        }
+        return outcome.Succeeded ? 0 : 1;
+    }
+
+    private sealed class PackageOutcome
+    {
+        public bool Succeeded { get; set; }
+        public bool RebootRequired { get; set; }
+        public string Error { get; set; } = "";
+        public List<string> InstalledTitles { get; } = new();
+    }
+
+    private static bool ContainsAny(this string text, IEnumerable<string> values)
+        => values.Any(value => !string.IsNullOrWhiteSpace(value)
+                               && text.Contains(value, StringComparison.OrdinalIgnoreCase));
 
     private static string? ExtractJsonObject(string text)
     {

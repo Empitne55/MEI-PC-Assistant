@@ -51,5 +51,11 @@ public class BackupServiceTests
 
         public Task<AppliedChange?> GetLatestAppliedChangeAsync(string changeKey, CancellationToken ct = default)
             => Task.FromException<AppliedChange?>(new InvalidOperationException("db down"));
+
+        public Task<long> AddDriverOperationAsync(DriverOperationRecord record, CancellationToken ct = default)
+            => Task.FromException<long>(new InvalidOperationException("db down"));
+
+        public Task<List<DriverOperationRecord>> GetDriverOperationsAsync(int limit = 200, CancellationToken ct = default)
+            => Task.FromException<List<DriverOperationRecord>>(new InvalidOperationException("db down"));
     }
 }

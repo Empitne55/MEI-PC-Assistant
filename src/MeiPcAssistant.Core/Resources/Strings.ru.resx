@@ -844,7 +844,7 @@
     <value>Драйверы</value>
   </data>
   <data name="Drivers_Subtitle" xml:space="preserve">
-    <value>Инвентаризация устройств по данным Plug and Play и установка драйверов через Windows Update с вашим подтверждением.</value>
+    <value>Центр драйверов: инвентаризация устройств и драйверы из официальных источников с проверкой и подтверждением UAC.</value>
   </data>
   <data name="Drivers_DevicesSection" xml:space="preserve">
     <value>Устройства и драйверы</value>
@@ -874,13 +874,13 @@
     <value>Не удалось открыть ссылку: {0}</value>
   </data>
   <data name="Drivers_UpdatesSection" xml:space="preserve">
-    <value>Обновления драйверов (Windows Update)</value>
+    <value>Доступные драйверы</value>
   </data>
   <data name="Drivers_UpdatesHint" xml:space="preserve">
-    <value>Проверка доступных обновлений драйверов в Windows Update. Установка начинается только после вашего подтверждения и запроса UAC; ничего не устанавливается скрытно.</value>
+    <value>Проверяются Windows Update и официальные источники NVIDIA, AMD и ASUS. Установка начинается только после подтверждения и UAC; скрытых установок нет.</value>
   </data>
   <data name="Drivers_CheckUpdates" xml:space="preserve">
-    <value>Проверить обновления</value>
+    <value>Проверить драйверы</value>
   </data>
   <data name="Drivers_OpenWindowsUpdate" xml:space="preserve">
     <value>Открыть Windows Update</value>
@@ -889,7 +889,7 @@
     <value>Проверка обновлений драйверов ещё не выполнялась.</value>
   </data>
   <data name="Drivers_CheckInProgress" xml:space="preserve">
-    <value>Проверка Windows Update...</value>
+    <value>Проверка источников драйверов...</value>
   </data>
   <data name="Drivers_NoUpdatesFound" xml:space="preserve">
     <value>В Windows Update не найдено обновлений драйверов.</value>
@@ -913,13 +913,13 @@
     <value>Как выполняется установка драйверов</value>
   </data>
   <data name="Drivers_InstructionsText" xml:space="preserve">
-    <value>Программа находит устройства без драйвера и подходящие обновления Windows Update. Установка выполняется только после выбора «Да» в окне подтверждения и подтверждения UAC. Используется штатный механизм Windows Update; если обновление не найдено, доступна официальная страница производителя. После установки может потребоваться перезагрузка.</value>
+    <value>Приложение находит устройства без драйвера и проверяет Windows Update, официальные источники NVIDIA, AMD и ASUS. Загрузки проверяются по SHA-256, подписи Authenticode и ожидаемому издателю; совместимость с оборудованием проверяется. Установка запускается только после выбора «Да» и подтверждения UAC в отдельном привилегированном помощнике.После установки может потребоваться перезагрузка.</value>
   </data>
   <data name="Drivers_MissingSection" xml:space="preserve">
     <value>Не установлены драйверы</value>
   </data>
   <data name="Drivers_MissingHint" xml:space="preserve">
-    <value>Windows сообщает, что для следующих устройств не установлен драйвер. Если в Windows Update есть подходящее обновление, его можно установить здесь — потребуется подтверждение.</value>
+    <value>Windows сообщает, что у следующих устройств нет драйвера. Приложение автоматически проверяет официальные источники и показывает совместимые кандидаты ниже. Установка всегда требует подтверждения.</value>
   </data>
   <data name="Drivers_InstallNow" xml:space="preserve">
     <value>Установить драйвер</value>
@@ -928,16 +928,16 @@
     <value>Доступно обновление: {0}</value>
   </data>
   <data name="Drivers_InstallChecking" xml:space="preserve">
-    <value>Проверяем наличие драйвера в Windows Update…</value>
+    <value>Поиск подходящего драйвера...</value>
   </data>
   <data name="Drivers_InstallCheckFailedFormat" xml:space="preserve">
-    <value>Не удалось проверить Windows Update: {0}</value>
+    <value>Не удалось проверить драйверы: {0}</value>
   </data>
   <data name="Drivers_InstallNoMatch" xml:space="preserve">
-    <value>Подходящее обновление не найдено. Установите драйвер из списка ниже или с официальной страницы производителя.</value>
+    <value>Подходящий драйвер не найден. Проверьте список найденных драйверов или официальную страницу производителя.</value>
   </data>
   <data name="Drivers_InstallNotFound" xml:space="preserve">
-    <value>В Windows Update нет подходящего драйвера для этого устройства. Откройте официальную страницу производителя.</value>
+    <value>В проверенных источниках подходящий драйвер не найден. Откройте официальную страницу производителя.</value>
   </data>
   <data name="Drivers_ConfirmInstall" xml:space="preserve">
     <value>Установить драйвер для устройства «{0}»?
@@ -960,7 +960,7 @@
     <value>Установка драйвера</value>
   </data>
   <data name="Drivers_InstallInProgress" xml:space="preserve">
-    <value>Установка драйвера… Подтвердите запрос UAC и дождитесь завершения.</value>
+    <value>Установка драйвера... Подтвердите запрос UAC и дождитесь завершения.</value>
   </data>
   <data name="Drivers_InstallSuccessFormat" xml:space="preserve">
     <value>Драйвер установлен: {0}</value>
@@ -2107,4 +2107,216 @@ Windows: {1}
   <data name="Home_LastScan_Short" xml:space="preserve">
     <value>Последнее сканирование: {0:g}</value>
   </data>
-</root>
+  <data name="Drivers_AsusZipNote" xml:space="preserve">
+    <value>ASUS поставляет этот драйвер ZIP-архивом. После загрузки пакет проверяется (подписи INF/CAT и Hardware ID) и устанавливается через хранилище драйверов Windows.</value>
+  </data>
+  <data name="Drivers_Compat_ExactHardwareId" xml:space="preserve">
+    <value>Обновление точно соответствует Hardware ID устройства.</value>
+  </data>
+  <data name="Drivers_Compat_NeedsPackageInspection" xml:space="preserve">
+    <value>Пакет подобран по категории устройства. После загрузки проверяются его INF/CAT и Hardware ID перед установкой.</value>
+  </data>
+  <data name="Drivers_Compat_NoHardwareMatch" xml:space="preserve">
+    <value>Точного совпадения Hardware ID не найдено; установка отключена.</value>
+  </data>
+  <data name="Drivers_Compat_NoTargetDevice" xml:space="preserve">
+    <value>Подходящее устройство на этом компьютере не найдено.</value>
+  </data>
+  <data name="Drivers_Compat_VendorConfirmed" xml:space="preserve">
+    <value>Поддерживается официальным сервисом производителя.</value>
+  </data>
+  <data name="Drivers_CurrentVersionNote" xml:space="preserve">
+    <value>Установлено: {0}; у производителя: {1}.</value>
+  </data>
+  <data name="Drivers_CurrentVersionUnknown" xml:space="preserve">
+    <value>Установленная версия не сообщается источником.</value>
+  </data>
+  <data name="Drivers_Download_HashMismatch" xml:space="preserve">
+    <value>SHA-256 загруженного файла не совпадает.</value>
+  </data>
+  <data name="Drivers_Download_NotNeeded" xml:space="preserve">
+    <value>Этот драйвер устанавливается через Windows Update; загрузка не требуется.</value>
+  </data>
+  <data name="Drivers_Download_NoUrl" xml:space="preserve">
+    <value>Источник не предоставил адрес загрузки.</value>
+  </data>
+  <data name="Drivers_Download_PublisherMismatch" xml:space="preserve">
+    <value>Издатель подписи «{1}» не совпадает с ожидаемым «{0}».</value>
+  </data>
+  <data name="Drivers_Download_RetryFailed" xml:space="preserve">
+    <value>Загрузка не удалась после трёх попыток.</value>
+  </data>
+  <data name="Drivers_Download_SignatureInvalid" xml:space="preserve">
+    <value>Подпись загруженного файла недействительна: {0}.</value>
+  </data>
+  <data name="Drivers_Download_TooLarge" xml:space="preserve">
+    <value>Размер загрузки превышает предел 2 ГБ.</value>
+  </data>
+  <data name="Drivers_Install_Canceled" xml:space="preserve">
+    <value>Установка отменена.</value>
+  </data>
+  <data name="Drivers_Install_NonceMismatch" xml:space="preserve">
+    <value>Результат привилегированного помощника не соответствует запросу установки.</value>
+  </data>
+  <data name="Drivers_Install_NoResult" xml:space="preserve">
+    <value>Привилегированный помощник не вернул результат установки.</value>
+  </data>
+  <data name="Drivers_Install_NoUpdateId" xml:space="preserve">
+    <value>У этой записи Windows Update отсутствует идентификатор обновления.</value>
+  </data>
+  <data name="Drivers_Install_UacCanceled" xml:space="preserve">
+    <value>Права администратора не предоставлены или привилегированный помощник не запустился.</value>
+  </data>
+  <data name="Drivers_Progress_Downloading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Drivers_Progress_Verifying" xml:space="preserve">
+    <value>Проверка контрольной суммы и подписи...</value>
+  </data>
+  <data name="Drivers_Progress_WaitingUac" xml:space="preserve">
+    <value>Ожидание подтверждения UAC...</value>
+  </data>
+  <data name="Drivers_Source_CandidateFound" xml:space="preserve">
+    <value>На официальном сайте доступен драйвер {0}.</value>
+  </data>
+  <data name="Drivers_Source_CandidatesFound" xml:space="preserve">
+    <value>Доступно кандидатов: {0}.</value>
+  </data>
+  <data name="Drivers_Source_NoAmdHardware" xml:space="preserve">
+    <value>Поддерживаемый чипсет или видеоадаптер AMD не найден.</value>
+  </data>
+  <data name="Drivers_Source_NoAsusBoard" xml:space="preserve">
+    <value>Материнская плата ASUS не обнаружена.</value>
+  </data>
+  <data name="Drivers_Source_NoNvidiaGpu" xml:space="preserve">
+    <value>Видеокарта NVIDIA не обнаружена.</value>
+  </data>
+  <data name="Drivers_Source_NoPackageOnPage" xml:space="preserve">
+    <value>На официальной странице нет подходящего пакета.</value>
+  </data>
+  <data name="Drivers_Source_ProductNotMatched" xml:space="preserve">
+    <value>Модель GPU не удалось сопоставить со списком продуктов NVIDIA.</value>
+  </data>
+  <data name="Drivers_Source_ProductNotSupported" xml:space="preserve">
+    <value>Продукт NVIDIA отсутствует в списке поддерживаемых текущим драйвером.</value>
+  </data>
+  <data name="Drivers_Source_UpToDate" xml:space="preserve">
+    <value>Установленный драйвер {0} актуален.</value>
+  </data>
+  <data name="Drivers_Zip_CatalogInvalid" xml:space="preserve">
+    <value>Подпись CAT недействительна: {0}.</value>
+  </data>
+  <data name="Drivers_Zip_NoCatalog" xml:space="preserve">
+    <value>В архиве нет CAT-файла для проверки.</value>
+  </data>
+  <data name="Drivers_Zip_NoHardwareMatch" xml:space="preserve">
+    <value>INF-файлы не содержат совместимых Hardware ID.</value>
+  </data>
+  <data name="Drivers_Zip_NoInf" xml:space="preserve">
+    <value>В архиве нет INF-файлов.</value>
+  </data>
+  <data name="Drivers_Zip_PublisherMismatch" xml:space="preserve">
+    <value>Подпись пакета не принадлежит ожидаемому издателю.</value>
+  </data>
+  <data name="Drivers_Zip_TooManyEntries" xml:space="preserve">
+    <value>Архив содержит слишком много файлов.</value>
+  </data>
+  <data name="Drivers_Zip_UnsafePath" xml:space="preserve">
+    <value>Архив содержит недопустимый путь.</value>
+  </data>
+  <data name="Drivers_Compat_Unverified" xml:space="preserve">
+    <value>Не подтверждено</value>
+  </data>
+  <data name="Drivers_Compat_Incompatible" xml:space="preserve">
+    <value>Несовместимо</value>
+  </data>
+  <data name="Drivers_Compat_Blocked" xml:space="preserve">
+    <value>Заблокировано</value>
+  </data>
+  <data name="Drivers_SearchPlaceholder" xml:space="preserve">
+    <value>Поиск по драйверу, устройству, производителю или версии</value>
+  </data>
+  <data name="Drivers_FilterAllSources" xml:space="preserve">
+    <value>Все источники</value>
+  </data>
+  <data name="Drivers_OnlyInstallable" xml:space="preserve">
+    <value>Только доступные для установки</value>
+  </data>
+  <data name="Drivers_QueueAdd" xml:space="preserve">
+    <value>В очередь</value>
+  </data>
+  <data name="Drivers_QueueRemove" xml:space="preserve">
+    <value>Убрать из очереди</value>
+  </data>
+  <data name="Drivers_InstallQueue" xml:space="preserve">
+    <value>Установить очередь</value>
+  </data>
+  <data name="Drivers_ClearQueue" xml:space="preserve">
+    <value>Очистить очередь</value>
+  </data>
+  <data name="Drivers_QueueEmpty" xml:space="preserve">
+    <value>Очередь пуста</value>
+  </data>
+  <data name="Drivers_QueueCountFormat" xml:space="preserve">
+    <value>В очереди: {0}</value>
+  </data>
+  <data name="Drivers_QueueCompletedFormat" xml:space="preserve">
+    <value>Очередь выполнена: успешно {0}, с ошибками {1}.</value>
+  </data>
+  <data name="Drivers_QueueProgressFormat" xml:space="preserve">
+    <value>Установка {0} из {1}: {2}</value>
+  </data>
+  <data name="Drivers_CandidatesSection" xml:space="preserve">
+    <value>Найденные драйверы</value>
+  </data>
+  <data name="Drivers_NoCandidates" xml:space="preserve">
+    <value>Подходящие драйверы не найдены. Попробуйте обновить поиск или откройте официальную страницу производителя.</value>
+  </data>
+  <data name="Drivers_HistorySection" xml:space="preserve">
+    <value>Операции с драйверами</value>
+  </data>
+  <data name="Drivers_HistoryEmpty" xml:space="preserve">
+    <value>Операций с драйверами пока нет.</value>
+  </data>
+  <data name="Drivers_ExportReport" xml:space="preserve">
+    <value>Экспорт отчёта</value>
+  </data>
+  <data name="Drivers_ExportDoneFormat" xml:space="preserve">
+    <value>Отчёт сохранён: {0}</value>
+  </data>
+  <data name="Drivers_ExportFailedFormat" xml:space="preserve">
+    <value>Не удалось сохранить отчёт: {0}</value>
+  </data>
+  <data name="Drivers_SearchCompletedFormat" xml:space="preserve">
+    <value>Поиск завершён: кандидатов {0}, источников с ошибками {1}</value>
+  </data>
+  <data name="Drivers_SearchFailedFormat" xml:space="preserve">
+    <value>Не удалось проверить драйверы: {0}</value>
+  </data>
+  <data name="Drivers_SearchCanceled" xml:space="preserve">
+    <value>Поиск драйверов отменён.</value>
+  </data>
+  <data name="Drivers_SourceCheckingFormat" xml:space="preserve">
+    <value>Проверка источника: {0}...</value>
+  </data>
+  <data name="Drivers_SourceStatusFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Drivers_VersionFormat" xml:space="preserve">
+    <value>Текущая: {0} · доступная: {1}</value>
+  </data>
+  <data name="Drivers_ProgressFormat" xml:space="preserve">
+    <value>{0} {1}%</value>
+  </data>
+  <data name="Drivers_ConfirmQueue" xml:space="preserve">
+    <value>Установить выбранные драйверы ({0})?
+
+Для установки потребуются права администратора (UAC). Продолжить?</value>
+  </data>
+  <data name="Drivers_CleanupQueue" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Drivers_SourceErrorsFormat" xml:space="preserve">
+    <value>Источников с ошибками: {0}</value>
+  </data>
+<data name="Drivers_CancelOperation" xml:space="preserve"><value>Отмена</value></data></root>

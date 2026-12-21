@@ -112,8 +112,8 @@ Steps:
 
 Входные параметры:
 
-- `version` — версия без префикса `v`, по умолчанию `0.1.0`;
-- `tag` — тег, по умолчанию `v0.1.0`;
+- `version` — версия без префикса `v`, по умолчанию `1.0.1`;
+- `tag` — тег, по умолчанию `v1.0.1`;
 - `create_release` — по умолчанию `false`; создание GitHub Release только при явном `true`.
 
 Workflow выполняет build/test, собирает установщик, формирует `SHA256SUMS.txt`, загружает artifact и создаёт GitHub Release только при `create_release=true`.

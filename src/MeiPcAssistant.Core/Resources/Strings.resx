@@ -844,7 +844,7 @@
     <value>Drivers</value>
   </data>
   <data name="Drivers_Subtitle" xml:space="preserve">
-    <value>Device inventory based on Plug and Play data and driver installation via Windows Update with your confirmation.</value>
+    <value>Driver center: device inventory and drivers from official sources with verification and UAC confirmation.</value>
   </data>
   <data name="Drivers_DevicesSection" xml:space="preserve">
     <value>Devices and drivers</value>
@@ -874,13 +874,13 @@
     <value>Could not open the link: {0}</value>
   </data>
   <data name="Drivers_UpdatesSection" xml:space="preserve">
-    <value>Driver updates (Windows Update)</value>
+    <value>Available drivers</value>
   </data>
   <data name="Drivers_UpdatesHint" xml:space="preserve">
-    <value>Checks Windows Update for available driver updates. Installation starts only after your confirmation and a UAC prompt; nothing is installed silently.</value>
+    <value>Searches Windows Update, NVIDIA, AMD and ASUS official sources. Installation starts only after confirmation and UAC; nothing is installed silently.</value>
   </data>
   <data name="Drivers_CheckUpdates" xml:space="preserve">
-    <value>Check for updates</value>
+    <value>Check drivers</value>
   </data>
   <data name="Drivers_OpenWindowsUpdate" xml:space="preserve">
     <value>Open Windows Update</value>
@@ -889,7 +889,7 @@
     <value>Driver updates have not been checked yet.</value>
   </data>
   <data name="Drivers_CheckInProgress" xml:space="preserve">
-    <value>Checking Windows Update...</value>
+    <value>Checking driver sources...</value>
   </data>
   <data name="Drivers_NoUpdatesFound" xml:space="preserve">
     <value>No driver updates found in Windows Update.</value>
@@ -913,13 +913,13 @@
     <value>How driver installation works</value>
   </data>
   <data name="Drivers_InstructionsText" xml:space="preserve">
-    <value>The app finds devices without a driver and matching Windows Update updates. Installation runs only after you choose Yes in the confirmation dialog and approve the UAC prompt. It uses the standard Windows Update mechanism; the official device page is available for manual installation if no update is found. A reboot may be required.</value>
+    <value>The app finds devices without a driver and searches Windows Update, NVIDIA, AMD and ASUS official sources. Downloads are checked by SHA-256, Authenticode signature and expected publisher; hardware compatibility is verified. Installation runs only after you choose Yes and approve the UAC prompt in a separate privileged helper. A reboot may be required.</value>
   </data>
   <data name="Drivers_MissingSection" xml:space="preserve">
     <value>Drivers not installed</value>
   </data>
   <data name="Drivers_MissingHint" xml:space="preserve">
-    <value>Windows reports that the following devices have no driver. If a matching update is available in Windows Update, you can install it here. You will be asked to confirm.</value>
+    <value>Windows reports that the following devices have no driver. The app checks official sources automatically and shows compatible candidates below. Installation always requires your confirmation.</value>
   </data>
   <data name="Drivers_InstallNow" xml:space="preserve">
     <value>Install driver</value>
@@ -928,16 +928,16 @@
     <value>Available update: {0}</value>
   </data>
   <data name="Drivers_InstallChecking" xml:space="preserve">
-    <value>Checking Windows Update for a driver...</value>
+    <value>Searching for a suitable driver...</value>
   </data>
   <data name="Drivers_InstallCheckFailedFormat" xml:space="preserve">
-    <value>Could not check Windows Update: {0}</value>
+    <value>Could not check drivers: {0}</value>
   </data>
   <data name="Drivers_InstallNoMatch" xml:space="preserve">
-    <value>No matching update was found. Install a driver from the list below or from the manufacturer's official page.</value>
+    <value>No matching driver found. Check the found drivers list or the official manufacturer page.</value>
   </data>
   <data name="Drivers_InstallNotFound" xml:space="preserve">
-    <value>Windows Update has no matching driver for this device. Open the official manufacturer page.</value>
+    <value>No matching driver was found in the checked sources. Open the official manufacturer page.</value>
   </data>
   <data name="Drivers_ConfirmInstall" xml:space="preserve">
     <value>Install the driver for "{0}"?
@@ -2107,4 +2107,216 @@ Actual result:</value>
   <data name="Home_LastScan_Short" xml:space="preserve">
     <value>Last scan: {0:g}</value>
   </data>
-</root>
+  <data name="Drivers_AsusZipNote" xml:space="preserve">
+    <value>ASUS supplies this driver as a ZIP archive. After download the package is checked (INF/CAT signatures and hardware IDs) and installed through the Windows driver store.</value>
+  </data>
+  <data name="Drivers_Compat_ExactHardwareId" xml:space="preserve">
+    <value>The update exactly matches the device hardware ID.</value>
+  </data>
+  <data name="Drivers_Compat_NeedsPackageInspection" xml:space="preserve">
+    <value>The package is matched by device category. After download its INF/CAT and hardware IDs are verified before installation.</value>
+  </data>
+  <data name="Drivers_Compat_NoHardwareMatch" xml:space="preserve">
+    <value>No exact hardware ID match was found; installation is disabled.</value>
+  </data>
+  <data name="Drivers_Compat_NoTargetDevice" xml:space="preserve">
+    <value>No matching device was found on this computer.</value>
+  </data>
+  <data name="Drivers_Compat_VendorConfirmed" xml:space="preserve">
+    <value>Supported by the vendor's official driver service.</value>
+  </data>
+  <data name="Drivers_CurrentVersionNote" xml:space="preserve">
+    <value>Installed: {0}; vendor: {1}.</value>
+  </data>
+  <data name="Drivers_CurrentVersionUnknown" xml:space="preserve">
+    <value>Installed version is not reported by the source.</value>
+  </data>
+  <data name="Drivers_Download_HashMismatch" xml:space="preserve">
+    <value>Downloaded file SHA-256 does not match.</value>
+  </data>
+  <data name="Drivers_Download_NotNeeded" xml:space="preserve">
+    <value>This driver is installed through Windows Update; no download is required.</value>
+  </data>
+  <data name="Drivers_Download_NoUrl" xml:space="preserve">
+    <value>The source did not provide a download address.</value>
+  </data>
+  <data name="Drivers_Download_PublisherMismatch" xml:space="preserve">
+    <value>Signature publisher '{1}' does not match expected '{0}'.</value>
+  </data>
+  <data name="Drivers_Download_RetryFailed" xml:space="preserve">
+    <value>Download failed after three attempts.</value>
+  </data>
+  <data name="Drivers_Download_SignatureInvalid" xml:space="preserve">
+    <value>The downloaded file signature is not valid: {0}.</value>
+  </data>
+  <data name="Drivers_Download_TooLarge" xml:space="preserve">
+    <value>The download exceeds the 2 GB safety limit.</value>
+  </data>
+  <data name="Drivers_Install_Canceled" xml:space="preserve">
+    <value>Installation was canceled.</value>
+  </data>
+  <data name="Drivers_Install_NonceMismatch" xml:space="preserve">
+    <value>The privileged helper result does not match this install request.</value>
+  </data>
+  <data name="Drivers_Install_NoResult" xml:space="preserve">
+    <value>The privileged helper did not return an installation result.</value>
+  </data>
+  <data name="Drivers_Install_NoUpdateId" xml:space="preserve">
+    <value>This Windows Update entry has no update ID.</value>
+  </data>
+  <data name="Drivers_Install_UacCanceled" xml:space="preserve">
+    <value>Administrator permission was not granted or the privileged helper failed to start.</value>
+  </data>
+  <data name="Drivers_Progress_Downloading" xml:space="preserve">
+    <value>Downloading...</value>
+  </data>
+  <data name="Drivers_Progress_Verifying" xml:space="preserve">
+    <value>Verifying checksum and signature...</value>
+  </data>
+  <data name="Drivers_Progress_WaitingUac" xml:space="preserve">
+    <value>Waiting for UAC confirmation...</value>
+  </data>
+  <data name="Drivers_Source_CandidateFound" xml:space="preserve">
+    <value>Driver {0} is available on the official site.</value>
+  </data>
+  <data name="Drivers_Source_CandidatesFound" xml:space="preserve">
+    <value>Available candidates: {0}.</value>
+  </data>
+  <data name="Drivers_Source_NoAmdHardware" xml:space="preserve">
+    <value>No supported AMD chipset or graphics adapter was found.</value>
+  </data>
+  <data name="Drivers_Source_NoAsusBoard" xml:space="preserve">
+    <value>An ASUS motherboard was not detected.</value>
+  </data>
+  <data name="Drivers_Source_NoNvidiaGpu" xml:space="preserve">
+    <value>An NVIDIA GPU was not detected.</value>
+  </data>
+  <data name="Drivers_Source_NoPackageOnPage" xml:space="preserve">
+    <value>The official page does not contain a suitable package.</value>
+  </data>
+  <data name="Drivers_Source_ProductNotMatched" xml:space="preserve">
+    <value>The GPU model could not be matched to the NVIDIA product list.</value>
+  </data>
+  <data name="Drivers_Source_ProductNotSupported" xml:space="preserve">
+    <value>The NVIDIA product is not in the current driver's supported list.</value>
+  </data>
+  <data name="Drivers_Source_UpToDate" xml:space="preserve">
+    <value>Installed driver {0} is up to date.</value>
+  </data>
+  <data name="Drivers_Zip_CatalogInvalid" xml:space="preserve">
+    <value>CAT signature is invalid: {0}.</value>
+  </data>
+  <data name="Drivers_Zip_NoCatalog" xml:space="preserve">
+    <value>The archive has no CAT file to verify.</value>
+  </data>
+  <data name="Drivers_Zip_NoHardwareMatch" xml:space="preserve">
+    <value>The INF files do not contain compatible hardware IDs.</value>
+  </data>
+  <data name="Drivers_Zip_NoInf" xml:space="preserve">
+    <value>The archive has no INF files.</value>
+  </data>
+  <data name="Drivers_Zip_PublisherMismatch" xml:space="preserve">
+    <value>The package signature does not belong to the expected publisher.</value>
+  </data>
+  <data name="Drivers_Zip_TooManyEntries" xml:space="preserve">
+    <value>The archive contains too many files.</value>
+  </data>
+  <data name="Drivers_Zip_UnsafePath" xml:space="preserve">
+    <value>The archive contains an unsafe path.</value>
+  </data>
+  <data name="Drivers_Compat_Unverified" xml:space="preserve">
+    <value>Not confirmed</value>
+  </data>
+  <data name="Drivers_Compat_Incompatible" xml:space="preserve">
+    <value>Incompatible</value>
+  </data>
+  <data name="Drivers_Compat_Blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Drivers_SearchPlaceholder" xml:space="preserve">
+    <value>Search by driver, device, manufacturer or version</value>
+  </data>
+  <data name="Drivers_FilterAllSources" xml:space="preserve">
+    <value>All sources</value>
+  </data>
+  <data name="Drivers_OnlyInstallable" xml:space="preserve">
+    <value>Only drivers available for installation</value>
+  </data>
+  <data name="Drivers_QueueAdd" xml:space="preserve">
+    <value>Add to queue</value>
+  </data>
+  <data name="Drivers_QueueRemove" xml:space="preserve">
+    <value>Remove from queue</value>
+  </data>
+  <data name="Drivers_InstallQueue" xml:space="preserve">
+    <value>Install queue</value>
+  </data>
+  <data name="Drivers_ClearQueue" xml:space="preserve">
+    <value>Clear queue</value>
+  </data>
+  <data name="Drivers_QueueEmpty" xml:space="preserve">
+    <value>Queue is empty</value>
+  </data>
+  <data name="Drivers_QueueCountFormat" xml:space="preserve">
+    <value>Queued: {0}</value>
+  </data>
+  <data name="Drivers_QueueCompletedFormat" xml:space="preserve">
+    <value>Queue finished: {0} succeeded, {1} failed.</value>
+  </data>
+  <data name="Drivers_QueueProgressFormat" xml:space="preserve">
+    <value>Installing {0} of {1}: {2}</value>
+  </data>
+  <data name="Drivers_CandidatesSection" xml:space="preserve">
+    <value>Found drivers</value>
+  </data>
+  <data name="Drivers_NoCandidates" xml:space="preserve">
+    <value>No matching drivers were found. Try refreshing the search or open the official manufacturer page.</value>
+  </data>
+  <data name="Drivers_HistorySection" xml:space="preserve">
+    <value>Driver operations</value>
+  </data>
+  <data name="Drivers_HistoryEmpty" xml:space="preserve">
+    <value>No driver operations recorded yet.</value>
+  </data>
+  <data name="Drivers_ExportReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="Drivers_ExportDoneFormat" xml:space="preserve">
+    <value>Report saved: {0}</value>
+  </data>
+  <data name="Drivers_ExportFailedFormat" xml:space="preserve">
+    <value>Could not save the report: {0}</value>
+  </data>
+  <data name="Drivers_SearchCompletedFormat" xml:space="preserve">
+    <value>Search finished: candidates {0}, failed sources {1}</value>
+  </data>
+  <data name="Drivers_SearchFailedFormat" xml:space="preserve">
+    <value>Could not search for drivers: {0}</value>
+  </data>
+  <data name="Drivers_SearchCanceled" xml:space="preserve">
+    <value>Driver search canceled.</value>
+  </data>
+  <data name="Drivers_SourceCheckingFormat" xml:space="preserve">
+    <value>Checking {0}...</value>
+  </data>
+  <data name="Drivers_SourceStatusFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Drivers_VersionFormat" xml:space="preserve">
+    <value>Current: {0} · available: {1}</value>
+  </data>
+  <data name="Drivers_ProgressFormat" xml:space="preserve">
+    <value>{0} {1}%</value>
+  </data>
+  <data name="Drivers_ConfirmQueue" xml:space="preserve">
+    <value>Install {0} queued driver(s)?
+
+Administrator rights (UAC) are required. Continue?</value>
+  </data>
+  <data name="Drivers_CleanupQueue" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Drivers_SourceErrorsFormat" xml:space="preserve">
+    <value>Sources with errors: {0}</value>
+  </data>
+<data name="Drivers_CancelOperation" xml:space="preserve"><value>Cancel</value></data></root>

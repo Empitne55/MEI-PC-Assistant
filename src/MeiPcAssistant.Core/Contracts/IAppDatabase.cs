@@ -10,4 +10,6 @@ public interface IAppDatabase : IDisposable
     Task MarkAppliedChangeRevertedAsync(long id, CancellationToken ct = default);
     Task<List<AppliedChange>> GetAppliedChangesAsync(CancellationToken ct = default);
     Task<AppliedChange?> GetLatestAppliedChangeAsync(string changeKey, CancellationToken ct = default);
+    Task<long> AddDriverOperationAsync(DriverOperationRecord record, CancellationToken ct = default);
+    Task<List<DriverOperationRecord>> GetDriverOperationsAsync(int limit = 200, CancellationToken ct = default);
 }

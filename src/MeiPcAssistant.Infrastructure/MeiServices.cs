@@ -44,6 +44,11 @@ public static class MeiServices
         services.AddSingleton<IHardwareInfoService, WmiHardwareInfoService>();
         services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();
         services.AddSingleton<IDriverUpdateService, WindowsUpdateDriverService>();
+        services.AddSingleton<IDriverSource, WindowsUpdateDriverSource>();
+        services.AddSingleton<IDriverSource, NvidiaDriverSource>();
+        services.AddSingleton<IDriverSource, AmdDriverSource>();
+        services.AddSingleton<IDriverSource, AsusDriverSource>();
+        services.AddSingleton<IDriverCenterService, DriverCenterService>();
         services.AddSingleton<IExternalLinkService, ExternalLinkService>();
         services.AddSingleton<IAppUpdateService, GitHubAppUpdateService>();
         services.AddSingleton<ISoftwareCatalogService, SoftwareCatalogService>();

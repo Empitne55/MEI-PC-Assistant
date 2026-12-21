@@ -58,6 +58,29 @@ public sealed class SqliteAppDatabase : IAppDatabase
             );
             CREATE INDEX IF NOT EXISTS idx_changes_key ON applied_changes(ChangeKey, AppliedAt);
             CREATE INDEX IF NOT EXISTS idx_history_time ON history(ScannedAt);
+            CREATE TABLE IF NOT EXISTS driver_operations (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Timestamp TEXT NOT NULL,
+                DeviceName TEXT NOT NULL,
+                DeviceInstanceId TEXT NOT NULL,
+                Manufacturer TEXT NOT NULL,
+                OldVersion TEXT NOT NULL,
+                NewVersion TEXT NOT NULL,
+                SourceId TEXT NOT NULL,
+                PackageTitle TEXT NOT NULL,
+                SourceUrl TEXT NOT NULL,
+                PackageSha256 TEXT NOT NULL,
+                SignatureStatus TEXT NOT NULL,
+                SignerPublisher TEXT NOT NULL,
+                CompatibilityResult TEXT NOT NULL,
+                DownloadResult TEXT NOT NULL,
+                InstallResult TEXT NOT NULL,
+                ExitCode INTEGER NOT NULL DEFAULT 0,
+                RebootRequired INTEGER NOT NULL DEFAULT 0,
+                Error TEXT NOT NULL DEFAULT '',
+                ReportPath TEXT NOT NULL DEFAULT ''
+            );
+            CREATE INDEX IF NOT EXISTS idx_driver_operations_time ON driver_operations(Timestamp);
             """;
         cmd.ExecuteNonQuery();
     }
@@ -164,6 +187,84 @@ public sealed class SqliteAppDatabase : IAppDatabase
         cmd.Parameters.AddWithValue("$ck", changeKey);
         await using var reader = await cmd.ExecuteReaderAsync(ct).ConfigureAwait(false);
         return await reader.ReadAsync(ct).ConfigureAwait(false) ? ReadChange(reader) : null;
+    }
+
+    public async Task<long> AddDriverOperationAsync(DriverOperationRecord record, CancellationToken ct = default)
+    {
+        await using var conn = Open();
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            INSERT INTO driver_operations
+            (Timestamp, DeviceName, DeviceInstanceId, Manufacturer, OldVersion, NewVersion, SourceId,
+             PackageTitle, SourceUrl, PackageSha256, SignatureStatus, SignerPublisher, CompatibilityResult,
+             DownloadResult, InstallResult, ExitCode, RebootRequired, Error, ReportPath)
+            VALUES ($ts, $dn, $di, $m, $ov, $nv, $sid, $pt, $su, $sha, $sig, $sp, $cr, $dr, $ir, $ec, $rr, $err, $rp);
+            SELECT last_insert_rowid();
+            """;
+        cmd.Parameters.AddWithValue("$ts", record.Timestamp.ToString("o"));
+        cmd.Parameters.AddWithValue("$dn", record.DeviceName);
+        cmd.Parameters.AddWithValue("$di", record.DeviceInstanceId);
+        cmd.Parameters.AddWithValue("$m", record.Manufacturer);
+        cmd.Parameters.AddWithValue("$ov", record.OldVersion);
+        cmd.Parameters.AddWithValue("$nv", record.NewVersion);
+        cmd.Parameters.AddWithValue("$sid", record.SourceId);
+        cmd.Parameters.AddWithValue("$pt", record.PackageTitle);
+        cmd.Parameters.AddWithValue("$su", record.SourceUrl);
+        cmd.Parameters.AddWithValue("$sha", record.PackageSha256);
+        cmd.Parameters.AddWithValue("$sig", record.SignatureStatus);
+        cmd.Parameters.AddWithValue("$sp", record.SignerPublisher);
+        cmd.Parameters.AddWithValue("$cr", record.CompatibilityResult);
+        cmd.Parameters.AddWithValue("$dr", record.DownloadResult);
+        cmd.Parameters.AddWithValue("$ir", record.InstallResult);
+        cmd.Parameters.AddWithValue("$ec", record.ExitCode);
+        cmd.Parameters.AddWithValue("$rr", record.RebootRequired ? 1 : 0);
+        cmd.Parameters.AddWithValue("$err", record.Error);
+        cmd.Parameters.AddWithValue("$rp", record.ReportPath);
+        var id = await cmd.ExecuteScalarAsync(ct).ConfigureAwait(false);
+        return Convert.ToInt64(id);
+    }
+
+    public async Task<List<DriverOperationRecord>> GetDriverOperationsAsync(int limit = 200, CancellationToken ct = default)
+    {
+        limit = Math.Clamp(limit, 1, 10000);
+        var list = new List<DriverOperationRecord>();
+        await using var conn = Open();
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT Id, Timestamp, DeviceName, DeviceInstanceId, Manufacturer, OldVersion, NewVersion, SourceId,
+                   PackageTitle, SourceUrl, PackageSha256, SignatureStatus, SignerPublisher, CompatibilityResult,
+                   DownloadResult, InstallResult, ExitCode, RebootRequired, Error, ReportPath
+            FROM driver_operations ORDER BY Id DESC LIMIT $n;
+            """;
+        cmd.Parameters.AddWithValue("$n", limit);
+        await using var reader = await cmd.ExecuteReaderAsync(ct).ConfigureAwait(false);
+        while (await reader.ReadAsync(ct).ConfigureAwait(false))
+        {
+            list.Add(new DriverOperationRecord
+            {
+                Id = reader.GetInt64(0),
+                Timestamp = DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
+                DeviceName = reader.GetString(2),
+                DeviceInstanceId = reader.GetString(3),
+                Manufacturer = reader.GetString(4),
+                OldVersion = reader.GetString(5),
+                NewVersion = reader.GetString(6),
+                SourceId = reader.GetString(7),
+                PackageTitle = reader.GetString(8),
+                SourceUrl = reader.GetString(9),
+                PackageSha256 = reader.GetString(10),
+                SignatureStatus = reader.GetString(11),
+                SignerPublisher = reader.GetString(12),
+                CompatibilityResult = reader.GetString(13),
+                DownloadResult = reader.GetString(14),
+                InstallResult = reader.GetString(15),
+                ExitCode = reader.GetInt32(16),
+                RebootRequired = reader.GetInt32(17) != 0,
+                Error = reader.GetString(18),
+                ReportPath = reader.GetString(19)
+            });
+        }
+        return list;
     }
 
     public void Dispose()
