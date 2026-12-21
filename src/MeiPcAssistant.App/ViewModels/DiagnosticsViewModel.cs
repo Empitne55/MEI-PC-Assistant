@@ -18,16 +18,19 @@ public sealed class DiagnosticsViewModel : ViewModelBase
     private int _progress;
     private bool _isScanning;
     private string _reportPath = "";
+    private string _devicesSummary = "";
 
     public ScanResult? Result { get => _result; private set => SetProperty(ref _result, value); }
     public string Status { get => _status; private set => SetProperty(ref _status, value); }
     public int Progress { get => _progress; private set => SetProperty(ref _progress, value); }
     public bool IsScanning { get => _isScanning; private set => SetProperty(ref _isScanning, value); }
     public string ReportPath { get => _reportPath; private set => SetProperty(ref _reportPath, value); }
+    public string DevicesSummary { get => _devicesSummary; private set => SetProperty(ref _devicesSummary, value); }
 
     public ObservableCollection<Finding> Findings { get; } = new();
     public ObservableCollection<AutostartEntry> Autostart { get; } = new();
     public ObservableCollection<TweakState> TweakStates { get; } = new();
+    public ObservableCollection<DeviceItemViewModel> Devices { get; } = new();
 
     public string CpuName => Result?.Hardware.Cpu?.Name ?? "—";
     public string GpuName => Result?.Hardware.PrimaryGpu?.Name ?? "—";
@@ -88,6 +91,7 @@ public sealed class DiagnosticsViewModel : ViewModelBase
             });
             var result = await _scan.ScanAsync(progress);
             Result = result;
+            RefreshDevices();
             NotifyDerived();
 
             Findings.Clear();
@@ -128,6 +132,21 @@ public sealed class DiagnosticsViewModel : ViewModelBase
         OnPropertyChanged(nameof(PowerPlanText));
     }
 
+    private void RefreshDevices()
+    {
+        Devices.Clear();
+        var list = Result?.Hardware.Devices ?? new List<DeviceInfo>();
+        foreach (var device in list
+                     .OrderByDescending(d => d.ProblemCode != 0)
+                     .ThenBy(d => d.Name, StringComparer.InvariantCultureIgnoreCase))
+            Devices.Add(new DeviceItemViewModel(device));
+
+        var problems = list.Count(d => d.ProblemCode != 0);
+        DevicesSummary = list.Count == 0
+            ? LocalizationManager.Instance.Get("Diag_DevicesEmpty")
+            : LocalizationManager.Instance.Format("Diag_DevicesSummary", list.Count, problems);
+    }
+
     private async Task ExportReportAsync()
     {
         if (Result == null) return;
@@ -147,6 +166,7 @@ public sealed class DiagnosticsViewModel : ViewModelBase
             Findings.Clear();
             foreach (var f in Result.Findings) Findings.Add(f);
         }
+        RefreshDevices();
         NotifyDerived();
 
         if (_isScanning) return;

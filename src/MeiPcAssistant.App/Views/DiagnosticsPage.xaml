@@ -34,6 +34,45 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Diag_Section_Devices}"/>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{Binding DevicesSummary}" Margin="0,0,0,6"/>
+                    <Expander Header="{loc:Loc Diag_DevicesExpand}" Foreground="{StaticResource TextPrimaryBrush}">
+                        <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
+                            <ItemsControl ItemsSource="{Binding Devices}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,6,0,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding CategoryText}" Style="{StaticResource Secondary}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource Secondary}"/>
+                                                <TextBlock Text="{Binding DriverText}" Style="{StaticResource Secondary}"/>
+                                                <TextBlock Text="{Binding StateText}" FontSize="11" Margin="0,2,0,0">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsProblem}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding HardwareIdText}" Style="{StaticResource Secondary}"
+                                                           FontSize="11" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Style="{StaticResource H2}" Text="{loc:Loc Diag_Section_Windows}"/>
                     <TextBlock Text="{Binding WindowsText}" Margin="0,0,0,8"/>
                     <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc Diag_GameMode}"/>

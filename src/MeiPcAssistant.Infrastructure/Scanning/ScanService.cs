@@ -10,6 +10,7 @@ namespace MeiPcAssistant.Infrastructure.Scanning;
 public sealed class ScanService : IScanService
 {
     private readonly IHardwareInfoService _hardware;
+    private readonly IDeviceInventoryService _devices;
     private readonly IWindowsInfoService _windows;
     private readonly IAutostartService _autostart;
     private readonly ITweakService _tweaks;
@@ -18,6 +19,7 @@ public sealed class ScanService : IScanService
 
     public ScanService(
         IHardwareInfoService hardware,
+        IDeviceInventoryService devices,
         IWindowsInfoService windows,
         IAutostartService autostart,
         ITweakService tweaks,
@@ -25,6 +27,7 @@ public sealed class ScanService : IScanService
         ILogger logger)
     {
         _hardware = hardware;
+        _devices = devices;
         _windows = windows;
         _autostart = autostart;
         _tweaks = tweaks;
@@ -40,6 +43,10 @@ public sealed class ScanService : IScanService
         var L = LocalizationManager.Instance;
         progress?.Report(new ScanProgress(L.Get("Scan_Stage_Hardware"), 5));
         result.Hardware = await _hardware.GetHardwareInfoAsync(ct).ConfigureAwait(false);
+
+        progress?.Report(new ScanProgress(L.Get("Scan_Stage_Devices"), 15));
+        var devices = await _devices.GetDevicesAsync(ct).ConfigureAwait(false);
+        result.Hardware.Devices.AddRange(devices);
 
         progress?.Report(new ScanProgress(L.Get("Scan_Stage_Windows"), 30));
         result.Windows = await _windows.GetWindowsInfoAsync(ct).ConfigureAwait(false);

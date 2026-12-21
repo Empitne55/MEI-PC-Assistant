@@ -34,6 +34,7 @@ public static class MeiServices
         services.AddSingleton<ISettingsService, JsonSettingsService>();
         services.AddSingleton<IElevationService, ElevationService>();
         services.AddSingleton<IHardwareInfoService, WmiHardwareInfoService>();
+        services.AddSingleton<IDeviceInventoryService, DeviceInventoryService>();
         services.AddSingleton<IWindowsInfoService, WmiWindowsInfoService>();
         services.AddSingleton<IAutostartService, AutostartService>();
         services.AddSingleton<IMonitoringService, LibreHardwareMonitorService>();

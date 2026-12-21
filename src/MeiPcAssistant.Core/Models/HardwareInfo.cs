@@ -9,6 +9,7 @@ public sealed class HardwareInfo
     public List<StorageDeviceInfo> Storage { get; } = new();
     public List<NetworkAdapterInfo> NetworkAdapters { get; } = new();
     public List<DisplayInfo> Displays { get; } = new();
+    public List<DeviceInfo> Devices { get; } = new();
 
     /// <summary>Основной (дискретный, если есть) GPU.</summary>
     public GpuInfo? PrimaryGpu => Gpus.FirstOrDefault(g => g.IsDedicated) ?? Gpus.FirstOrDefault();

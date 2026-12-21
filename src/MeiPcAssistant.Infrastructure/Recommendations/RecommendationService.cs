@@ -16,6 +16,7 @@ public sealed class RecommendationService : IRecommendationService
         AnalyzeCpu(result, findings);
         AnalyzeMemory(result, findings);
         AnalyzeGpu(result, findings);
+        AnalyzeDevices(result, findings);
         AnalyzeStorage(result, findings);
         AnalyzeWindows(result, findings);
         AnalyzeAutostart(result, findings);
@@ -97,6 +98,22 @@ public sealed class RecommendationService : IRecommendationService
                 Description = L.Get("Rec_TrimOff_Desc"),
                 Recommendation = L.Get("Rec_TrimOff_Rec")
             });
+    }
+
+    private static void AnalyzeDevices(ScanResult r, List<Finding> f)
+    {
+        foreach (var device in r.Hardware.Devices.Where(d => d.ProblemCode != 0))
+        {
+            f.Add(new Finding
+            {
+                Title = L.Format("Rec_DeviceProblem_Title", device.Name, device.ProblemCode),
+                Severity = Severity.Important,
+                Category = "Device",
+                Description = L.Format(
+                    "Rec_DeviceProblem_Desc", device.ProblemCode, device.Name, device.DeviceClass),
+                Recommendation = L.Get("Rec_DeviceProblem_Rec")
+            });
+        }
     }
 
     private static void AnalyzeWindows(ScanResult r, List<Finding> f)

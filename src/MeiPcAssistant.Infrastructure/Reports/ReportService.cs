@@ -28,6 +28,30 @@ public sealed class ReportService : IReportService
             "Report_Motherboard",
             $"{result.Hardware.Motherboard?.Manufacturer} {result.Hardware.Motherboard?.Product}".Trim()));
         sb.AppendLine();
+        sb.AppendLine("## " + L.Get("Report_Section_Devices"));
+        if (result.Hardware.Devices.Count == 0)
+        {
+            sb.AppendLine("- " + L.Get("Report_DevicesEmpty"));
+        }
+        else
+        {
+            foreach (var d in result.Hardware.Devices)
+            {
+                var driver = FormatDeviceDriver(d);
+                var status = d.ProblemCode != 0
+                    ? L.Format("Report_DeviceProblemFormat", d.ProblemCode)
+                    : L.Get("Report_DeviceStatusOk");
+                sb.AppendLine(L.Format(
+                    "Report_DeviceFormat",
+                    d.Name,
+                    L.Get("DeviceCategory_" + d.Category),
+                    string.IsNullOrWhiteSpace(d.Manufacturer) ? "—" : d.Manufacturer,
+                    driver,
+                    status,
+                    string.IsNullOrWhiteSpace(d.HardwareId) ? "—" : d.HardwareId));
+            }
+        }
+        sb.AppendLine();
         sb.AppendLine("## " + L.Get("Report_Section_Windows"));
         sb.AppendLine($"- {result.Windows.Caption} {result.Windows.Version} (build {result.Windows.BuildNumber})");
         sb.AppendLine("- " + L.Format("Report_GameMode", FormatBool(result.Windows.GameModeEnabled)));
@@ -83,4 +107,14 @@ public sealed class ReportService : IReportService
         true => L.Get("Report_Bool_Enabled"),
         false => L.Get("Report_Bool_Disabled")
     };
+
+    private static string FormatDeviceDriver(DeviceInfo d)
+    {
+        var parts = new[] { d.DriverVersion, d.DriverDate, d.DriverProvider }
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .ToArray();
+        return parts.Length == 0
+            ? L.Get("Report_DeviceDriverUnknown")
+            : string.Join(", ", parts);
+    }
 }

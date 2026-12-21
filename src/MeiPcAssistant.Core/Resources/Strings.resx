@@ -246,4 +246,36 @@
   <data name="Report_Bool_Enabled" xml:space="preserve"><value>enabled</value></data>
   <data name="Report_Bool_Disabled" xml:space="preserve"><value>disabled</value></data>
   <data name="Unit_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Scan_Stage_Devices" xml:space="preserve"><value>Scanning devices</value></data>
+  <data name="Diag_Section_Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Diag_DevicesSummary" xml:space="preserve"><value>Devices: {0}, with problems: {1}</value></data>
+  <data name="Diag_DevicesExpand" xml:space="preserve"><value>Device list</value></data>
+  <data name="Diag_DevicesEmpty" xml:space="preserve"><value>No devices detected.</value></data>
+  <data name="DeviceCategory_Processor" xml:space="preserve"><value>Processor</value></data>
+  <data name="DeviceCategory_Graphics" xml:space="preserve"><value>Graphics adapter</value></data>
+  <data name="DeviceCategory_Monitor" xml:space="preserve"><value>Monitor</value></data>
+  <data name="DeviceCategory_Chipset" xml:space="preserve"><value>Chipset / system</value></data>
+  <data name="DeviceCategory_Storage" xml:space="preserve"><value>Storage</value></data>
+  <data name="DeviceCategory_Ethernet" xml:space="preserve"><value>Ethernet</value></data>
+  <data name="DeviceCategory_Wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="DeviceCategory_Bluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="DeviceCategory_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="DeviceCategory_Usb" xml:space="preserve"><value>USB</value></data>
+  <data name="DeviceCategory_Input" xml:space="preserve"><value>Input devices</value></data>
+  <data name="DeviceCategory_Printer" xml:space="preserve"><value>Printers</value></data>
+  <data name="DeviceCategory_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Device_DriverFormat" xml:space="preserve"><value>Driver: {0} · {1} · {2}</value></data>
+  <data name="Device_DriverUnknown" xml:space="preserve"><value>Driver information unavailable</value></data>
+  <data name="Device_ProblemFormat" xml:space="preserve"><value>Problem code: {0}</value></data>
+  <data name="Device_State_Ok" xml:space="preserve"><value>Normal operation</value></data>
+  <data name="Device_HardwareIdFormat" xml:space="preserve"><value>HWID: {0}</value></data>
+  <data name="Report_Section_Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Report_DevicesEmpty" xml:space="preserve"><value>No PnP devices found.</value></data>
+  <data name="Report_DeviceFormat" xml:space="preserve"><value>- {0} [{1}] — {2}; driver: {3}; status: {4}; HWID: {5}</value></data>
+  <data name="Report_DeviceDriverUnknown" xml:space="preserve"><value>no data</value></data>
+  <data name="Report_DeviceStatusOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Report_DeviceProblemFormat" xml:space="preserve"><value>problem code {0}</value></data>
+  <data name="Rec_DeviceProblem_Title" xml:space="preserve"><value>{0}: problem code {1}</value></data>
+  <data name="Rec_DeviceProblem_Desc" xml:space="preserve"><value>Windows reports problem code {0} for device "{1}" (class {2}).</value></data>
+  <data name="Rec_DeviceProblem_Rec" xml:space="preserve"><value>Open Device Manager, check the device connection and install an official driver from the PC or device manufacturer if needed.</value></data>
 </root>

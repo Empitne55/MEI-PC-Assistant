@@ -246,4 +246,36 @@
   <data name="Report_Bool_Enabled" xml:space="preserve"><value>включено</value></data>
   <data name="Report_Bool_Disabled" xml:space="preserve"><value>выключено</value></data>
   <data name="Unit_GB" xml:space="preserve"><value>ГБ</value></data>
+  <data name="Scan_Stage_Devices" xml:space="preserve"><value>Сканирование устройств</value></data>
+  <data name="Diag_Section_Devices" xml:space="preserve"><value>Устройства</value></data>
+  <data name="Diag_DevicesSummary" xml:space="preserve"><value>Устройств: {0}, с проблемами: {1}</value></data>
+  <data name="Diag_DevicesExpand" xml:space="preserve"><value>Список устройств</value></data>
+  <data name="Diag_DevicesEmpty" xml:space="preserve"><value>Устройства не обнаружены.</value></data>
+  <data name="DeviceCategory_Processor" xml:space="preserve"><value>Процессор</value></data>
+  <data name="DeviceCategory_Graphics" xml:space="preserve"><value>Видеоадаптер</value></data>
+  <data name="DeviceCategory_Monitor" xml:space="preserve"><value>Монитор</value></data>
+  <data name="DeviceCategory_Chipset" xml:space="preserve"><value>Чипсет / система</value></data>
+  <data name="DeviceCategory_Storage" xml:space="preserve"><value>Накопители</value></data>
+  <data name="DeviceCategory_Ethernet" xml:space="preserve"><value>Ethernet</value></data>
+  <data name="DeviceCategory_Wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="DeviceCategory_Bluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="DeviceCategory_Audio" xml:space="preserve"><value>Звук</value></data>
+  <data name="DeviceCategory_Usb" xml:space="preserve"><value>USB</value></data>
+  <data name="DeviceCategory_Input" xml:space="preserve"><value>Устройства ввода</value></data>
+  <data name="DeviceCategory_Printer" xml:space="preserve"><value>Принтеры</value></data>
+  <data name="DeviceCategory_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Device_DriverFormat" xml:space="preserve"><value>Драйвер: {0} · {1} · {2}</value></data>
+  <data name="Device_DriverUnknown" xml:space="preserve"><value>Данные о драйвере недоступны</value></data>
+  <data name="Device_ProblemFormat" xml:space="preserve"><value>Код проблемы: {0}</value></data>
+  <data name="Device_State_Ok" xml:space="preserve"><value>Работает нормально</value></data>
+  <data name="Device_HardwareIdFormat" xml:space="preserve"><value>HWID: {0}</value></data>
+  <data name="Report_Section_Devices" xml:space="preserve"><value>Устройства</value></data>
+  <data name="Report_DevicesEmpty" xml:space="preserve"><value>PnP-устройства не найдены.</value></data>
+  <data name="Report_DeviceFormat" xml:space="preserve"><value>- {0} [{1}] — {2}; драйвер: {3}; состояние: {4}; HWID: {5}</value></data>
+  <data name="Report_DeviceDriverUnknown" xml:space="preserve"><value>нет данных</value></data>
+  <data name="Report_DeviceStatusOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Report_DeviceProblemFormat" xml:space="preserve"><value>код проблемы {0}</value></data>
+  <data name="Rec_DeviceProblem_Title" xml:space="preserve"><value>{0}: код проблемы {1}</value></data>
+  <data name="Rec_DeviceProblem_Desc" xml:space="preserve"><value>Windows сообщает код проблемы {0} для устройства «{1}» (класс {2}).</value></data>
+  <data name="Rec_DeviceProblem_Rec" xml:space="preserve"><value>Откройте Диспетчер устройств, проверьте подключение устройства и при необходимости установите официальный драйвер производителя ПК или устройства.</value></data>
 </root>
