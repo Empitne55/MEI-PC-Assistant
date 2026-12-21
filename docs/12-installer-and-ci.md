@@ -24,7 +24,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1
 
 1. читает `Version` из `Directory.Build.props`;
 2. публикует self-contained приложение в `artifacts/publish/`;
-3. запускает `ISCC.exe /DAppVersion=<version> installer/MeiPcAssistant.iss`.
+3. запускает `ISCC.exe /DAppVersion=<version> installer/MeiPcAssistant.iss`;
+4. снимает с готового установщика Low mandatory integrity level (`icacls <exe> /setintegritylevel Medium`) — в DSH-workspace файлы наследуют Low IL, из-за чего установщик не может писать в `%TEMP%` (Error 5).
 
 Результат:
 
@@ -44,7 +45,7 @@ artifacts/installer/MEI-PC-Assistant-Setup-<version>.exe
 - записывает выбранный язык в `HKCU\Software\MeiPcAssistant\InstallerLanguage`;
 - после установки запускает приложение с `--lang <ru|en>` (кроме тихой установки);
 - при установке поверх завершает процессы `MeiPcAssistant.App.exe` и `MeiPcAssistant.Elevated.exe`;
-- удаление завершает процессы, удаляет задачу планировщика `MeiPcAssistant-BackgroundCheck`, значения автозагрузки `HKCU\...\Run\MeiPcAssistant` и `MeiPcAssistant-BackgroundCheck`; если запись удалить не удалось (например, нет прав), показывает понятное локализованное сообщение;
+- удаление завершает процессы, удаляет задачу планировщика `MeiPcAssistant-BackgroundCheck`, значения автозагрузки `HKCU\...\Run\MeiPcAssistant` и `MeiPcAssistant-BackgroundCheck` и пустой ключ `HKCU\Software\MeiPcAssistant` (`uninsdeletekeyifempty`); если запись удалить не удалось (например, нет прав), показывает понятное локализованное сообщение;
 - пользовательские данные приложения (`settings.json`, `mei.db`, история, отчёты) не удаляются автоматически.
 
 ### Локализация установщика
@@ -65,24 +66,24 @@ artifacts/installer/MEI-PC-Assistant-Setup-<version>.exe
 
 ### Что проверено локально
 
-- `installer/build.ps1`: publish self-contained прошёл успешно, каталог `artifacts/installer` очищается перед сборкой, версия проверяется на формат `major.minor.patch`;
+- `installer/build.ps1`: publish self-contained прошёл успешно, каталоги `artifacts/publish` и `artifacts/installer` очищаются перед сборкой, версия проверяется на формат `major.minor.patch`, установщику выставляется Medium integrity label;
 - Inno Setup успешно скомпилировал установщик с новой логикой установки/удаления;
-- результат этапа 9: `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe`
-  - размер: 53 669 123 байт;
-  - SHA-256: `574BD9D56C5455239F3DB8A140CCEDAF287BD1D8631C3950E0B825C4CB3C840A`;
+- актуальный результат этапа 10: `artifacts/installer/MEI-PC-Assistant-Setup-0.1.0.exe`
+  - размер: **53 715 384 байта**;
+  - SHA-256: **`2BD5200FD8E01B85C160D0655B0ED2089363DB6BAD83C68770AF2A14E1265A50`**;
   - исходный установщик этапа 8 сохранён в `artifacts/installer-original/`: SHA-256 `CA3B02DB7E43FFA5CB076EA5B898CFB2217E6697D786F639C1FDA22755EAC15D`;
 - сборка решения после изменений: **0 ошибок, 0 предупреждений** (устранены 23 `xUnit1031` и `SYSLIB0057`);
-- тесты через `tools/TestRunner`: **PASSED 73, FAILED 0, SKIPPED 4**; 4 пропущенных теста — проверки записи в HKCU, заблокированные песочницей DSH (вне песочницы они должны выполниться и пройти). Раннер теперь отдельно показывает PASSED/FAILED/SKIPPED и не считает пропуск успехом.
+- тесты через `tools/TestRunner` (этап 10): **PASSED 78, FAILED 0, SKIPPED 6**; 6 пропущенных тестов — проверки записи в HKCU, заблокированные песочницей DSH (вне песочницы они должны выполниться и пройти). Раннер отдельно показывает PASSED/FAILED/SKIPPED и не считает пропуск успехом.
+- тихая установка RU и EN, повторная установка поверх существующей и удаление проверены в среде DSH после снятия Low IL с установщика; при удалении подтверждены очистка задачи, Run-значений, uninstall-ключа и ярлыков, а пользовательские данные (`settings.json`, `mei.db`) сохраняются;
+- интерактивный мастер после исправления открывает окно выбора языка без Error 5.
 
-### Что НЕ проверено end-to-end
+### Что остаётся непроверенным
 
-- тихая установка и удаление установщика (в DSH-песочнице запуск Inno Setup зависает/блокируется; требуется обычная Windows 11);
-- фактическое удаление задачи `MeiPcAssistant-BackgroundCheck` и значений `HKCU\...\Run` uninstaller'ом;
-- фактическая запись и чтение `InstallerLanguage` и `Inno Setup: Language` в реальной установке;
-- передача языка из установщика в приложение и поведение при обновлении поверх существующей версии;
-- запуск установленного приложения и его удаление после включённого/выключенного фонового мониторинга.
+- интерактивное прохождение всех страниц мастера мышью (кроме окна выбора языка);
+- установка на Windows 10 (физически не тестировалась);
+- поведение обычного пользователя вне DSH-песочницы при установке из папки с Low integrity label (сборка через `installer/build.ps1` уже выставляет Medium);
 
-Эти пункты требуют отдельной проверки на обычной Windows 11 без ограничений sandbox; подробный сценарий проверки описан в отчёте этапа 9 (`docs/13-stage9-stabilization.md`).
+Подробные результаты и ограничения этапа 10 — в `docs/14-qa-report.md`.
 
 ## GitHub Actions
 

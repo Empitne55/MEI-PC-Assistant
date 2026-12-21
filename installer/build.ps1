@@ -62,4 +62,16 @@ $expectedInstaller = Join-Path $installerDir "MEI-PC-Assistant-Setup-$Version.ex
 if (-not (Test-Path -LiteralPath $expectedInstaller)) {
     throw "Installer was not created: $expectedInstaller"
 }
+
+# Files created inside a restricted workspace may inherit a Low mandatory
+# integrity label. Inno Setup's SetupLdr must run at Medium integrity to
+# extract itself into %TEMP%; otherwise installation fails with Error 5.
+$icacls = Join-Path $env:SystemRoot 'System32\icacls.exe'
+if (Test-Path -LiteralPath $icacls) {
+    & $icacls $expectedInstaller /setintegritylevel Medium | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Could not set Medium integrity level on installer: $expectedInstaller"
+    }
+}
+
 Write-Output "Installer built: $expectedInstaller"

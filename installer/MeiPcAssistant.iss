@@ -54,7 +54,7 @@ Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\MeiPcAssistant"; ValueType: string; ValueName: "InstallerLanguage"; ValueData: "{code:GetAppLanguage}"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\MeiPcAssistant"; ValueType: string; ValueName: "InstallerLanguage"; ValueData: "{code:GetAppLanguage}"; Flags: uninsdeletevalue uninsdeletekeyifempty
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Parameters: "--lang {code:GetAppLanguage}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
