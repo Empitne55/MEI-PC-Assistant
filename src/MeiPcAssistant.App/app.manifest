@@ -4,7 +4,9 @@
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <!-- UI работает с минимальными правами -->
+        <!-- Запуск с обычными правами нужен для фоновой проверки и автотестов.
+             Основной интерфейс запрашивает повышение прав с понятным объяснением
+             в App.OnStartup; установка драйверов всё равно требует UAC-помощника. -->
         <requestedExecutionLevel level="asInvoker" uiAccess="false" />
       </requestedPrivileges>
     </security>

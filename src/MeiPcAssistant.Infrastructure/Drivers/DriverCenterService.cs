@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using MeiPcAssistant.Core;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Drivers;
@@ -228,7 +229,7 @@ public sealed class DriverCenterService : IDriverCenterService
                 var ids = string.Join(",", candidate.HardwareIds);
                 var started = await _elevation.RunElevatedAsync(
                     new[] { "installpackage", nonce, kind, download.FilePath, ids, candidate.ExpectedPublisher }, ct).ConfigureAwait(false);
-                if (!started)
+                if (!started && !File.Exists(DriverInstallProtocol.ResultFilePath))
                 {
                     result.Error = LocalizationManager.Instance.Get("Drivers_Install_UacCanceled");
                     record.InstallResult = "uac-canceled";
@@ -263,6 +264,94 @@ public sealed class DriverCenterService : IDriverCenterService
 
     public async Task<IReadOnlyList<DriverOperationRecord>> GetHistoryAsync(int limit = 200, CancellationToken ct = default)
         => await _database.GetDriverOperationsAsync(limit, ct).ConfigureAwait(false);
+
+    public async Task<DriverInstallResult> InstallLocalAsync(
+        DriverCandidate candidate,
+        string packagePath,
+        IProgress<DriverDownloadProgress>? progress = null,
+        CancellationToken ct = default,
+        Func<DriverInstallResult, CancellationToken, Task<DriverInstallResult>>? verifyAsync = null)
+    {
+        var result = new DriverInstallResult();
+        var record = new DriverOperationRecord
+        {
+            DeviceName = candidate.DeviceName,
+            DeviceInstanceId = candidate.DeviceInstanceId,
+            Manufacturer = candidate.Manufacturer ?? candidate.DeviceManufacturer,
+            OldVersion = candidate.CurrentVersion,
+            NewVersion = candidate.AvailableVersion,
+            SourceId = candidate.SourceId,
+            PackageTitle = candidate.Title,
+            SourceUrl = candidate.InfoUrl ?? "",
+            CompatibilityResult = candidate.Compatibility.ToString()
+        };
+
+        try
+        {
+            var fullPath = Path.GetFullPath(packagePath);
+            var cacheRoot = Path.GetFullPath(Path.Combine(AppPaths.DataDirectory, "driver-cache")) + Path.DirectorySeparatorChar;
+            if (!File.Exists(fullPath) || !fullPath.StartsWith(cacheRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Error = LocalizationManager.Instance.Get("Drivers_Install_NoResult");
+                record.InstallResult = "failed";
+                record.Error = result.Error;
+                return await SaveRecordAsync(record, result).ConfigureAwait(false);
+            }
+
+            await using (var stream = File.OpenRead(fullPath))
+            {
+                record.PackageSha256 = Convert.ToHexString(await SHA256.HashDataAsync(stream, ct).ConfigureAwait(false));
+            }
+            record.DownloadResult = "local";
+
+            if (progress is not null)
+                progress.Report(new DriverDownloadProgress { Stage = LocalizationManager.Instance.Get("Drivers_Progress_WaitingUac") });
+
+            var nonce = DriverInstallProtocol.NewNonce();
+            var kind = candidate.PackageKind switch
+            {
+                DriverPackageKind.Executable => "exe",
+                DriverPackageKind.Msi => "msi",
+                DriverPackageKind.ZipInf => "zip",
+                DriverPackageKind.Inf => "inf",
+                _ => ""
+            };
+            var ids = string.Join(",", candidate.HardwareIds);
+            var started = await _elevation.RunElevatedAsync(
+                new[] { "installpackage", nonce, kind, fullPath, ids, candidate.ExpectedPublisher }, ct).ConfigureAwait(false);
+            if (!started && !File.Exists(DriverInstallProtocol.ResultFilePath))
+            {
+                result.Error = LocalizationManager.Instance.Get("Drivers_Install_UacCanceled");
+                record.InstallResult = "uac-canceled";
+                record.Error = result.Error;
+                return await SaveRecordAsync(record, result).ConfigureAwait(false);
+            }
+            result = await ReadInstallResultAsync(nonce, candidate, ct).ConfigureAwait(false);
+            if (result.Succeeded && verifyAsync is not null)
+                result = await verifyAsync(result, ct).ConfigureAwait(false);
+            record.InstallResult = result.Succeeded ? "success" : "failed";
+            record.RebootRequired = result.RebootRequired;
+            record.Error = result.Error;
+        }
+        catch (OperationCanceledException)
+        {
+            result.Succeeded = false;
+            result.Error = LocalizationManager.Instance.Get("Drivers_Install_Canceled");
+            record.InstallResult = "canceled";
+            record.Error = result.Error;
+            await SaveRecordAsync(record, result).ConfigureAwait(false);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.Warning(ex, "Ошибка автономной установки драйвера {Candidate}", candidate.Id);
+            result.Succeeded = false;
+            result.Error = ex.Message;
+            record.InstallResult = "failed";
+            record.Error = ex.Message;
+        }
+        return await SaveRecordAsync(record, result).ConfigureAwait(false);
+    }
 
     public async Task<string> ExportReportAsync(DriverSearchResult result, CancellationToken ct = default)
     {
@@ -545,14 +634,25 @@ public sealed class DriverCenterService : IDriverCenterService
             }
 
             var infFiles = Directory.GetFiles(dir, "*.inf", SearchOption.AllDirectories);
-            if (infFiles.Length == 0)
-                return (false, LocalizationManager.Instance.Get("Drivers_Zip_NoInf"), "", "", "", "");
             var expectedIds = candidate.HardwareIds.Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
-            if (expectedIds.Count == 0)
-                return (false, LocalizationManager.Instance.Get("Drivers_Zip_NoHardwareMatch"), "", "", "", "");
             var infText = string.Join("\n", infFiles.Select(File.ReadAllText));
-            if (!expectedIds.Any(id => infText.Contains(id, StringComparison.OrdinalIgnoreCase)))
+            var hasHardwareMatch = infFiles.Length > 0 && expectedIds.Count > 0 &&
+                                   expectedIds.Any(id => infText.Contains(id, StringComparison.OrdinalIgnoreCase));
+            if (!hasHardwareMatch)
+            {
+                // Официальные пакеты ASUS (например, AMD Chipset) могут содержать
+                // не INF-файлы драйвера, а вложенный подписанный установщик с silentinstall.cmd.
+                var installer = InspectPackagedInstaller(dir, candidate.ExpectedPublisher);
+                if (installer.Found)
+                {
+                    if (!installer.Success)
+                        return (false, installer.Error, "", "", "", "");
+                    return (true, "", "Installer", installer.Signer, "Verified", installer.Note);
+                }
+                if (infFiles.Length == 0)
+                    return (false, LocalizationManager.Instance.Get("Drivers_Zip_NoInf"), "", "", "", "");
                 return (false, LocalizationManager.Instance.Get("Drivers_Zip_NoHardwareMatch"), "", "", "", "");
+            }
 
             var catFiles = Directory.GetFiles(dir, "*.cat", SearchOption.AllDirectories);
             if (catFiles.Length == 0)
@@ -587,6 +687,48 @@ public sealed class DriverCenterService : IDriverCenterService
     }
 
     private static DriverDownloadResult FailDownload(string error) => new() { Success = false, Error = error };
+
+    private static (bool Found, bool Success, string Error, string Signer, string Note) InspectPackagedInstaller(
+        string directory, string expectedPublisher)
+    {
+        foreach (var script in Directory.GetFiles(directory, "silentinstall.cmd", SearchOption.AllDirectories))
+        {
+            var scriptDirectory = Path.GetDirectoryName(script)!;
+            string text;
+            try { text = File.ReadAllText(script); }
+            catch { continue; }
+            var root = Path.GetFullPath(directory) + Path.DirectorySeparatorChar;
+            foreach (Match match in Regex.Matches(
+                         text,
+                         @"(?im)(?<![\w.-])(?<exe>[A-Za-z0-9_.\-]+\.exe)""?\s*(?<args>(?:/[A-Za-z]+(?:\s+|$))*)",
+                         RegexOptions.CultureInvariant))
+            {
+                var executable = match.Groups["exe"].Value;
+                var installerPath = Path.GetFullPath(Path.Combine(scriptDirectory, executable));
+                if (!installerPath.StartsWith(root, StringComparison.OrdinalIgnoreCase) || !File.Exists(installerPath))
+                    continue;
+
+                var args = Regex.Matches(match.Groups["args"].Value, @"/[A-Za-z]+", RegexOptions.CultureInvariant)
+                    .Select(m => m.Value).ToList();
+                if (args.Any(a => a is not ("/S" or "/s" or "/silent" or "/quiet" or "/qn" or "/norestart")))
+                    return (true, false, LocalizationManager.Instance.Get("Drivers_Zip_UnsupportedInstaller"),
+                        "", "");
+
+                var (status, _) = AuthenticodeVerifier.Verify(installerPath);
+                var signer = AuthenticodeInspector.GetSignerSubject(installerPath);
+                if (status != UpdateSignatureStatus.Valid)
+                    return (true, false, LocalizationManager.Instance.Get("Drivers_Zip_InstallerSignatureInvalid"),
+                        "", "");
+                if (!string.IsNullOrWhiteSpace(expectedPublisher) &&
+                    !AuthenticodeInspector.PublisherMatches(expectedPublisher, signer))
+                    return (true, false, LocalizationManager.Instance.Get("Drivers_Zip_PublisherMismatch"),
+                        "", "");
+                return (true, true, "", signer ?? "",
+                    LocalizationManager.Instance.Format("Drivers_Zip_PackagedInstallerNote", executable));
+            }
+        }
+        return (false, false, "", "", "");
+    }
 
     private static string SafeName(string value)
     {

@@ -1,6 +1,6 @@
 #define MyAppName "MEI PC Assistant"
 #ifndef AppVersion
-  #define AppVersion "0.1.2"
+#define AppVersion "0.1.3"
 #endif
 #define MyAppPublisher "MEI"
 #define MyAppURL "https://github.com/Empitne55/MEI-PC-Assistant"

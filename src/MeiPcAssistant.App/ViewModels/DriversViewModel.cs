@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Net.NetworkInformation;
 using MeiPcAssistant.Core.Contracts;
 using MeiPcAssistant.Core.Drivers;
 using MeiPcAssistant.Core.Localization;
@@ -27,6 +28,9 @@ public sealed class DriversViewModel : ViewModelBase
     private bool _searchCompleted;
     private bool _installStatusIsError;
     private bool _showInstallableOnly;
+    private bool _lastNetworkAvailable;
+    private bool _showOnlinePrompt;
+    private readonly System.Windows.Threading.DispatcherTimer _networkTimer;
     private string _deviceError = "";
     private string _devicesStatus;
     private string _updatesStatus;
@@ -37,12 +41,25 @@ public sealed class DriversViewModel : ViewModelBase
     private string _selectedSourceFilterLabel = "";
     private DriverSearchResult? _lastResult;
     private CancellationTokenSource? _operationCts;
+    private int _selectedTabIndex;
 
     public ObservableCollection<DeviceItemViewModel> Devices { get; } = new();
     public ObservableCollection<DeviceItemViewModel> MissingDrivers { get; } = new();
     public ObservableCollection<DriverCandidateItemViewModel> Candidates { get; } = new();
     public ObservableCollection<DriverHistoryItemViewModel> History { get; } = new();
     public ObservableCollection<string> SourceFilters { get; } = new();
+    public OfflineDriversViewModel Offline { get; }
+
+    public int SelectedTabIndex
+    {
+        get => _selectedTabIndex;
+        set
+        {
+            if (!SetProperty(ref _selectedTabIndex, value)) return;
+            if (value == 1 && !Offline.IsBusy && !Offline.HasScanned)
+                _ = Offline.ScanAsync();
+        }
+    }
 
     public bool IsLoading
     {
@@ -85,6 +102,11 @@ public sealed class DriversViewModel : ViewModelBase
     public bool ShowHistoryEmpty => !HasHistory;
     public bool HasQueue => _queue.Count > 0;
     public bool HasInstallStatus => !string.IsNullOrWhiteSpace(InstallStatus);
+    public bool ShowOnlinePrompt
+    {
+        get => _showOnlinePrompt;
+        private set => SetProperty(ref _showOnlinePrompt, value);
+    }
     public int QueueCount => _queue.Count;
 
     public string SourcesSummary => _lastResult is null
@@ -159,6 +181,7 @@ public sealed class DriversViewModel : ViewModelBase
     public AsyncRelayCommand RefreshCommand { get; }
     public AsyncRelayCommand CheckUpdatesCommand { get; }
     public AsyncRelayCommand ExportReportCommand { get; }
+    public AsyncRelayCommand GoOnlineCommand { get; }
     public RelayCommand CancelOperationCommand { get; }
     public RelayCommand OpenWindowsUpdateCommand { get; }
     public RelayCommand<DeviceItemViewModel> OpenDeviceSourceCommand { get; }
@@ -169,6 +192,7 @@ public sealed class DriversViewModel : ViewModelBase
     public DriversViewModel(
         IDeviceInventoryService inventory,
         IDriverCenterService center,
+        IOfflineDriverService offlineService,
         IHardwareInfoService hardware,
         IWindowsInfoService windows,
         IExternalLinkService links)
@@ -185,16 +209,26 @@ public sealed class DriversViewModel : ViewModelBase
         _selectedSourceFilter = _allSourcesLabel;
         _selectedSourceFilterLabel = _allSourcesLabel;
         SourceFilters.Add(_allSourcesLabel);
+        Offline = new OfflineDriversViewModel(offlineService);
 
         RefreshCommand = new AsyncRelayCommand(LoadDevicesAsync, () => !IsBusy);
         CheckUpdatesCommand = new AsyncRelayCommand(CheckUpdatesAsync, () => !IsBusy);
         ExportReportCommand = new AsyncRelayCommand(ExportReportAsync, () => !IsBusy);
+        GoOnlineCommand = new AsyncRelayCommand(GoOnlineAsync, () => !IsBusy);
         CancelOperationCommand = new RelayCommand(CancelOperation);
         OpenWindowsUpdateCommand = new RelayCommand(OpenWindowsUpdate);
         OpenDeviceSourceCommand = new RelayCommand<DeviceItemViewModel>(OpenDeviceSource);
         OpenCandidateSourceCommand = new RelayCommand<DriverCandidateItemViewModel>(OpenCandidateSource);
         ToggleQueueCommand = new RelayCommand<DriverCandidateItemViewModel>(ToggleQueue, item => item?.CanInstall == true && !IsBusy);
         ClearQueueCommand = new RelayCommand(ClearQueue, () => !IsBusy && _queue.Count > 0);
+
+        _lastNetworkAvailable = NetworkInterface.GetIsNetworkAvailable();
+        _networkTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(8)
+        };
+        _networkTimer.Tick += (_, _) => CheckNetworkTransition();
+        _networkTimer.Start();
 
         _ = LoadDevicesAsync();
         _ = LoadHistoryAsync();
@@ -208,6 +242,7 @@ public sealed class DriversViewModel : ViewModelBase
         RefreshCommand.RaiseCanExecuteChanged();
         CheckUpdatesCommand.RaiseCanExecuteChanged();
         ExportReportCommand.RaiseCanExecuteChanged();
+        GoOnlineCommand.RaiseCanExecuteChanged();
         ClearQueueCommand.RaiseCanExecuteChanged();
         System.Windows.Input.CommandManager.InvalidateRequerySuggested();
     }
@@ -344,7 +379,27 @@ public sealed class DriversViewModel : ViewModelBase
         await InstallItemsAsync(items, isQueue: true);
     }
 
-    private async Task InstallItemsAsync(IReadOnlyList<DriverCandidateItemViewModel> items, bool isQueue)
+    public IReadOnlyList<DriverCandidateItemViewModel> GetInstallableUpdates() =>
+        _allCandidates.Where(c => c.CanBatchUpdate).ToList();
+
+    public IReadOnlyList<DriverCandidateItemViewModel> GetSelectedUpdates() =>
+        _allCandidates.Where(c => c.CanBatchUpdate && c.IsSelected).ToList();
+
+    public async Task InstallBatchAsync(bool onlySelected)
+    {
+        if (IsBusy) return;
+        var items = onlySelected ? GetSelectedUpdates() : GetInstallableUpdates();
+        if (items.Count == 0)
+        {
+            InstallStatus = LocalizationManager.Instance.Get("Drivers_NoInstallableUpdates");
+            InstallStatusIsError = true;
+            return;
+        }
+        await InstallItemsAsync(items, isQueue: false, batch: true);
+    }
+
+    private async Task InstallItemsAsync(
+        IReadOnlyList<DriverCandidateItemViewModel> items, bool isQueue, bool batch = false)
     {
         if (items.Count == 0 || IsBusy) return;
         IsInstalling = true;
@@ -362,9 +417,11 @@ public sealed class DriversViewModel : ViewModelBase
             for (var i = 0; i < items.Count; i++)
             {
                 var item = items[i];
-                InstallStatus = isQueue
-                    ? L.Format("Drivers_QueueProgressFormat", i + 1, items.Count, item.Title)
-                    : L.Get("Drivers_InstallInProgress");
+                InstallStatus = batch
+                    ? L.Format("Drivers_BatchProgressFormat", i + 1, items.Count, item.Title)
+                    : isQueue
+                        ? L.Format("Drivers_QueueProgressFormat", i + 1, items.Count, item.Title)
+                        : L.Get("Drivers_InstallInProgress");
                 InstallStatusIsError = false;
                 var progress = new Progress<DriverDownloadProgress>(p =>
                 {
@@ -406,6 +463,17 @@ public sealed class DriversViewModel : ViewModelBase
                 InstallStatus = canceled
                     ? L.Get("Drivers_Install_Canceled")
                     : L.Format("Drivers_QueueCompletedFormat", successes, failures);
+                InstallStatusIsError = canceled || failures > 0;
+            }
+            else if (batch)
+            {
+                InstallStatus = canceled
+                    ? L.Format("Drivers_InstallBatchCanceledFormat", successes, failures)
+                    : L.Format("Drivers_InstallBatchSummaryFormat", successes, failures);
+                if (anyReboot)
+                    InstallStatus += " " + L.Get("Drivers_BatchRebootNote");
+                if (!string.IsNullOrWhiteSpace(lastError))
+                    InstallStatus += " " + lastError;
                 InstallStatusIsError = canceled || failures > 0;
             }
             else if (successes > 0)
@@ -472,6 +540,26 @@ public sealed class DriversViewModel : ViewModelBase
             InstallStatus = LocalizationManager.Instance.Format("Drivers_ExportFailedFormat", ex.Message);
             InstallStatusIsError = true;
         }
+    }
+
+    private void CheckNetworkTransition()
+    {
+        var available = NetworkInterface.GetIsNetworkAvailable();
+        if (!_lastNetworkAvailable && available && SelectedTabIndex == 1)
+        {
+            _lastNetworkAvailable = true;
+            ShowOnlinePrompt = true;
+            UpdatesStatus = LocalizationManager.Instance.Get("Drivers_UpdateStatus_NotChecked");
+            return;
+        }
+        _lastNetworkAvailable = available;
+    }
+
+    private async Task GoOnlineAsync()
+    {
+        ShowOnlinePrompt = false;
+        SelectedTabIndex = 0;
+        await CheckUpdatesAsync();
     }
 
     private void CancelOperation()
@@ -607,8 +695,10 @@ public sealed class DriversViewModel : ViewModelBase
                          .ThenByDescending(c => c.IsUpdateAvailable)
                          .ThenBy(c => c.Title, StringComparer.InvariantCultureIgnoreCase))
             {
-                _allCandidates.Add(new DriverCandidateItemViewModel(
-                    candidate, queuedIds.Contains(candidate.Id)));
+                var candidateItem = new DriverCandidateItemViewModel(
+                    candidate, queuedIds.Contains(candidate.Id));
+                candidateItem.PropertyChanged += OnCandidatePropertyChanged;
+                _allCandidates.Add(candidateItem);
             }
         }
 
@@ -633,6 +723,12 @@ public sealed class DriversViewModel : ViewModelBase
         _queue.AddRange(_allCandidates.Where(c => c.IsQueued));
         UpdateQueueState();
         ApplyFilter();
+    }
+
+    private void OnCandidatePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DriverCandidateItemViewModel.IsSelected))
+            System.Windows.Input.CommandManager.InvalidateRequerySuggested();
     }
 
     private void ApplyFilter()

@@ -300,6 +300,69 @@ public static class BuiltInSoftwareCatalog
             Category = SoftwareCategory.Runtimes,
             IconGlyph = "⬡",
             License = "MIT"
+        },
+        new SoftwareCatalogItem
+        {
+            Id = "vpn-hiddify",
+            NameRu = "Hiddify",
+            NameEn = "Hiddify",
+            DescriptionRu = "Кроссплатформенный прокси-клиент с поддержкой Sing-box, Xray и современных протоколов.",
+            DescriptionEn = "Cross-platform proxy client with Sing-box, Xray and modern protocol support.",
+            Developer = "Hiddify",
+            OfficialUrl = "https://github.com/hiddify/hiddify-app",
+            RepositoryUrl = "https://github.com/hiddify/hiddify-app",
+            DownloadUrl = "https://github.com/hiddify/hiddify-app/releases",
+            InstallMethod = SoftwareInstallMethod.OfficialLink,
+            Category = SoftwareCategory.Vpn,
+            IconGlyph = "⇄",
+            License = "GPL-3.0"
+        },
+        new SoftwareCatalogItem
+        {
+            Id = "vpn-karing",
+            NameRu = "Karing",
+            NameEn = "Karing",
+            DescriptionRu = "Прокси-утилита с поддержкой правил маршрутизации Clash/Sing-box.",
+            DescriptionEn = "Proxy utility with Clash/Sing-box routing rule support.",
+            Developer = "KaringX",
+            OfficialUrl = "https://github.com/KaringX/karing",
+            RepositoryUrl = "https://github.com/KaringX/karing",
+            DownloadUrl = "https://github.com/KaringX/karing/releases",
+            InstallMethod = SoftwareInstallMethod.OfficialLink,
+            Category = SoftwareCategory.Vpn,
+            IconGlyph = "⇄"
+        },
+        new SoftwareCatalogItem
+        {
+            Id = "vpn-throne",
+            NameRu = "Throne",
+            NameEn = "Throne",
+            DescriptionRu = "Кроссплатформенная GUI-утилита для прокси на основе Sing-box.",
+            DescriptionEn = "Cross-platform GUI proxy utility powered by Sing-box.",
+            Developer = "Throne Project",
+            OfficialUrl = "https://github.com/throneproj/Throne",
+            RepositoryUrl = "https://github.com/throneproj/Throne",
+            DownloadUrl = "https://github.com/throneproj/Throne/releases",
+            InstallMethod = SoftwareInstallMethod.OfficialLink,
+            Category = SoftwareCategory.Vpn,
+            IconGlyph = "⇄",
+            License = "GPL-3.0"
+        },
+        new SoftwareCatalogItem
+        {
+            Id = "vpn-v2rayn",
+            NameRu = "v2rayN",
+            NameEn = "v2rayN",
+            DescriptionRu = "GUI-клиент для Windows с поддержкой Xray, Sing-box и других ядер.",
+            DescriptionEn = "Windows GUI client with Xray, Sing-box and other core support.",
+            Developer = "2dust",
+            OfficialUrl = "https://github.com/2dust/v2rayN",
+            RepositoryUrl = "https://github.com/2dust/v2rayN",
+            DownloadUrl = "https://github.com/2dust/v2rayN/releases",
+            InstallMethod = SoftwareInstallMethod.OfficialLink,
+            Category = SoftwareCategory.Vpn,
+            IconGlyph = "⇄",
+            License = "GPL-3.0"
         }
     };
 }

@@ -2,6 +2,7 @@ using System.IO;
 using System.Text;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Security.Principal;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -30,9 +31,12 @@ public partial class App : Application
     private static bool _selfTestDrivers;
     private static bool _selfTestCatalog;
     private static bool _selfTestUpdate;
+    private static bool _selfTestOffline;
+    private static bool _selfTestOfflineInstall;
     private static bool _backgroundCheck;
     private static bool _trayMode;
     private static bool _openDrivers;
+    private static bool _skipElevationPrompt;
     private static string? _languageArg;
 
     private TrayIconService? _tray;
@@ -50,6 +54,20 @@ public partial class App : Application
         Services = MeiServices.CreateServiceProvider();
         InitializeLocalization(Services);
         VerifyPendingUpdate(Services);
+
+        if (!IsElevated()
+            && !_selfTest
+            && !_selfTestMonitoring
+            && !_selfTestDrivers
+            && !_selfTestCatalog
+            && !_selfTestUpdate
+            && !_selfTestOffline
+            && !_backgroundCheck
+            && !_skipElevationPrompt
+            && !TryRestartElevated(e.Args))
+        {
+            return;
+        }
 
         if (_selfTest)
         {
@@ -78,6 +96,12 @@ public partial class App : Application
         if (_selfTestUpdate)
         {
             RunSelfTestUpdate(Services);
+            return;
+        }
+
+        if (_selfTestOffline)
+        {
+            RunSelfTestOffline(Services);
             return;
         }
 
@@ -132,6 +156,13 @@ public partial class App : Application
                 case "--self-test-update":
                     _selfTestUpdate = true;
                     break;
+                case "--self-test-offline":
+                    _selfTestOffline = true;
+                    break;
+                case "--self-test-offline-install":
+                    _selfTestOffline = true;
+                    _selfTestOfflineInstall = true;
+                    break;
                 case "--background-check":
                     _backgroundCheck = true;
                     break;
@@ -141,10 +172,81 @@ public partial class App : Application
                 case "--open-drivers":
                     _openDrivers = true;
                     break;
+                case "--skip-elevation-prompt":
+                    _skipElevationPrompt = true;
+                    break;
                 case "--lang" when i + 1 < args.Length:
                     _languageArg = args[++i];
                     break;
             }
+        }
+    }
+
+    private static bool IsElevated()
+    {
+        try
+        {
+            using var identity = WindowsIdentity.GetCurrent();
+            return new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Приложение должно работать с правами администратора для установки драйверов.
+    /// Показываем понятное объяснение до системного UAC и перезапускаем процесс с повышением.
+    /// Текущий процесс всегда завершается; вызывающий код продолжает работу только в повышенном процессе.
+    /// </summary>
+    private static bool TryRestartElevated(string[] args)
+    {
+        var L = LocalizationManager.Instance;
+        var answer = MessageBox.Show(
+            L.Get("Elevation_Message"),
+            L.Get("Elevation_Title"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question,
+            MessageBoxResult.Yes);
+        if (answer != MessageBoxResult.Yes)
+        {
+            MessageBox.Show(
+                L.Get("Elevation_Declined"),
+                L.Get("Elevation_Title"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            if (Current is App app) app.Shutdown(0);
+            return false;
+        }
+
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exe))
+                throw new InvalidOperationException("Executable path is unavailable.");
+
+            var psi = new ProcessStartInfo(exe)
+            {
+                UseShellExecute = true,
+                Verb = "runas",
+                WorkingDirectory = AppContext.BaseDirectory
+            };
+            foreach (var arg in args)
+                psi.ArgumentList.Add(arg);
+            Process.Start(psi);
+            if (Current is App current) current.Shutdown(0);
+            return false;
+        }
+        catch (Exception ex)
+        {
+            var canceled = ex is Win32Exception { NativeErrorCode: 1223 };
+            var message = canceled
+                ? L.Get("Elevation_Declined")
+                : L.Format("Elevation_ErrorFormat", ex.Message);
+            MessageBox.Show(message, L.Get("Elevation_Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            if (Current is App app) app.Shutdown(1);
+            return false;
         }
     }
 
@@ -309,6 +411,75 @@ public partial class App : Application
             File.WriteAllText(
                 Path.Combine(AppContext.BaseDirectory, "drivers-self-test.log"),
                 "FAIL" + Environment.NewLine + ex);
+        }
+        Shutdown(exitCode);
+    }
+
+    /// <summary>
+    /// Головная проверка автономного каталога драйверов. С флагом
+    /// --self-test-offline-install устанавливает все найденные подходящие пакеты
+    /// и проверяет состояние устройств повторным сканированием.
+    /// </summary>
+    private void RunSelfTestOffline(IServiceProvider sp)
+    {
+        var logPath = Path.Combine(AppContext.BaseDirectory, "offline-self-test.log");
+        var exitCode = 0;
+        try
+        {
+            var offline = sp.GetRequiredService<IOfflineDriverService>();
+            var status = offline.GetStatusAsync().GetAwaiter().GetResult();
+            var sb = new StringBuilder();
+            sb.AppendLine($"available={status.IsAvailable}");
+            sb.AppendLine($"packages={status.PackageCount}");
+            sb.AppendLine($"total_bytes={status.TotalBytes}");
+            sb.AppendLine($"excluded={status.ExclusionCount}");
+            if (!string.IsNullOrWhiteSpace(status.Error))
+                sb.AppendLine("error=" + status.Error);
+            var matches = offline.ScanAsync().GetAwaiter().GetResult();
+            sb.AppendLine($"matches={matches.Count}");
+            foreach (var match in matches)
+            {
+                sb.AppendLine(
+                    $"  - {match.Device.Name} | {match.Device.InstanceId} | state={match.State} | " +
+                    $"installable={match.IsInstallable} | package={match.Package?.Id ?? "-"} | " +
+                    $"hwid={match.MatchingHardwareId}");
+            }
+            if (!status.IsAvailable)
+                exitCode = 1;
+            if (_selfTestOfflineInstall)
+            {
+                var installable = matches.Where(m => m.IsInstallable).ToList();
+                sb.AppendLine($"installable={installable.Count}");
+                var successes = 0;
+                var failures = 0;
+                foreach (var match in installable)
+                {
+                    var result = offline.InstallAsync(match, null, CancellationToken.None).GetAwaiter().GetResult();
+                    if (result.Succeeded) successes++;
+                    else failures++;
+                    sb.AppendLine(
+                        $"  install {match.Device.Name} [{match.Device.InstanceId}]: " +
+                        $"success={result.Succeeded} reboot={result.RebootRequired} " +
+                        $"error={result.Error ?? ""}");
+                }
+                var after = offline.ScanAsync().GetAwaiter().GetResult();
+                sb.AppendLine($"after_matches={after.Count}");
+                sb.AppendLine($"after_installable={after.Count(m => m.IsInstallable)}");
+                foreach (var match in after)
+                {
+                    sb.AppendLine(
+                        $"  after: {match.Device.Name} | {match.Device.InstanceId} | state={match.State} | " +
+                        $"version={match.Device.DriverVersion} | installable={match.IsInstallable}");
+                }
+                if (installable.Count == 0 || failures > 0 || successes == 0)
+                    exitCode = 1;
+            }
+            File.WriteAllText(logPath, sb.ToString());
+        }
+        catch (Exception ex)
+        {
+            exitCode = 1;
+            File.WriteAllText(logPath, "FAIL" + Environment.NewLine + ex);
         }
         Shutdown(exitCode);
     }

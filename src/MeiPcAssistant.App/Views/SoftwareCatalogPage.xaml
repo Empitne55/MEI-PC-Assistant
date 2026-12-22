@@ -78,8 +78,18 @@
                                     <Button Content="{loc:Loc Software_Install}"
                                             Tag="{Binding}" Click="OnInstallClick"
                                             Visibility="{Binding IsWinget, Converter={StaticResource BoolToVisibility}}"/>
+                                    <Button Content="{loc:Loc Software_Repository}"
+                                            Command="{Binding DataContext.OpenRepositoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Visibility="{Binding HasRepositoryLinks, Converter={StaticResource BoolToVisibility}}"/>
+                                    <Button Content="{loc:Loc Software_Download}"
+                                            Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                            Command="{Binding DataContext.OpenDownloadCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Visibility="{Binding HasRepositoryLinks, Converter={StaticResource BoolToVisibility}}"/>
                                     <Button Content="{loc:Loc Software_OpenSite}"
                                             Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                            Visibility="{Binding ShowStandardOpenSite, Converter={StaticResource BoolToVisibility}}"
                                             Command="{Binding DataContext.OpenOfficialCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>

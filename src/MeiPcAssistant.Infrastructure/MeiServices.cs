@@ -49,6 +49,7 @@ public static class MeiServices
         services.AddSingleton<IDriverSource, AmdDriverSource>();
         services.AddSingleton<IDriverSource, AsusDriverSource>();
         services.AddSingleton<IDriverCenterService, DriverCenterService>();
+        services.AddSingleton<IOfflineDriverService, OfflineDriverService>();
         services.AddSingleton<IExternalLinkService, ExternalLinkService>();
         services.AddSingleton<IAppUpdateService, GitHubAppUpdateService>();
         services.AddSingleton<ISoftwareCatalogService, SoftwareCatalogService>();

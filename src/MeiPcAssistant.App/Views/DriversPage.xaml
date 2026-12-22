@@ -3,10 +3,62 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="clr-namespace:MeiPcAssistant.App.Localization"
              xmlns:controls="clr-namespace:MeiPcAssistant.App.Controls">
-    <ScrollViewer>
-        <StackPanel>
-            <controls:PageHeader Title="{loc:Loc Drivers_Title}" Subtitle="{loc:Loc Drivers_Subtitle}"
-                                 Glyph="&#xE964;" Margin="0,0,0,16"/>
+    <UserControl.Resources>
+        <Style x:Key="DriverTabControl" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TabPanel IsItemsHost="True" Margin="0,0,0,14" HorizontalAlignment="Left"/>
+                            <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DriverTabItem" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder" Background="{DynamicResource SurfaceSecondary}"
+                                BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="1"
+                                CornerRadius="10" Padding="16,9" Margin="0,0,8,0">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource AccentPrimary}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <controls:PageHeader Title="{loc:Loc Drivers_Title}" Subtitle="{loc:Loc Drivers_Subtitle}"
+                             Glyph="&#xE964;" Margin="0,0,0,16"/>
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}"
+                    Style="{StaticResource DriverTabControl}">
+            <TabItem Header="{loc:Loc Drivers_TabOnline}" Style="{StaticResource DriverTabItem}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
 
             <TextBlock Text="{Binding InstallStatus}" TextWrapping="Wrap" Margin="0,0,0,12"
                        Visibility="{Binding HasInstallStatus, Converter={StaticResource BoolToVisibility}}">
@@ -42,6 +94,11 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                             <Button Content="{loc:Loc Drivers_CheckUpdates}" Command="{Binding CheckUpdatesCommand}"/>
+                            <Button Content="{loc:Loc Drivers_UpdateAll}" Click="OnUpdateAllClick"
+                                    IsEnabled="{Binding IsNotBusy}" Margin="0,6,0,0"/>
+                            <Button Content="{loc:Loc Drivers_UpdateSelected}" Click="OnUpdateSelectedClick"
+                                    Style="{StaticResource GhostButton}" IsEnabled="{Binding IsNotBusy}"
+                                    Margin="0,6,0,0"/>
                             <Button Content="{loc:Loc Drivers_OpenWindowsUpdate}" Command="{Binding OpenWindowsUpdateCommand}"
                                     Style="{StaticResource GhostButton}" Margin="0,6,0,0"/>
                             <Button Content="{loc:Loc Drivers_ExportReport}" Command="{Binding ExportReportCommand}"
@@ -104,6 +161,11 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
+                                            <CheckBox Content="{loc:Loc Drivers_SelectForUpdate}"
+                                                      IsChecked="{Binding IsSelected}"
+                                                      IsEnabled="{Binding DataContext.IsNotBusy, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                       Visibility="{Binding CanBatchUpdate, Converter={StaticResource BoolToVisibility}}"
+                                                      Margin="0,0,0,6"/>
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                             <TextBlock Text="{Binding SourceName}" Style="{StaticResource Secondary}"
                                                        Margin="0,2,0,0"/>
@@ -277,6 +339,155 @@
                                TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
-        </StackPanel>
-    </ScrollViewer>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{loc:Loc Drivers_TabOffline}" Style="{StaticResource DriverTabItem}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource AccentCard}"
+                                Visibility="{Binding ShowOnlinePrompt, Converter={StaticResource BoolToVisibility}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{loc:Loc Drivers_OnlineAvailableText}" TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" Content="{loc:Loc Drivers_GoOnline}"
+                                        Command="{Binding GoOnlineCommand}" Margin="16,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource AccentCard}" DataContext="{Binding Offline}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource H2}" Text="{loc:Loc DriversOffline_IntroTitle}"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{loc:Loc DriversOffline_IntroText}"
+                                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding LibrarySummary}"
+                                                   TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock Style="{StaticResource Secondary}" Text="{Binding ExcludedSummary}"
+                                                   TextWrapping="Wrap" Margin="0,2,0,0"
+                                                   Visibility="{Binding HasExcluded, Converter={StaticResource BoolToVisibility}}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Button Content="{loc:Loc DriversOffline_Scan}" Command="{Binding ScanCommand}"/>
+                                        <Button Content="{loc:Loc DriversOffline_InstallSuitable}" Click="OnInstallOfflineSuitableClick"
+                                                Margin="0,6,0,0" IsEnabled="{Binding CanInstallSuitable}"/>
+                                        <Button Content="{loc:Loc DriversOffline_InstallSelected}" Click="OnInstallOfflineSelectedClick"
+                                                Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                                IsEnabled="{Binding CanInstallSelected}"/>
+                                        <Button Content="{loc:Loc Drivers_CancelOperation}" Click="OnOfflineCancelClick"
+                                                Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                                Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <ProgressBar IsIndeterminate="True" Height="3" Margin="0,12,0,0"
+                                             Foreground="{DynamicResource AccentPrimary}"
+                                             Background="{DynamicResource SurfaceSecondary}" BorderThickness="0"
+                                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+                                <TextBlock Text="{Binding ProgressText}" Style="{StaticResource Secondary}"
+                                           TextWrapping="Wrap" Margin="0,6,0,0"
+                                           Visibility="{Binding HasProgress, Converter={StaticResource BoolToVisibility}}"/>
+                                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                           Visibility="{Binding HasStatus, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource StatusSuccess}"/>
+                                            <Setter Property="FontSize" Value="13"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource StatusError}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}" DataContext="{Binding Offline}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource H2}" Text="{loc:Loc DriversOffline_ResultsTitle}"/>
+                                <TextBlock Text="{loc:Loc DriversOffline_Empty}" Style="{StaticResource Secondary}"
+                                           TextWrapping="Wrap" Margin="0,12,0,0"
+                                           Visibility="{Binding ShowItemsEmpty, Converter={StaticResource BoolToVisibility}}"/>
+                                <ItemsControl ItemsSource="{Binding ItemsView}" Margin="0,10,0,0">
+                                    <ItemsControl.GroupStyle>
+                                        <GroupStyle>
+                                            <GroupStyle.HeaderTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource H3}"
+                                                               Margin="0,10,0,6"/>
+                                                </DataTemplate>
+                                            </GroupStyle.HeaderTemplate>
+                                        </GroupStyle>
+                                    </ItemsControl.GroupStyle>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource InnerCard}" Margin="0,0,0,8">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <CheckBox Content="{loc:Loc Drivers_SelectForUpdate}"
+                                                                  IsChecked="{Binding IsSelected}"
+                                                                  Visibility="{Binding IsInstallable, Converter={StaticResource BoolToVisibility}}"
+                                                                  IsEnabled="{Binding DataContext.Offline.IsNotBusy, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                  Margin="0,0,0,6"/>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                        <TextBlock Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,2,0,0">
+                                                            <Run Text="{Binding CategoryText, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Manufacturer, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding StateText}" FontSize="12" Margin="0,4,0,0">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource StatusWarning}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsInstallable}" Value="False">
+                                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding VersionText}" Style="{StaticResource Secondary}"
+                                                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                        <TextBlock Text="{Binding PackageTitle}" FontWeight="SemiBold"
+                                                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                        <TextBlock Text="{Binding PackageFacts}" Style="{StaticResource Secondary}"
+                                                                   TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding HardwareIdText}" Style="{StaticResource Secondary}"
+                                                                   FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                                   Visibility="{Binding HasHardwareId, Converter={StaticResource BoolToVisibility}}"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                        <Button Content="{loc:Loc DriversOffline_InstallOne}"
+                                                                Click="OnInstallOfflineItemClick"
+                                                                Visibility="{Binding IsInstallable, Converter={StaticResource BoolToVisibility}}"
+                                                                IsEnabled="{Binding DataContext.Offline.IsNotBusy, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                                        <Button Content="{loc:Loc DriversOffline_Details}"
+                                                                Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                                                                Click="OnOfflineDetailsClick"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
 </UserControl>

@@ -9,5 +9,6 @@ public enum SoftwareCategory
     Communication,
     Office,
     Utilities,
-    Runtimes
+    Runtimes,
+    Vpn
 }

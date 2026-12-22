@@ -44,6 +44,11 @@ public sealed class SoftwareItemViewModel
     public string LicenseText { get; }
     public string CompatibilityText { get; }
     public string OfficialUrl => Item.OfficialUrl;
+    public string RepositoryUrl => Item.RepositoryUrl;
+    public string DownloadUrl => Item.DownloadUrl;
+    public bool HasRepositoryLinks =>
+        !string.IsNullOrWhiteSpace(Item.RepositoryUrl) && !string.IsNullOrWhiteSpace(Item.DownloadUrl);
+    public bool ShowStandardOpenSite => !HasRepositoryLinks;
     public string PackageId => Item.PackageId;
     public bool IsWinget => Item.InstallMethod == SoftwareInstallMethod.Winget;
     public bool IsOfficialLink => Item.InstallMethod == SoftwareInstallMethod.OfficialLink;

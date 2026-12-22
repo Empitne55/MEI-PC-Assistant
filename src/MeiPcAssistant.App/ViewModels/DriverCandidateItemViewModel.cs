@@ -9,6 +9,7 @@ namespace MeiPcAssistant.App.ViewModels;
 public sealed class DriverCandidateItemViewModel : INotifyPropertyChanged
 {
     private bool _isQueued;
+    private bool _isSelected;
 
     public DriverCandidateItemViewModel(DriverCandidate candidate, bool isQueued = false)
     {
@@ -74,6 +75,7 @@ public sealed class DriverCandidateItemViewModel : INotifyPropertyChanged
     public bool HasInfoUrl => !string.IsNullOrWhiteSpace(InfoUrl);
     public bool CanInstall => Candidate.IsInstallable
         && (Candidate.PackageKind != DriverPackageKind.WindowsUpdate || !string.IsNullOrWhiteSpace(Candidate.UpdateId));
+    public bool CanBatchUpdate => CanInstall && Candidate.IsUpdateAvailable;
     public string SearchText => $"{Title} {SourceName} {CategoryText} {Candidate.DeviceName} {Candidate.Manufacturer} {Candidate.Model} {Candidate.AvailableVersion}";
 
     public bool IsQueued
@@ -85,6 +87,17 @@ public sealed class DriverCandidateItemViewModel : INotifyPropertyChanged
             _isQueued = value;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsQueued)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(QueueActionText)));
+        }
+    }
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelected)));
         }
     }
 

@@ -98,6 +98,8 @@ public sealed class SoftwareCatalogViewModel : ViewModelBase
 
     public AsyncRelayCommand RefreshCommand { get; }
     public RelayCommand<SoftwareItemViewModel> OpenOfficialCommand { get; }
+    public RelayCommand<SoftwareItemViewModel> OpenRepositoryCommand { get; }
+    public RelayCommand<SoftwareItemViewModel> OpenDownloadCommand { get; }
 
     public SoftwareCatalogViewModel(
         ISoftwareCatalogService catalog,
@@ -116,6 +118,8 @@ public sealed class SoftwareCatalogViewModel : ViewModelBase
         BuildCategoryOptions(null);
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsRefreshing && !IsLoading);
         OpenOfficialCommand = new RelayCommand<SoftwareItemViewModel>(OpenOfficial);
+        OpenRepositoryCommand = new RelayCommand<SoftwareItemViewModel>(item => OpenUrl(item?.RepositoryUrl));
+        OpenDownloadCommand = new RelayCommand<SoftwareItemViewModel>(item => OpenUrl(item?.DownloadUrl));
 
         _ = LoadAsync();
     }
@@ -239,9 +243,14 @@ public sealed class SoftwareCatalogViewModel : ViewModelBase
 
     private void OpenOfficial(SoftwareItemViewModel? item)
     {
-        if (item is null || string.IsNullOrWhiteSpace(item.OfficialUrl)) return;
-        if (!_links.Open(item.OfficialUrl))
-            SetInstallStatus("Software_LinkFailed", item.OfficialUrl);
+        OpenUrl(item?.OfficialUrl);
+    }
+
+    private void OpenUrl(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return;
+        if (!_links.Open(url))
+            SetInstallStatus("Software_LinkFailed", url);
     }
 
     private void BuildCategoryOptions(SoftwareCategory? keep)
