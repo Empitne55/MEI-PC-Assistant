@@ -691,6 +691,7 @@ public sealed class DriversViewModel : ViewModelBase
         if (_lastResult is not null)
         {
             foreach (var candidate in _lastResult.Candidates
+                         .Where(IsActionableCandidate)
                          .OrderByDescending(c => c.IsInstallable)
                          .ThenByDescending(c => c.IsUpdateAvailable)
                          .ThenBy(c => c.Title, StringComparer.InvariantCultureIgnoreCase))
@@ -730,6 +731,9 @@ public sealed class DriversViewModel : ViewModelBase
         if (e.PropertyName == nameof(DriverCandidateItemViewModel.IsSelected))
             System.Windows.Input.CommandManager.InvalidateRequerySuggested();
     }
+
+    private static bool IsActionableCandidate(DriverCandidate candidate)
+        => candidate.IsUpdateAvailable || string.IsNullOrWhiteSpace(candidate.CurrentVersion);
 
     private void ApplyFilter()
     {
@@ -794,10 +798,10 @@ public sealed class DriversViewModel : ViewModelBase
             return;
         }
 
-        var text = _lastResult.Candidates.Count == 0
+        var text = _allCandidates.Count == 0
             ? L.Get("Drivers_NoCandidates")
             : L.Format("Drivers_SearchCompletedFormat",
-                _lastResult.Candidates.Count, _lastResult.FailedSourceCount);
+                _allCandidates.Count, _lastResult.FailedSourceCount);
         UpdatesStatus = text + " · " + L.Format("Drivers_CheckedAtFormat", _lastResult.CheckedAt);
         OnPropertyChanged(nameof(SourcesSummary));
         OnPropertyChanged(nameof(HasSourcesSummary));

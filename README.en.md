@@ -30,7 +30,7 @@ Desktop application for diagnostics and safe optimization of Windows 10/11 x64 P
 | Community (single "Open community" button) and developer support (DonateX) | implemented (stage 7 and UI follow-up) |
 | GitHub CI | build and manual release workflows; build, tests and installer |
 | Final QA, design system and UI follow-up | completed (stages 10–11: fixed partial apply/rollback errors, stale settings, exception handling, SQLite, update issues and installer Low integrity; added themes, autostart management, moved background settings into Settings, dashboard, expanded monitoring, a unified design system, Windows Update driver installation and an updated logo) |
-| QA of version 0.1.3 | Debug/Release — 0 errors and 0 warnings; `TestRunner` — **143 passed / 0 failed / 0 skipped**; UI verification of tabs, batch buttons and the offline catalog; Windows 10 VM results are in `docs/19-release-0.1.3-final-report.md` |
+| QA of version 0.1.3 | Debug/Release — 0 errors and 0 warnings; `TestRunner` — 152 tests: **145 passed / 7 skipped (HKCU) / 0 failed**; UI verification of tabs, batch buttons and the offline catalog; Windows 10 VM results are in `docs/19-release-0.1.3-final-report.md` |
 
 GPU overclocking/undervolting is out of scope for the current release. Windows 10 22H2 x64 was tested in a clean virtual machine; limitations and results are in `docs/19-release-0.1.3-final-report.md`.
 

@@ -266,11 +266,8 @@ internal static class Program
                 outcome.Error = "Пакет должен находиться в кэше загрузки приложения.";
                 return WritePackageOutcome(nonce, outcome);
             }
-            var ids = hardwareIdsCsv
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-            if (ids.Count == 0 || ids.Count > 64 || ids.Any(id => !Regex.IsMatch(id, @"^[A-Za-z0-9_&\\\.\-]+$")))
+            var ids = DriverInstallRules.NormalizeHardwareIds(hardwareIdsCsv);
+            if (!DriverInstallRules.IsValidHardwareIdList(ids))
             {
                 outcome.Error = "Некорректный список идентификаторов оборудования.";
                 return WritePackageOutcome(nonce, outcome);
@@ -323,7 +320,7 @@ internal static class Program
     private static void InstallZipPackage(
         string zipPath,
         string nonce,
-        List<string> hardwareIds,
+        IReadOnlyList<string> hardwareIds,
         string expectedPublisher,
         PackageOutcome outcome)
     {
@@ -674,10 +671,8 @@ internal static class Program
         var error = (stderrTask.GetAwaiter().GetResult() + " " + stdoutTask.GetAwaiter().GetResult()).Trim();
         // pnputil возвращает 259, если пакет уже установлен и обновлять нечего.
         // Это не ошибка: драйвер устройства уже соответствует INF из пакета.
-        var upToDate = code == 259 &&
-                       (error.Contains("up-to-date", StringComparison.OrdinalIgnoreCase) ||
-                        error.Contains("Added driver packages:  0", StringComparison.OrdinalIgnoreCase) ||
-                        error.Contains("Added driver packages: 0", StringComparison.OrdinalIgnoreCase));
+        // Вывод pnputil локализован (например, «Добавленные пакеты драйверов: 0»).
+        var upToDate = DriverInstallRules.IsPnputilAlreadyUpToDate(code, error);
         if (code is not (0 or 3010) && !upToDate)
             throw new InvalidOperationException($"pnputil завершился с кодом {code}: {(error.Length > 500 ? error[..500] : error)}");
         if (code == 3010) outcome.RebootRequired = true;

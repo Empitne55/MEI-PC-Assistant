@@ -104,6 +104,17 @@ public sealed class AsusDriverSource : IDriverSource
             var download = GetString(fileElement, "DownloadUrl", "Global");
             var release = GetString(fileElement, "ReleaseDate");
             var sha = GetString(fileElement, "sha256").ToUpperInvariant();
+            var installedChipsetVersion = categoryName.Equals("Chipset", StringComparison.OrdinalIgnoreCase)
+                                          && packageVendor.Equals("AMD", StringComparison.OrdinalIgnoreCase)
+                ? InstalledDriverSoftware.GetAmdChipsetVersion()
+                : null;
+            var currentVersion = string.IsNullOrWhiteSpace(installedChipsetVersion)
+                ? target?.DriverVersion ?? ""
+                : installedChipsetVersion;
+            var isUpdateAvailable = DriverParsing.IsVersionNewer(currentVersion, version);
+            // Уже установленная версия или пакет старше установленного не показываем
+            // как доступное обновление: пользователю нечего устанавливать.
+            if (!string.IsNullOrWhiteSpace(currentVersion) && !isUpdateAvailable) continue;
 
             candidates.Add(new DriverCandidate
             {
@@ -115,7 +126,7 @@ public sealed class AsusDriverSource : IDriverSource
                 DeviceInstanceId = target?.InstanceId ?? "",
                 DeviceCategory = deviceCategory.Value.ToString(),
                 DeviceManufacturer = target?.Manufacturer ?? "ASUS",
-                CurrentVersion = target?.DriverVersion ?? "",
+                CurrentVersion = currentVersion,
                 AvailableVersion = version,
                 ReleaseDate = DriverParsing.TryParseReleaseDate(release, out var releaseDate)
                     ? releaseDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
@@ -135,7 +146,7 @@ public sealed class AsusDriverSource : IDriverSource
                     ? LocalizationManager.Instance.Get("Drivers_Compat_NeedsPackageInspection")
                     : LocalizationManager.Instance.Get("Drivers_Compat_NoTargetDevice"),
                 IsInstallable = hardwareIds.Count > 0,
-                IsUpdateAvailable = DriverParsing.IsVersionNewer(target?.DriverVersion, version),
+                IsUpdateAvailable = isUpdateAvailable,
                 Notes = LocalizationManager.Instance.Get("Drivers_AsusZipNote"),
                 HardwareIds = hardwareIds
             });

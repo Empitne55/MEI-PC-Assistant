@@ -892,7 +892,7 @@
     <value>Проверка источников драйверов...</value>
   </data>
   <data name="Drivers_NoUpdatesFound" xml:space="preserve">
-    <value>В Windows Update не найдено обновлений драйверов.</value>
+    <value>Подходящих обновлений драйверов не найдено.</value>
   </data>
   <data name="Drivers_UpdatesFound" xml:space="preserve">
     <value>Найдено обновлений драйверов: {0}</value>
