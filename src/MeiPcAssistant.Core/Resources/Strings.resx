@@ -892,7 +892,7 @@
     <value>Checking driver sources...</value>
   </data>
   <data name="Drivers_NoUpdatesFound" xml:space="preserve">
-    <value>No driver updates found in Windows Update.</value>
+    <value>No matching driver updates were found.</value>
   </data>
   <data name="Drivers_UpdatesFound" xml:space="preserve">
     <value>Found driver updates: {0}</value>

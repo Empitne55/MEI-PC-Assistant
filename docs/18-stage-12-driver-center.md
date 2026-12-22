@@ -124,6 +124,9 @@ Hiddify, Karing, Throne и v2rayN. Для них доступны две кно�
 
 - Unit-тесты (TestRunner): **143 passed, 0 failed, 0 skipped** после добавления
   Stage 12 (тест HKCU запускался вне песочницы).
+- После микро-исправления 0.1.3: 152 теста — **145 passed, 7 skipped**
+  (HKCU-тесты без доступа к реестру), **0 failed**; сборки Debug/Release без
+  ошибок и предупреждений.
 - `dotnet build` Debug/Release: 0 ошибок, 0 предупреждений.
 - UI-проверка: вкладки `Online center | Offline drivers`; кнопки `Update all`,
   `Update selected`, `Install selected`; офлайн-каталог показывает 1 пакет
@@ -135,8 +138,8 @@ Hiddify, Karing, Throne и v2rayN. Для них доступны две кно�
   `ACPI\QEMU0002` (QEMU FwCfg) через helper; VirtIO Ethernet уже был актуален.
   После установки повторный скан: 0 доступных установок, оба устройства
   `Current`.
-- Итоговый установщик 0.1.3: размер **81 842 420 байт**, SHA-256
-  **1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B**,
+- Итоговый установщик 0.1.3 после микро-исправления: размер **81 849 736 байт**,
+  SHA-256 **3CA65CCD2A4D0C81DF689716D18DA29C5B231175CCE0F0084986B36BF60C5D60**,
   FileVersion 0.1.3.0.
 - Проверка в чистой Windows 10 VM и итоги релиза — в
   `docs/19-release-0.1.3-final-report.md`.

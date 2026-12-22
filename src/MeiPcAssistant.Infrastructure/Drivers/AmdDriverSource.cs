@@ -65,11 +65,14 @@ public sealed class AmdDriverSource : IDriverSource
                     if (match.Success)
                     {
                         var version = match.Groups[1].Value;
+                        var installedVersion = InstalledDriverSoftware.GetAmdChipsetVersion();
+                        var isUpdateAvailable = DriverParsing.IsVersionNewer(installedVersion, version);
                         var targetDevice = context.Devices.FirstOrDefault(d =>
                             d.Category == Core.Enums.DeviceCategory.Chipset
                             && (d.Manufacturer.Contains("AMD", StringComparison.OrdinalIgnoreCase)
                                 || d.Manufacturer.Contains("Advanced Micro Devices", StringComparison.OrdinalIgnoreCase)))
                             ?? context.Devices.FirstOrDefault(d => d.Category == Core.Enums.DeviceCategory.Chipset);
+                        if (!isUpdateAvailable) goto GpuCandidates;
                         candidates.Add(new DriverCandidate
                         {
                             Id = "amd:chipset:" + version,
@@ -80,7 +83,7 @@ public sealed class AmdDriverSource : IDriverSource
                             DeviceInstanceId = targetDevice?.InstanceId ?? "",
                             DeviceCategory = "Chipset",
                             DeviceManufacturer = targetDevice?.Manufacturer ?? "AMD",
-                            CurrentVersion = "",
+                            CurrentVersion = installedVersion ?? "",
                             AvailableVersion = version,
                             Manufacturer = "AMD",
                             Model = chipset,
@@ -92,7 +95,10 @@ public sealed class AmdDriverSource : IDriverSource
                             Compatibility = DriverCompatibility.ConfirmedByVendor,
                             CompatibilityReason = LocalizationManager.Instance.Get("Drivers_Compat_VendorConfirmed"),
                             IsInstallable = true,
-                            Notes = LocalizationManager.Instance.Get("Drivers_CurrentVersionUnknown"),
+                            Notes = string.IsNullOrWhiteSpace(installedVersion)
+                                ? LocalizationManager.Instance.Get("Drivers_CurrentVersionUnknown")
+                                : LocalizationManager.Instance.Format("Drivers_CurrentVersionNote", installedVersion, version),
+                            IsUpdateAvailable = isUpdateAvailable,
                             HardwareIds = targetDevice?.HardwareIds ?? Array.Empty<string>()
                         });
                     }
@@ -108,6 +114,7 @@ public sealed class AmdDriverSource : IDriverSource
             }
         }
 
+GpuCandidates:
         if (gpu is not null)
         {
             try
