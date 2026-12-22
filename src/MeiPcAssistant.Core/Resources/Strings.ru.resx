@@ -962,6 +962,52 @@
   <data name="Drivers_InstallInProgress" xml:space="preserve">
     <value>Установка драйвера... Подтвердите запрос UAC и дождитесь завершения.</value>
   </data>
+  <data name="Drivers_UpdateAll" xml:space="preserve">
+    <value>Обновить всё</value>
+  </data>
+  <data name="Drivers_UpdateSelected" xml:space="preserve">
+    <value>Обновить выбранные</value>
+  </data>
+  <data name="Drivers_SelectForUpdate" xml:space="preserve">
+    <value>Выбрать для обновления</value>
+  </data>
+  <data name="Drivers_ConfirmBatch" xml:space="preserve">
+    <value>Установить следующие драйверы ({0})?
+
+{1}
+
+Перед установкой пакеты будут скачаны и проверены. Для каждого установщика потребуется подтверждение UAC. Продолжить?</value>
+  </data>
+  <data name="Drivers_NoInstallableUpdates" xml:space="preserve">
+    <value>Нет доступных обновлений для установки.</value>
+  </data>
+  <data name="Drivers_BatchProgressFormat" xml:space="preserve">
+    <value>Установка {0} из {1}: {2}</value>
+  </data>
+  <data name="Drivers_InstallBatchSummaryFormat" xml:space="preserve">
+    <value>Установка завершена: успешно {0}, с ошибками {1}.</value>
+  </data>
+  <data name="Drivers_InstallBatchCanceledFormat" xml:space="preserve">
+    <value>Установка отменена: успешно {0}, с ошибками {1}. Оставшиеся драйверы не устанавливались.</value>
+  </data>
+  <data name="Drivers_BatchRebootNote" xml:space="preserve">
+    <value>Требуется перезагрузка Windows.</value>
+  </data>
+  <data name="Drivers_OnlineAvailableText" xml:space="preserve">
+    <value>Появилось подключение к интернету. Перейти в онлайн-центр и выполнить полное сканирование драйверов?</value>
+  </data>
+  <data name="Drivers_GoOnline" xml:space="preserve">
+    <value>Перейти в онлайн-центр</value>
+  </data>
+  <data name="DriversOffline_NoSelected" xml:space="preserve">
+    <value>Отметьте подходящие драйверы для установки.</value>
+  </data>
+  <data name="DriversOffline_InstallSelected" xml:space="preserve">
+    <value>Установить выбранные</value>
+  </data>
+  <data name="DriversOffline_ConfirmInstallSelected" xml:space="preserve">
+    <value>Установить выбранные драйверы ({0})? Для установки потребуются права администратора (UAC). Продолжить?</value>
+  </data>
   <data name="Drivers_InstallSuccessFormat" xml:space="preserve">
     <value>Драйвер установлен: {0}</value>
   </data>
@@ -1006,6 +1052,12 @@
   </data>
   <data name="Software_OpenSite" xml:space="preserve">
     <value>Открыть сайт</value>
+  </data>
+  <data name="Software_Repository" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="Software_Download" xml:space="preserve">
+    <value>Скачать</value>
   </data>
   <data name="Software_CatalogLoading" xml:space="preserve">
     <value>Загрузка каталога...</value>
@@ -1132,6 +1184,9 @@
   </data>
   <data name="SoftwareCategory_Runtimes" xml:space="preserve">
     <value>Компоненты</value>
+  </data>
+  <data name="SoftwareCategory_Vpn" xml:space="preserve">
+    <value>VPN</value>
   </data>
   <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve">
     <value>Отключить рекомендации в параметрах</value>
@@ -2322,4 +2377,75 @@ Windows: {1}
   <data name="Drivers_SourceErrorsFormat" xml:space="preserve">
     <value>Источников с ошибками: {0}</value>
   </data>
-<data name="Drivers_CancelOperation" xml:space="preserve"><value>Отмена</value></data></root>
+  <data name="Drivers_CancelOperation" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Drivers_TabOnline" xml:space="preserve"><value>Онлайн-центр</value></data>
+  <data name="Drivers_TabOffline" xml:space="preserve"><value>Автономные драйверы</value></data>
+  <data name="DriversOffline_Tab" xml:space="preserve"><value>Автономные драйверы</value></data>
+  <data name="DriversOffline_IntroTitle" xml:space="preserve"><value>Автономные драйверы</value></data>
+  <data name="DriversOffline_IntroText" xml:space="preserve"><value>Встроенный набор драйверов для установки без интернета. Перед установкой проверяются Hardware ID устройства, подпись и контрольная сумма пакета.</value></data>
+  <data name="DriversOffline_Scan" xml:space="preserve"><value>Сканировать оборудование</value></data>
+  <data name="DriversOffline_Scanning" xml:space="preserve"><value>Сканирование оборудования…</value></data>
+  <data name="DriversOffline_InstallSuitable" xml:space="preserve"><value>Установить подходящие драйверы</value></data>
+  <data name="DriversOffline_InstallOne" xml:space="preserve"><value>Установить драйвер</value></data>
+  <data name="DriversOffline_Details" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="DriversOffline_Empty" xml:space="preserve"><value>Подходящие устройства и пакеты не найдены.</value></data>
+  <data name="DriversOffline_StateMissing" xml:space="preserve"><value>Драйвер отсутствует</value></data>
+  <data name="DriversOffline_StateUpdate" xml:space="preserve"><value>Доступно обновление</value></data>
+  <data name="DriversOffline_StateCurrent" xml:space="preserve"><value>Актуальный</value></data>
+  <data name="DriversOffline_StateProblem" xml:space="preserve"><value>Устройство с проблемой</value></data>
+  <data name="DriversOffline_StateUnmatched" xml:space="preserve"><value>Нет в автономном наборе</value></data>
+  <data name="DriversOffline_CurrentFormat" xml:space="preserve"><value>Установлено: {0}</value></data>
+  <data name="DriversOffline_AvailableFormat" xml:space="preserve"><value>В наборе: {0}</value></data>
+  <data name="DriversOffline_InstallableCountFormat" xml:space="preserve"><value>Готово к установке: {0}.</value></data>
+  <data name="DriversOffline_NoInstallable" xml:space="preserve"><value>Нет подходящих пакетов для установки.</value></data>
+  <data name="DriversOffline_ConfirmInstallOne" xml:space="preserve"><value>Установить «{0}» для устройства «{1}»?
+
+Будет установлен встроенный пакет после проверки подписи. Продолжить?</value></data>
+  <data name="DriversOffline_ConfirmInstallAll" xml:space="preserve"><value>Установить подходящие драйверы ({0})?
+
+Будут установлены встроенные пакеты после проверки подписи. Продолжить?</value></data>
+  <data name="DriversOffline_AllSuccess" xml:space="preserve"><value>Установка завершена: успешно {0}, с ошибками {1}.</value></data>
+  <data name="DriversOffline_SomeFailed" xml:space="preserve"><value>Установка завершена: успешно {0}, с ошибками {1}. {2}</value></data>
+  <data name="DriversOffline_InstallingFormat" xml:space="preserve"><value>Установка: {0}</value></data>
+  <data name="DriversOffline_ScanCompletedFormat" xml:space="preserve"><value>Сканирование завершено. Найдено записей: {0}.</value></data>
+  <data name="DriversOffline_LibraryStatusFormat" xml:space="preserve"><value>Автономный набор: пакетов — {0}, общий размер — {1}.</value></data>
+  <data name="DriversOffline_LibraryUnavailableFormat" xml:space="preserve"><value>Автономный набор недоступен: {0}</value></data>
+  <data name="DriversOffline_ExcludedFormat" xml:space="preserve"><value>Не включено по лицензионным условиям: {0}.</value></data>
+  <data name="DriversOffline_DetailsTitle" xml:space="preserve"><value>Подробнее о драйвере</value></data>
+  <data name="DriversOffline_DetailsFormat" xml:space="preserve"><value>Устройство: {0}
+Пакет: {1}
+Издатель: {2}
+Версия: {3}
+Категория: {4}
+Hardware ID: {5}
+Лицензия: {6}
+Источник: {7}
+
+{8}</value></data>
+  <data name="DriversOffline_Unknown" xml:space="preserve"><value>не указано</value></data>
+  <data name="DriversOffline_ManifestMissing" xml:space="preserve"><value>Автономный набор драйверов не найден в установке приложения.</value></data>
+  <data name="DriversOffline_ManifestInvalid" xml:space="preserve"><value>Не удалось прочитать автономный каталог: {0}</value></data>
+  <data name="DriversOffline_Verifying" xml:space="preserve"><value>Проверка целостности автономного пакета…</value></data>
+  <data name="DriversOffline_Copying" xml:space="preserve"><value>Подготовка пакета к установке…</value></data>
+  <data name="DriversOffline_HashMismatch" xml:space="preserve"><value>Контрольная сумма автономного пакета не совпадает с каталогом.</value></data>
+  <data name="DriversOffline_NoHardwareId" xml:space="preserve"><value>У устройства нет Hardware ID для установки.</value></data>
+  <data name="DriversOffline_NotInstallable" xml:space="preserve"><value>Пакет не может быть установлен для этого устройства.</value></data>
+  <data name="DriversOffline_PackageMissing" xml:space="preserve"><value>Файл автономного пакета отсутствует.</value></data>
+  <data name="DriversOffline_MatchedHardwareId" xml:space="preserve"><value>Точное совпадение с Hardware ID устройства.</value></data>
+  <data name="DriversOffline_StatusIdle" xml:space="preserve"><value>Нажмите «Сканировать оборудование», чтобы проверить устройства и встроенный набор.</value></data>
+  <data name="DriversOffline_ResultsTitle" xml:space="preserve"><value>Найденные драйверы</value></data>
+  <data name="DriversOffline_RebootRequired" xml:space="preserve"><value>Для завершения установки требуется перезагрузка Windows.</value></data>
+  <data name="DriversOffline_ScanErrorFormat" xml:space="preserve"><value>Ошибка сканирования: {0}</value></data>
+  <data name="Drivers_Zip_UnsupportedInstaller" xml:space="preserve"><value>Установщик в архиве использует неподдерживаемый режим запуска.</value></data>
+  <data name="Drivers_Zip_InstallerSignatureInvalid" xml:space="preserve"><value>Authenticode-подпись вложенного установщика недействительна.</value></data>
+  <data name="Drivers_Zip_PackagedInstallerNote" xml:space="preserve"><value>Подписанный установщик в архиве: {0}</value></data>
+  <data name="Elevation_Title" xml:space="preserve"><value>Нужны права администратора</value></data>
+  <data name="Elevation_Message" xml:space="preserve"><value>MEI PC Assistant устанавливает драйверы и изменяет системные настройки Windows. Для этих операций нужны права администратора.
+
+Перезапустить приложение от имени администратора? Windows покажет стандартное подтверждение UAC.
+Без прав администратора установка драйверов и изменение системных настроек недоступны, поэтому приложение будет закрыто.</value></data>
+  <data name="Elevation_Declined" xml:space="preserve"><value>Права администратора не предоставлены. Приложение будет закрыто, так как без них установка драйверов и изменение системных настроек недоступны.</value></data>
+  <data name="Elevation_ErrorFormat" xml:space="preserve"><value>Не удалось запросить права администратора: {0}</value></data>
+  <data name="DriversOffline_VerifyFailed" xml:space="preserve"><value>Установщик завершился, но состояние устройства не изменилось. Установка не подтверждена. Проверьте Диспетчер устройств Windows и журнал.</value></data>
+  <data name="DriversOffline_VerifyRebootRequired" xml:space="preserve"><value>Установщик завершился, но изменения драйвера не удаётся подтвердить до перезагрузки. Перезагрузите Windows и повторите сканирование.</value></data>
+</root>

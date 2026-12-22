@@ -365,11 +365,17 @@ internal static class Program
             }
 
             var infFiles = Directory.GetFiles(tempDir, "*.inf", SearchOption.AllDirectories);
-            if (infFiles.Length == 0) throw new InvalidOperationException("В архиве нет INF-файлов.");
             var matchedInf = infFiles.Where(f => File.ReadAllText(f).ContainsAny(hardwareIds)).ToList();
             if (matchedInf.Count == 0)
+            {
+                if (TryInstallPackagedSilentInstaller(tempDir, expectedPublisher, outcome))
+                {
+                    outcome.Succeeded = true;
+                    return;
+                }
                 throw new InvalidOperationException("INF-файлы не содержат совместимых идентификаторов оборудования.");
-            VerifyDirectoryCatalogs(tempDir, expectedPublisher);
+            }
+            VerifyDirectoryCatalogs(tempDir, expectedPublisher, matchedInf);
             foreach (var inf in matchedInf)
             {
                 InstallInf(inf, outcome);
@@ -383,15 +389,87 @@ internal static class Program
         }
     }
 
-    private static void VerifyDirectoryCatalogs(string directory, string expectedPublisher)
+    /// <summary>
+    /// Некоторые официальные пакеты ASUS (например, AMD Chipset) поставляются ZIP-архивом
+    /// с вложенным установщиком и silentinstall.cmd вместо готового INF для pnputil.
+    /// Запускаем только проверенный по Authenticode установщик, указанный в silentinstall.cmd;
+    /// сам CMD-файл не исполняется.
+    /// </summary>
+    private static bool TryInstallPackagedSilentInstaller(
+        string tempDir,
+        string expectedPublisher,
+        PackageOutcome outcome)
     {
-        var catalogs = Directory.GetFiles(directory, "*.cat", SearchOption.AllDirectories);
+        var silentScripts = Directory.GetFiles(tempDir, "silentinstall.cmd", SearchOption.AllDirectories);
+        foreach (var script in silentScripts)
+        {
+            var scriptDirectory = Path.GetDirectoryName(script)!;
+            var text = File.ReadAllText(script);
+            foreach (Match match in Regex.Matches(
+                         text,
+                         @"(?im)(?<![\w.-])(?<exe>[A-Za-z0-9_.\-]+\.exe)""?\s*(?<args>(?:/[A-Za-z]+(?:\s+|$))*)",
+                         RegexOptions.CultureInvariant))
+            {
+                var executable = match.Groups["exe"].Value;
+                var candidatePath = Path.GetFullPath(Path.Combine(scriptDirectory, executable));
+                var root = Path.GetFullPath(tempDir) + Path.DirectorySeparatorChar;
+                if (!candidatePath.StartsWith(root, StringComparison.OrdinalIgnoreCase)
+                    || !File.Exists(candidatePath))
+                    continue;
+
+                var arguments = new List<string>();
+                foreach (Match arg in Regex.Matches(
+                             match.Groups["args"].Value,
+                             @"/[A-Za-z]+",
+                             RegexOptions.CultureInvariant))
+                {
+                    if (arg.Value is not ("/S" or "/s" or "/silent" or "/quiet" or "/qn" or "/norestart"))
+                        throw new InvalidOperationException(
+                            "Установщик из архива использует неподдерживаемый режим запуска: " + arg.Value);
+                    arguments.Add(arg.Value);
+                }
+
+                VerifyPackagePublisher(candidatePath, expectedPublisher);
+                RunInteractiveInstaller(candidatePath, arguments.ToArray(), outcome);
+                if (outcome.Succeeded)
+                {
+                    outcome.InstalledTitles.Add(Path.GetFileName(candidatePath));
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void VerifyDirectoryCatalogs(
+        string directory,
+        string expectedPublisher,
+        IReadOnlyCollection<string>? matchedInfFiles = null)
+    {
+        var allCatalogs = Directory.GetFiles(directory, "*.cat", SearchOption.AllDirectories);
+        var catalogs = allCatalogs;
+        if (matchedInfFiles is { Count: > 0 })
+        {
+            var directories = matchedInfFiles
+                .Select(Path.GetDirectoryName)
+                .Where(d => !string.IsNullOrWhiteSpace(d))
+                .Select(d => Path.GetFullPath(d!))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var nearby = allCatalogs
+                .Where(c => directories.Contains(Path.GetFullPath(Path.GetDirectoryName(c)!)))
+                .ToArray();
+            if (nearby.Length > 0) catalogs = nearby;
+        }
         if (catalogs.Length == 0)
             throw new InvalidOperationException("В пакете нет CAT-файлов для проверки подписи.");
+        var signatures = GetAuthenticodeMany(catalogs);
         var anyPublisher = false;
         foreach (var catalog in catalogs)
         {
-            var (valid, subject) = GetAuthenticode(catalog);
+            if (!signatures.TryGetValue(catalog, out var signature))
+                throw new InvalidOperationException("Не удалось проверить подпись CAT-файла: " + Path.GetFileName(catalog));
+            var (valid, subject) = signature;
             if (!valid)
                 throw new InvalidOperationException("Подпись CAT-файла недействительна: " + Path.GetFileName(catalog));
             if (PublisherMatches(expectedPublisher, subject, allowWhqlPublisher: true)) anyPublisher = true;
@@ -433,10 +511,10 @@ internal static class Program
         using var process = Process.Start(psi) ?? throw new InvalidOperationException("Не удалось проверить подпись.");
         var stdoutTask = process.StandardOutput.ReadToEndAsync();
         var stderrTask = process.StandardError.ReadToEndAsync();
-        if (!process.WaitForExit(30000))
+        if (!process.WaitForExit(120000))
         {
             try { process.Kill(true); } catch { }
-            throw new InvalidOperationException("Проверка подписи не завершилась за 30 секунд.");
+            throw new InvalidOperationException("Проверка подписи не завершилась за 120 секунд.");
         }
         var stdout = stdoutTask.GetAwaiter().GetResult();
         var stderr = stderrTask.GetAwaiter().GetResult();
@@ -447,6 +525,68 @@ internal static class Program
                     && string.Equals(status.GetString(), "Valid", StringComparison.OrdinalIgnoreCase);
         var subject = doc.RootElement.TryGetProperty("subject", out var s) ? s.GetString() : null;
         return (valid, subject);
+    }
+
+    /// <summary>
+    /// Проверяет набор CAT-файлов одним запуском PowerShell: на чистой Windows 10 в QEMU
+    /// запуск powershell.exe заметно дороже самой проверки, поэтому пакетная проверка
+    /// экономит минуты. Возвращает словарь путь → (валидна ли подпись, субъект сертификата).
+    /// </summary>
+    private static Dictionary<string, (bool Valid, string? Subject)> GetAuthenticodeMany(
+        IReadOnlyCollection<string> files)
+    {
+        var script =
+            "$ErrorActionPreference='Stop'; " +
+            "$files = [Environment]::GetEnvironmentVariable('MEI_SIGN_FILES').Split([char]10) | Where-Object { $_ }; " +
+            "$out = @(); foreach ($f in $files) { " +
+            "$s = Get-AuthenticodeSignature -LiteralPath $f; " +
+            "$subject = if ($s.SignerCertificate) { $s.SignerCertificate.Subject } else { '' }; " +
+            "$out += [pscustomobject]@{ file = $f; status = [string]$s.Status; subject = $subject } }; " +
+            "ConvertTo-Json -InputObject @($out) -Compress";
+        var psi = new ProcessStartInfo
+        {
+            FileName = "powershell.exe",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        psi.ArgumentList.Add("-NoProfile");
+        psi.ArgumentList.Add("-NonInteractive");
+        psi.ArgumentList.Add("-EncodedCommand");
+        psi.ArgumentList.Add(Convert.ToBase64String(Encoding.Unicode.GetBytes(script)));
+        psi.Environment["MEI_SIGN_FILES"] = string.Join("\n", files);
+
+        using var process = Process.Start(psi) ?? throw new InvalidOperationException("Не удалось проверить подписи.");
+        var stdoutTask = process.StandardOutput.ReadToEndAsync();
+        var stderrTask = process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(300000))
+        {
+            try { process.Kill(true); } catch { }
+            throw new InvalidOperationException("Проверка подписей не завершилась за 300 секунд.");
+        }
+        var stdout = stdoutTask.GetAwaiter().GetResult();
+        var stderr = stderrTask.GetAwaiter().GetResult();
+        if (process.ExitCode != 0)
+            throw new InvalidOperationException("Ошибка проверки подписей: " + stderr.Trim());
+
+        var result = new Dictionary<string, (bool Valid, string? Subject)>(StringComparer.OrdinalIgnoreCase);
+        using var doc = JsonDocument.Parse(stdout);
+        if (doc.RootElement.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in doc.RootElement.EnumerateArray())
+            {
+                var file = item.TryGetProperty("file", out var fileElement) ? fileElement.GetString() : null;
+                if (string.IsNullOrWhiteSpace(file)) continue;
+                var valid = item.TryGetProperty("status", out var statusElement)
+                            && string.Equals(statusElement.GetString(), "Valid", StringComparison.OrdinalIgnoreCase);
+                var subject = item.TryGetProperty("subject", out var subjectElement)
+                    ? subjectElement.GetString()
+                    : null;
+                result[file] = (valid, subject);
+            }
+        }
+        return result;
     }
 
     private static bool PublisherMatches(string? expectedPublisher, string? signerSubject, bool allowWhqlPublisher = false)
@@ -532,7 +672,13 @@ internal static class Program
         }
         var code = process.ExitCode;
         var error = (stderrTask.GetAwaiter().GetResult() + " " + stdoutTask.GetAwaiter().GetResult()).Trim();
-        if (code is not (0 or 3010))
+        // pnputil возвращает 259, если пакет уже установлен и обновлять нечего.
+        // Это не ошибка: драйвер устройства уже соответствует INF из пакета.
+        var upToDate = code == 259 &&
+                       (error.Contains("up-to-date", StringComparison.OrdinalIgnoreCase) ||
+                        error.Contains("Added driver packages:  0", StringComparison.OrdinalIgnoreCase) ||
+                        error.Contains("Added driver packages: 0", StringComparison.OrdinalIgnoreCase));
+        if (code is not (0 or 3010) && !upToDate)
             throw new InvalidOperationException($"pnputil завершился с кодом {code}: {(error.Length > 500 ? error[..500] : error)}");
         if (code == 3010) outcome.RebootRequired = true;
         outcome.Succeeded = true;

@@ -58,9 +58,97 @@ public partial class DriversPage : UserControl
         await vm.InstallQueueAsync();
     }
 
+    private async void OnUpdateAllClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DriversViewModel vm) return;
+        await ConfirmAndInstallBatchAsync(vm, vm.GetInstallableUpdates(), onlySelected: false);
+    }
+
+    private async void OnUpdateSelectedClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DriversViewModel vm) return;
+        await ConfirmAndInstallBatchAsync(vm, vm.GetSelectedUpdates(), onlySelected: true);
+    }
+
+    private async Task ConfirmAndInstallBatchAsync(
+        DriversViewModel vm, IReadOnlyList<DriverCandidateItemViewModel> items, bool onlySelected)
+    {
+        var L = LocalizationManager.Instance;
+        if (items.Count == 0)
+        {
+            MessageBox.Show(L.Get("Drivers_NoInstallableUpdates"), L.Get("Drivers_ConfirmInstallTitle"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        var titles = items.Take(15).Select(x => "• " + x.Title).ToList();
+        if (items.Count > 15)
+            titles.Add("… +" + (items.Count - 15).ToString());
+        var message = L.Format("Drivers_ConfirmBatch", items.Count, string.Join(Environment.NewLine, titles));
+        if (MessageBox.Show(message, L.Get("Drivers_ConfirmInstallTitle"),
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+
+        await vm.InstallBatchAsync(onlySelected);
+    }
+
     private void OnCancelOperationClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is DriversViewModel vm)
             vm.CancelOperationCommand.Execute(null);
+    }
+
+    private async void OnInstallOfflineSuitableClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DriversViewModel vm) return;
+        var count = vm.Offline.InstallableCount;
+        if (count == 0) return;
+        var L = LocalizationManager.Instance;
+        if (MessageBox.Show(L.Format("DriversOffline_ConfirmInstallAll", count),
+                L.Get("Drivers_ConfirmInstallTitle"), MessageBoxButton.YesNo,
+                MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+        await vm.Offline.InstallSuitableAsync();
+    }
+
+    private async void OnInstallOfflineSelectedClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DriversViewModel vm) return;
+        var count = vm.Offline.SelectedInstallableCount;
+        if (count == 0) return;
+        var L = LocalizationManager.Instance;
+        if (MessageBox.Show(L.Format("DriversOffline_ConfirmInstallSelected", count),
+                L.Get("Drivers_ConfirmInstallTitle"), MessageBoxButton.YesNo,
+                MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+        await vm.Offline.InstallSelectedAsync();
+    }
+
+    private async void OnInstallOfflineItemClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DriversViewModel vm ||
+            sender is not FrameworkElement element ||
+            element.DataContext is not OfflineDriverItemViewModel item ||
+            !item.IsInstallable)
+            return;
+        var L = LocalizationManager.Instance;
+        if (MessageBox.Show(L.Format("DriversOffline_ConfirmInstallOne", item.PackageTitle, item.DeviceName),
+                L.Get("Drivers_ConfirmInstallTitle"), MessageBoxButton.YesNo,
+                MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+        await vm.Offline.InstallItemAsync(item);
+    }
+
+    private void OnOfflineCancelClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is DriversViewModel vm)
+            vm.Offline.Cancel();
+    }
+
+    private void OnOfflineDetailsClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement element && element.DataContext is OfflineDriverItemViewModel item)
+            MessageBox.Show(item.DetailsText, LocalizationManager.Instance.Get("DriversOffline_DetailsTitle"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

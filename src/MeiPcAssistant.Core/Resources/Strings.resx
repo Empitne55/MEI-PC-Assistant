@@ -962,6 +962,52 @@ The app will check Windows Update and install a matching driver. Administrator r
   <data name="Drivers_InstallInProgress" xml:space="preserve">
     <value>Installing the driver... Confirm the UAC prompt and wait for completion.</value>
   </data>
+  <data name="Drivers_UpdateAll" xml:space="preserve">
+    <value>Update all</value>
+  </data>
+  <data name="Drivers_UpdateSelected" xml:space="preserve">
+    <value>Update selected</value>
+  </data>
+  <data name="Drivers_SelectForUpdate" xml:space="preserve">
+    <value>Select for update</value>
+  </data>
+  <data name="Drivers_ConfirmBatch" xml:space="preserve">
+    <value>Install the following drivers ({0})?
+
+{1}
+
+Packages will be downloaded and verified before installation. A UAC prompt is required for each installer. Continue?</value>
+  </data>
+  <data name="Drivers_NoInstallableUpdates" xml:space="preserve">
+    <value>No installable updates are available.</value>
+  </data>
+  <data name="Drivers_BatchProgressFormat" xml:space="preserve">
+    <value>Installing {0} of {1}: {2}</value>
+  </data>
+  <data name="Drivers_InstallBatchSummaryFormat" xml:space="preserve">
+    <value>Installation finished: {0} succeeded, {1} failed.</value>
+  </data>
+  <data name="Drivers_InstallBatchCanceledFormat" xml:space="preserve">
+    <value>Installation canceled: {0} succeeded, {1} failed. Remaining drivers were not installed.</value>
+  </data>
+  <data name="Drivers_BatchRebootNote" xml:space="preserve">
+    <value>Windows restart is required.</value>
+  </data>
+  <data name="Drivers_OnlineAvailableText" xml:space="preserve">
+    <value>Internet connection is available now. Open the online center and run a full driver scan?</value>
+  </data>
+  <data name="Drivers_GoOnline" xml:space="preserve">
+    <value>Open online center</value>
+  </data>
+  <data name="DriversOffline_NoSelected" xml:space="preserve">
+    <value>Select installable drivers to install.</value>
+  </data>
+  <data name="DriversOffline_InstallSelected" xml:space="preserve">
+    <value>Install selected</value>
+  </data>
+  <data name="DriversOffline_ConfirmInstallSelected" xml:space="preserve">
+    <value>Install the selected drivers ({0})? Administrator rights (UAC) are required. Continue?</value>
+  </data>
   <data name="Drivers_InstallSuccessFormat" xml:space="preserve">
     <value>Driver installed: {0}</value>
   </data>
@@ -1006,6 +1052,12 @@ The app will check Windows Update and install a matching driver. Administrator r
   </data>
   <data name="Software_OpenSite" xml:space="preserve">
     <value>Open website</value>
+  </data>
+  <data name="Software_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Software_Download" xml:space="preserve">
+    <value>Download</value>
   </data>
   <data name="Software_CatalogLoading" xml:space="preserve">
     <value>Loading catalog...</value>
@@ -1132,6 +1184,9 @@ The app will check Windows Update and install a matching driver. Administrator r
   </data>
   <data name="SoftwareCategory_Runtimes" xml:space="preserve">
     <value>Runtimes</value>
+  </data>
+  <data name="SoftwareCategory_Vpn" xml:space="preserve">
+    <value>VPN</value>
   </data>
   <data name="Tweak_disable_settings_recommendations_Title" xml:space="preserve">
     <value>Disable recommended content in Settings</value>
@@ -2322,4 +2377,75 @@ Administrator rights (UAC) are required. Continue?</value>
   <data name="Drivers_SourceErrorsFormat" xml:space="preserve">
     <value>Sources with errors: {0}</value>
   </data>
-<data name="Drivers_CancelOperation" xml:space="preserve"><value>Cancel</value></data></root>
+  <data name="Drivers_CancelOperation" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Drivers_TabOnline" xml:space="preserve"><value>Online center</value></data>
+  <data name="Drivers_TabOffline" xml:space="preserve"><value>Offline drivers</value></data>
+  <data name="DriversOffline_Tab" xml:space="preserve"><value>Offline drivers</value></data>
+  <data name="DriversOffline_IntroTitle" xml:space="preserve"><value>Offline drivers</value></data>
+  <data name="DriversOffline_IntroText" xml:space="preserve"><value>Built-in driver bundle for installation without internet. Device Hardware IDs, package signatures and checksums are verified before installation.</value></data>
+  <data name="DriversOffline_Scan" xml:space="preserve"><value>Scan hardware</value></data>
+  <data name="DriversOffline_Scanning" xml:space="preserve"><value>Scanning hardware…</value></data>
+  <data name="DriversOffline_InstallSuitable" xml:space="preserve"><value>Install suitable drivers</value></data>
+  <data name="DriversOffline_InstallOne" xml:space="preserve"><value>Install driver</value></data>
+  <data name="DriversOffline_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="DriversOffline_Empty" xml:space="preserve"><value>No suitable devices or packages found.</value></data>
+  <data name="DriversOffline_StateMissing" xml:space="preserve"><value>Driver missing</value></data>
+  <data name="DriversOffline_StateUpdate" xml:space="preserve"><value>Update available</value></data>
+  <data name="DriversOffline_StateCurrent" xml:space="preserve"><value>Up to date</value></data>
+  <data name="DriversOffline_StateProblem" xml:space="preserve"><value>Problem device</value></data>
+  <data name="DriversOffline_StateUnmatched" xml:space="preserve"><value>Not in offline bundle</value></data>
+  <data name="DriversOffline_CurrentFormat" xml:space="preserve"><value>Installed: {0}</value></data>
+  <data name="DriversOffline_AvailableFormat" xml:space="preserve"><value>In bundle: {0}</value></data>
+  <data name="DriversOffline_InstallableCountFormat" xml:space="preserve"><value>Ready to install: {0}.</value></data>
+  <data name="DriversOffline_NoInstallable" xml:space="preserve"><value>No suitable packages to install.</value></data>
+  <data name="DriversOffline_ConfirmInstallOne" xml:space="preserve"><value>Install “{0}” for device “{1}”?
+
+The built-in package will be installed after signature verification. Continue?</value></data>
+  <data name="DriversOffline_ConfirmInstallAll" xml:space="preserve"><value>Install suitable drivers ({0})?
+
+Built-in packages will be installed after signature verification. Continue?</value></data>
+  <data name="DriversOffline_AllSuccess" xml:space="preserve"><value>Installation finished: {0} succeeded, {1} failed.</value></data>
+  <data name="DriversOffline_SomeFailed" xml:space="preserve"><value>Installation finished: {0} succeeded, {1} failed. {2}</value></data>
+  <data name="DriversOffline_InstallingFormat" xml:space="preserve"><value>Installing: {0}</value></data>
+  <data name="DriversOffline_ScanCompletedFormat" xml:space="preserve"><value>Scan finished. Entries found: {0}.</value></data>
+  <data name="DriversOffline_LibraryStatusFormat" xml:space="preserve"><value>Offline bundle: {0} package(s), total size {1}.</value></data>
+  <data name="DriversOffline_LibraryUnavailableFormat" xml:space="preserve"><value>Offline bundle unavailable: {0}</value></data>
+  <data name="DriversOffline_ExcludedFormat" xml:space="preserve"><value>Not included due to license terms: {0}.</value></data>
+  <data name="DriversOffline_DetailsTitle" xml:space="preserve"><value>Driver details</value></data>
+  <data name="DriversOffline_DetailsFormat" xml:space="preserve"><value>Device: {0}
+Package: {1}
+Vendor: {2}
+Version: {3}
+Category: {4}
+Hardware ID: {5}
+License: {6}
+Source: {7}
+
+{8}</value></data>
+  <data name="DriversOffline_Unknown" xml:space="preserve"><value>not specified</value></data>
+  <data name="DriversOffline_ManifestMissing" xml:space="preserve"><value>The offline driver bundle was not found in the application installation.</value></data>
+  <data name="DriversOffline_ManifestInvalid" xml:space="preserve"><value>Failed to read the offline catalog: {0}</value></data>
+  <data name="DriversOffline_Verifying" xml:space="preserve"><value>Verifying offline package integrity…</value></data>
+  <data name="DriversOffline_Copying" xml:space="preserve"><value>Preparing package for installation…</value></data>
+  <data name="DriversOffline_HashMismatch" xml:space="preserve"><value>The offline package checksum does not match the catalog.</value></data>
+  <data name="DriversOffline_NoHardwareId" xml:space="preserve"><value>The device has no Hardware ID for installation.</value></data>
+  <data name="DriversOffline_NotInstallable" xml:space="preserve"><value>The package cannot be installed for this device.</value></data>
+  <data name="DriversOffline_PackageMissing" xml:space="preserve"><value>The offline package file is missing.</value></data>
+  <data name="DriversOffline_MatchedHardwareId" xml:space="preserve"><value>Exact match with the device Hardware ID.</value></data>
+  <data name="DriversOffline_StatusIdle" xml:space="preserve"><value>Click “Scan hardware” to check devices and the built-in bundle.</value></data>
+  <data name="DriversOffline_ResultsTitle" xml:space="preserve"><value>Found drivers</value></data>
+  <data name="DriversOffline_RebootRequired" xml:space="preserve"><value>Windows restart is required to finish installation.</value></data>
+  <data name="DriversOffline_ScanErrorFormat" xml:space="preserve"><value>Scan error: {0}</value></data>
+  <data name="Drivers_Zip_UnsupportedInstaller" xml:space="preserve"><value>The installer in the archive uses an unsupported launch mode.</value></data>
+  <data name="Drivers_Zip_InstallerSignatureInvalid" xml:space="preserve"><value>The Authenticode signature of the nested installer is invalid.</value></data>
+  <data name="Drivers_Zip_PackagedInstallerNote" xml:space="preserve"><value>Signed installer in the archive: {0}</value></data>
+  <data name="Elevation_Title" xml:space="preserve"><value>Administrator rights required</value></data>
+  <data name="Elevation_Message" xml:space="preserve"><value>MEI PC Assistant installs drivers and changes Windows settings. These operations require administrator rights.
+
+Restart the application as administrator? Windows will show a UAC confirmation.
+Without administrator rights, driver installation and system changes are unavailable, so the application will close.</value></data>
+  <data name="Elevation_Declined" xml:space="preserve"><value>Administrator rights were not granted. The application will close because driver installation and system changes are unavailable without them.</value></data>
+  <data name="Elevation_ErrorFormat" xml:space="preserve"><value>Failed to request administrator rights: {0}</value></data>
+  <data name="DriversOffline_VerifyFailed" xml:space="preserve"><value>The installer finished, but the device state did not change. Installation was not confirmed. Check Windows Device Manager and the log.</value></data>
+  <data name="DriversOffline_VerifyRebootRequired" xml:space="preserve"><value>The installer finished, but the driver changes cannot be confirmed before a reboot. Restart Windows and run the scan again.</value></data>
+</root>

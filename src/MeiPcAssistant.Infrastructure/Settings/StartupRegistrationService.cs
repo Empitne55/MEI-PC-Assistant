@@ -41,7 +41,7 @@ public sealed class StartupRegistrationService : IStartupRegistrationService
                 key,
                 AppValueName,
                 settings.AutoStartWithWindows,
-                $"\"{executable}\" --tray");
+                $"\"{executable}\" --tray --skip-elevation-prompt");
 
             SetValue(
                 key,

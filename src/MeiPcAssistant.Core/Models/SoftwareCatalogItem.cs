@@ -15,6 +15,10 @@ public sealed class SoftwareCatalogItem
     public string Version { get; init; } = "";
     public long? SizeBytes { get; init; }
     public string OfficialUrl { get; init; } = "";
+    /// <summary>Ссылка на исходный репозиторий (для карточек с двумя кнопками).</summary>
+    public string RepositoryUrl { get; init; } = "";
+    /// <summary>Ссылка на страницу официальных релизов/загрузок.</summary>
+    public string DownloadUrl { get; init; } = "";
     public string PackageId { get; init; } = "";
     public SoftwareInstallMethod InstallMethod { get; init; } = SoftwareInstallMethod.OfficialLink;
     public bool SupportsWindows10 { get; init; } = true;

@@ -135,6 +135,7 @@ public sealed class AsusDriverSource : IDriverSource
                     ? LocalizationManager.Instance.Get("Drivers_Compat_NeedsPackageInspection")
                     : LocalizationManager.Instance.Get("Drivers_Compat_NoTargetDevice"),
                 IsInstallable = hardwareIds.Count > 0,
+                IsUpdateAvailable = DriverParsing.IsVersionNewer(target?.DriverVersion, version),
                 Notes = LocalizationManager.Instance.Get("Drivers_AsusZipNote"),
                 HardwareIds = hardwareIds
             });

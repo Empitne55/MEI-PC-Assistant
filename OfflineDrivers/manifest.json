@@ -1,0 +1,178 @@
+{
+    "schemaVersion":  1,
+    "generatedAt":  "2026-12-22T14:37:04.8579645+04:00",
+    "description":  "Автономный каталог драйверов, поставляемый с приложением. Пакеты Intel/AMD/Realtek/MediaTek/Qualcomm/Broadcom/NVIDIA не включены из-за лицензионных ограничений.",
+    "packages":  [
+                     {
+                         "id":  "virtio-win-1.9.45-win10-win11",
+                         "name":  "VirtIO-win 1.9.45 — драйверы VirtIO для Windows 10/11 x64",
+                         "vendor":  "VirtIO-win / Red Hat / Fedora",
+                         "version":  "1.9.45",
+                         "driverVersion":  "100.100.104.27100",
+                         "category":  "Virtualization",
+                         "packageKind":  "ZipInf",
+                         "fileName":  "packages/virtio-win/virtio-win-1.9.45-win10-win11.zip",
+                         "sizeBytes":  28462482,
+                         "sha256":  "B6849480C31B5C120DB65FF3B5FB15F8A828A2A748FF63825FE2EEDC9C4786CB",
+                         "expectedPublisher":  "Microsoft Windows Hardware Compatibility Publisher",
+                         "hardwareIds":  [
+                                             "ACPI\\QEMU0001",
+                                             "ACPI\\QEMU0002",
+                                             "PCI\\VEN_1AF4\u0026DEV_1000",
+                                             "PCI\\VEN_1AF4\u0026DEV_1000\u0026SUBSYS_00011AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1001",
+                                             "PCI\\VEN_1AF4\u0026DEV_1001\u0026SUBSYS_00021AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1002",
+                                             "PCI\\VEN_1AF4\u0026DEV_1002\u0026SUBSYS_00051AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1003",
+                                             "PCI\\VEN_1AF4\u0026DEV_1003\u0026SUBSYS_00031AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1004",
+                                             "PCI\\VEN_1AF4\u0026DEV_1004\u0026SUBSYS_00081AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1005",
+                                             "PCI\\VEN_1AF4\u0026DEV_1005\u0026SUBSYS_00041AF4\u0026REV_00",
+                                             "PCI\\VEN_1AF4\u0026DEV_1041",
+                                             "PCI\\VEN_1AF4\u0026DEV_1041\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1042",
+                                             "PCI\\VEN_1AF4\u0026DEV_1042\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1043",
+                                             "PCI\\VEN_1AF4\u0026DEV_1043\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1044",
+                                             "PCI\\VEN_1AF4\u0026DEV_1044\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1045",
+                                             "PCI\\VEN_1AF4\u0026DEV_1045\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1048",
+                                             "PCI\\VEN_1AF4\u0026DEV_1048\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1050\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1052",
+                                             "PCI\\VEN_1AF4\u0026DEV_1052\u0026SUBSYS_11001AF4\u0026CC_090200\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1052\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_1058",
+                                             "PCI\\VEN_1AF4\u0026DEV_1058\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1AF4\u0026DEV_105A",
+                                             "PCI\\VEN_1AF4\u0026DEV_105A\u0026SUBSYS_11001AF4\u0026REV_01",
+                                             "PCI\\VEN_1B36\u0026DEV_0002\u0026CC_0700",
+                                             "PCI\\VEN_1B36\u0026DEV_0100\u0026SUBSYS_11001AF4"
+                                         ],
+                         "deviceCategories":  [
+                                                  "network",
+                                                  "storage",
+                                                  "display",
+                                                  "input",
+                                                  "system",
+                                                  "virtualization"
+                                              ],
+                         "license":  "BSD-3-Clause-style",
+                         "licenseUrl":  "https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/LICENSE",
+                         "sourceUrl":  "https://mirror.stream.centos.org/10-stream/AppStream/x86_64/os/Packages/virtio-win-1.9.45-1.el10.noarch.rpm",
+                         "notes":  "Драйверы VirtIO для виртуальных машин (QEMU/KVM). Исходный ISO SHA-256: f0db30483cf43d4fc1b0d4c1b7bb4d6b8135186f77a1d6aa113f0c54e11a2cfd. Содержит каталоги win10-x64, win11-x64 и boot-компоненты; используется подписанный CAT/SYS.",
+                         "driverVersions":  [
+                                                "1.0.0",
+                                                "1.4.0",
+                                                "10.0.0.21000",
+                                                "100.100.104.26600",
+                                                "100.100.104.27100",
+                                                "100.90.104.22100"
+                                            ]
+                     }
+                 ],
+    "excluded":  [
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel PROSet/Wireless Software and Wi-Fi Drivers for IT Administrators (Wi-Fi 7/6E/6/5, 64-bit)",
+                         "reason":  "The embedded license is the Deprecated Intel OBL Distribution (Commercial Use) License, a limited distribution license requiring a valid corporate Intel CNDA and limiting distribution to Your Products that include an Intel Component executing the Materials. It is not a public redistribution license, so the package cannot legally be placed in an offline third-party repository. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.intel.com/content/www/us/en/download/18231/intel-proset-wireless-software-and-wi-fi-drivers-for-it-administrators.html",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/18231/intel-proset-wireless-software-and-wi-fi-drivers-for-it-administrators.html"
+                     },
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel Ethernet Adapter Complete Driver Pack (Windows 10/11 64-bit)",
+                         "reason":  "The embedded Limited Distribution License Agreement allows distribution only of material embedded in Your Product (a product including an Intel Component) without the right to sublicense, and requires a valid corporate Intel CNDA. It is not a public redistribution license. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html"
+                     },
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel Rapid Storage Technology (RST) Installation for 12th to 15th Gen Platforms",
+                         "reason":  "The embedded Intel Software License Agreement is aimed at products integrating Intel hardware and Intel software: it allows distribution without sublicense only solely as embedded in or for execution on an Intel-based product and, to end users, under an EULA at least as restrictive as Intel\u0027s Appendix A end-user EULA. That is a conditional OEM/IHV-style grant, not a clear public redistribution license for a standalone desktop offline driver repository. [license-conditional-not-public]",
+                         "licenseUrl":  "https://downloadmirror.intel.com/930430/SetupRST.exe",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/930427/intel-rapid-storage-technology-intel-rst-installation-for-12th-to-15th-gen-platforms.html"
+                     },
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel Chipset INF Utility (Chipset Device Software)",
+                         "reason":  "The embedded end-user license is an Intel Alpha/Beta Organizational Use agreement that prohibits copying, distribution and sublicensing. The README in the same package instead references an Intel OEM / IHV / ISV Distribution \u0026 Single User agreement, whose public PDF returned HTTP 403 and could not be verified. The package thus carries conflicting/ambiguous license terms and no clear public redistribution grant; excluded under the strict rule. [license-ambiguous]",
+                         "licenseUrl":  "https://www.intel.com/content/www/us/en/download/19347/intel-rapid-storage-technology-intel-rst-user-interface-and-driver.html",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/19347/intel-rapid-storage-technology-intel-rst-user-interface-and-driver.html"
+                     },
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel Management Engine (ME) Drivers for Windows 10/11",
+                         "reason":  "The official page license is an Intel Alpha, Beta, Prototype Site License that permits copying only for the organization\u0027s internal evaluation and testing and expressly prohibits distribution and sublicensing. Not downloaded (1.27 GB) because the license alone rules it out. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html"
+                     },
+                     {
+                         "vendor":  "Intel",
+                         "package":  "Intel Serial IO Driver for Intel NUC 13 Pro / NUC13VY (SetupSerialIO.exe)",
+                         "reason":  "Intel\u0027s support article points to a Serial IO driver inside an Intel NUC M15 driver pack; the NUC13VY download page had no download link or standalone package, and no public redistribution license for the Serial IO driver was found. Nothing downloadable and clearly licensed was available. [no-public-package-or-license]",
+                         "licenseUrl":  "https://www.intel.com/content/www/us/en/support/articles/000059615/intel-nuc.html",
+                         "sourceUrl":  "https://www.intel.com/content/www/us/en/download/778045/intel-serial-io-driver-for-windows-10-iot-enterprise-and-windows-11-for-intel-nuc-13-pro-desk-edition-kits-mini-pcs-nuc13vy.html"
+                     },
+                     {
+                         "vendor":  "AMD",
+                         "package":  "AMD RAID / RAIDXpert2 Driver and Installer",
+                         "reason":  "The AMD RAID EULA grants distribution rights only to an Authorized Distributor (OEM, distributor, reseller, integrator or other expressly authorized entity) and only for one AMD product purchased through authorized AMD channels; it expressly prohibits copying and distributing the Software in whole or in part, and the end-user license is limited to one AMD product and prohibits distribution. We are not an AMD Authorized Distributor, so redistribution is not permitted. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.amd.com/en/legal/eula/raid-eula.html",
+                         "sourceUrl":  "https://www.amd.com/en/support/downloads/drivers.html"
+                     },
+                     {
+                         "vendor":  "AMD",
+                         "package":  "AMD Chipset Drivers (AMD Chipset Software)",
+                         "reason":  "The AMD Chipset Drivers EULA grants only a limited right to use the Software in conjunction with systems or components that include AMD processors, and expressly prohibits reproducing, distributing, publishing, displaying, sublicensing, assigning or otherwise transferring the Software. There is no redistribution grant. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.amd.com/en/legal/eula/chipset-eula.html",
+                         "sourceUrl":  "https://www.amd.com/en/support/downloads/drivers.html"
+                     },
+                     {
+                         "vendor":  "Realtek",
+                         "package":  "Realtek PCIe/USB Ethernet (LAN) Drivers",
+                         "reason":  "No official Realtek EULA or redistribution statement was found: Realtek terms-of-use/legal URLs redirect to the homepage, and the download agreement modal exposes only a generic audio-driver disclaimer, not driver redistribution terms. Download links are behind a captcha-gated flow. Without an explicit redistribution permission the LAN package was not staged. [license-not-found-and-captcha]",
+                         "licenseUrl":  "https://www.realtek.com/Download/List?cate_id=584",
+                         "sourceUrl":  "https://www.realtek.com/Download/List?cate_id=584"
+                     },
+                     {
+                         "vendor":  "Realtek",
+                         "package":  "Realtek WLAN PCIe/USB Drivers (RTL8xxx, Windows 7/8.1/10 era)",
+                         "reason":  "No official Realtek EULA or redistribution permission was found. The download modal only shows a generic audio-driver disclaimer with \u0027I accept to the above\u0027; the actual download requires a captcha token and the ToDownload page prints only \u0027Your file has started downloading.\u0027 The listed WLAN packages are old (Windows 7/8.1/10), not a modern Windows 10/11 x64 solution. Because no redistribution license could be established, the packages were not staged. [license-not-found-and-captcha]",
+                         "licenseUrl":  "https://www.realtek.com/Download/List?cate_id=666",
+                         "sourceUrl":  "https://www.realtek.com/Download/List?cate_id=666"
+                     },
+                     {
+                         "vendor":  "MediaTek",
+                         "package":  "MediaTek RT2870 / RT2770 / RT307x USB Wi-Fi Drivers",
+                         "reason":  "The official MediaTek RT2870 page offers the downloads only as business-partner drivers (\u0027The driver downloads offered below for the RT2870 are designated for business partner use\u0027) and provides no redistribution license; these are legacy 2013 USB Wi-Fi drivers, not current Windows 10/11 x64 Wi-Fi 7/6E hardware drivers. Excluded for lack of redistribution permission and obsolescence. [business-partner-only]",
+                         "licenseUrl":  "https://www.mediatek.com/products/broadband-wifi/rt2870",
+                         "sourceUrl":  "https://www.mediatek.com/products/broadband-wifi/rt2870"
+                     },
+                     {
+                         "vendor":  "Qualcomm",
+                         "package":  "Qualcomm FastConnect 7800 / Wi-Fi 7 Windows Drivers",
+                         "reason":  "No public Qualcomm Wi-Fi driver package or public redistribution license was found. The Qualcomm support forum thread for FastConnect 7800 Windows drivers is login-gated and the answer states that Windows FastConnect drivers are available through the OEM/purchase channel, not by public download. [oem-only-no-public-package]",
+                         "licenseUrl":  "https://mysupport.qualcomm.com/supportforums/s/question/0D5dK00000HHVtMSAX/hi-is-anyone-able-to-help-me-source-windows-server-2022-drivers-for-qualcomm-fastconnect-7800thanksmat",
+                         "sourceUrl":  "https://www.qualcomm.com/products/technology/wi-fi/fastconnect"
+                     },
+                     {
+                         "vendor":  "Broadcom",
+                         "package":  "Broadcom Wi-Fi (802.11) Windows Drivers",
+                         "reason":  "Broadcom does not publish end-user Windows Wi-Fi driver packages publicly: its wireless product/download pages mark OEM-qualified downloads as available only to OEMs through Broadcom direct sales, and no public redistribution license was found. The only public Broadcom EULA located (docs.broadcom.com/doc/12398250) is for EFOS switch software, not Wi-Fi drivers. Drivers reach end users through OEM/Windows Update only. [oem-only-no-public-package]",
+                         "licenseUrl":  "https://www.broadcom.com/products/wireless",
+                         "sourceUrl":  "https://www.broadcom.com/products/wireless"
+                     },
+                     {
+                         "vendor":  "NVIDIA",
+                         "package":  "NVIDIA GeForce / Quadro Windows Display Driver",
+                         "reason":  "NVIDIA\u0027s driver license Section 2.7 prohibits selling, renting, sublicensing, distributing or transferring the SOFTWARE, or providing commercial hosting services with it, except as expressly granted in the agreement. There is no redistribution grant, so the package was not staged. [license-prohibits-redistribution]",
+                         "licenseUrl":  "https://www.nvidia.com/en-us/drivers/nvidia-license/",
+                         "sourceUrl":  "https://www.nvidia.com/en-us/drivers/"
+                     }
+                 ]
+}

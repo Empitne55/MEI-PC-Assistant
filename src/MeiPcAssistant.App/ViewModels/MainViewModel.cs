@@ -37,7 +37,7 @@ public sealed class MainViewModel : ViewModelBase
     public string FooterVersion =>
         LocalizationManager.Instance.Format(
             "Footer_Version",
-            typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.2");
+        typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.3");
 
     public object CurrentPage
     {
@@ -79,6 +79,7 @@ public sealed class MainViewModel : ViewModelBase
         var autostart = services.GetRequiredService<IAutostartService>();
         var deviceInventory = services.GetRequiredService<IDeviceInventoryService>();
         var driverCenter = services.GetRequiredService<IDriverCenterService>();
+        var offlineDrivers = services.GetRequiredService<IOfflineDriverService>();
         var hardwareInfo = services.GetRequiredService<IHardwareInfoService>();
         var windowsInfo = services.GetRequiredService<IWindowsInfoService>();
         var links = services.GetRequiredService<IExternalLinkService>();
@@ -97,7 +98,7 @@ public sealed class MainViewModel : ViewModelBase
         var diagnostics = new DiagnosticsViewModel(scan, report, db, recommendations);
         var home = new HomeViewModel(diagnostics, db);
         home.OpenDiagnostics = () => Selected = NavItems[1];
-        var drivers = new DriversViewModel(deviceInventory, driverCenter, hardwareInfo, windowsInfo, links);
+        var drivers = new DriversViewModel(deviceInventory, driverCenter, offlineDrivers, hardwareInfo, windowsInfo, links);
         var background = new BackgroundViewModel(settings, scheduler, startup);
 
         NavItems.Add(new NavItem("Nav_Home", "⌂", home));

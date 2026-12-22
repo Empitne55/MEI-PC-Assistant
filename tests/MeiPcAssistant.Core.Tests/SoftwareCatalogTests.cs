@@ -139,4 +139,27 @@ public sealed class SoftwareCatalogTests
         Assert.Throws<ArgumentException>(() => WingetArguments.BuildList(""));
     }
 
+    [Fact]
+    public void Built_in_catalog_has_vpn_category_with_repository_and_download_links()
+    {
+        var required = new Dictionary<string, string>
+        {
+            ["vpn-hiddify"] = "https://github.com/hiddify/hiddify-app",
+            ["vpn-karing"] = "https://github.com/KaringX/karing",
+            ["vpn-throne"] = "https://github.com/throneproj/Throne",
+            ["vpn-v2rayn"] = "https://github.com/2dust/v2rayN"
+        };
+        var items = BuiltInSoftwareCatalog.Items;
+
+        foreach (var (id, repository) in required)
+        {
+            var item = Assert.Single(items, i => i.Id == id);
+            Assert.Equal(SoftwareCategory.Vpn, item.Category);
+            Assert.Equal(SoftwareInstallMethod.OfficialLink, item.InstallMethod);
+            Assert.Equal(repository, item.OfficialUrl);
+            Assert.Equal(repository, item.RepositoryUrl);
+            Assert.EndsWith("/releases", item.DownloadUrl, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
 }

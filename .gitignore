@@ -25,6 +25,8 @@ _ReSharper*/
 *.snupkg
 !**/*.nuspec
 packages/
+!OfflineDrivers/packages/
+!OfflineDrivers/packages/**
 
 # Local app data (не коммитим локальную БД/логи)
 *.db

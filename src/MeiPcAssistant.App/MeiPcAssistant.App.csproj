@@ -21,6 +21,14 @@
     <Resource Include="Assets\brand-logo.png" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Автономный каталог драйверов поставляется рядом с приложением и попадает
+         в publish/установщик. Содержимое пакетов не загружается в память целиком. -->
+    <Content Include="..\..\OfflineDrivers\**\*"
+             Link="OfflineDrivers\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\MeiPcAssistant.Core\MeiPcAssistant.Core.csproj" />
     <ProjectReference Include="..\MeiPcAssistant.Infrastructure\MeiPcAssistant.Infrastructure.csproj" />
     <ProjectReference Include="..\MeiPcAssistant.Elevated\MeiPcAssistant.Elevated.csproj" />

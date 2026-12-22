@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     public MainWindow(IServiceProvider services)
     {
         InitializeComponent();
+        FitToWorkArea();
         ApplyLanguage();
         ApplyTitleBarTheme();
         LocalizationManager.Instance.LanguageChanged += OnLanguageChanged;
@@ -33,6 +34,23 @@ public partial class MainWindow : Window
 
     private void ApplyLanguage()
         => Language = XmlLanguage.GetLanguage(LocalizationManager.Instance.Culture.IetfLanguageTag);
+
+    /// <summary>
+    /// On 1024x768 and similar displays the design-time window is larger than the
+    /// work area; without this the window opens partly off-screen and controls on
+    /// the left/right edges cannot be reached.
+    /// </summary>
+    private void FitToWorkArea()
+    {
+        var work = SystemParameters.WorkArea;
+        if (work.Width <= 0 || work.Height <= 0) return;
+        var margin = 8d;
+        var maxWidth = Math.Max(MinWidth, work.Width - margin * 2);
+        var maxHeight = Math.Max(MinHeight, work.Height - margin * 2);
+        Width = Math.Min(Width, maxWidth);
+        Height = Math.Min(Height, maxHeight);
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+    }
 
     private void ApplyTitleBarTheme()
     {

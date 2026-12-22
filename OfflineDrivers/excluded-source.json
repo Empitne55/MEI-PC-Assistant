@@ -1,0 +1,393 @@
+{
+  "schema": "mei-pc-assistant.offline-driver-exclusions/v1",
+  "generatedAt": "2026-12-22T14:30:00+04:00",
+  "pathBase": "driver-staging",
+  "summary": "Official vendor packages researched but NOT staged because the official license does not clearly permit redistribution in unmodified form, is conditional/ambiguous, or no public package/license is available. Evidence is under excluded-evidence/ relative to driver-staging.",
+  "excludedCount": 14,
+  "entries": [
+    {
+      "id": "intel-wifi-24.90",
+      "vendor": "Intel",
+      "name": "Intel PROSet/Wireless Software and Wi-Fi Drivers for IT Administrators (Wi-Fi 7/6E/6/5, 64-bit)",
+      "category": "network/wifi",
+      "version": "24.90.0",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "The embedded license is the Deprecated Intel OBL Distribution (Commercial Use) License, a limited distribution license requiring a valid corporate Intel CNDA and limiting distribution to Your Products that include an Intel Component executing the Materials. It is not a public redistribution license, so the package cannot legally be placed in an offline third-party repository.",
+      "license": {
+        "name": "Deprecated: Intel OBL Distribution (Commercial Use) License [v2021.05.11]",
+        "source": "Embedded license text extracted from WiFi-24.90.0-Driver64-Win10-Win11.zip (see evidence file)",
+        "url": "https://www.intel.com/content/www/us/en/download/18231/intel-proset-wireless-software-and-wi-fi-drivers-for-it-administrators.html",
+        "keyTerms": [
+          "'Your Products' means products developed or to be developed by or for You that include an Intel Component executing the Materials.",
+          "Intel grants ... a limited, nonexclusive, nontransferable, revocable, worldwide, fully paid-up license ... without the right to sublicense, to use the Materials in the development of Your Products ... and distribut[e] the Materials ... in object form, embedded in or for execution on Your Product.",
+          "This Agreement and the Materials are Intel confidential information and subject to Your valid corporate non-disclosure agreement with Intel (CNDA). ... This Agreement will not become effective, or will automatically terminate, in the absence of a CNDA."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/18231/intel-proset-wireless-software-and-wi-fi-drivers-for-it-administrators.html",
+        "downloadUrl": "https://downloadmirror.intel.com/933046/WiFi-24.90.0-Driver64-Win10-Win11.zip"
+      },
+      "download": {
+        "downloaded": true,
+        "rawFile": "_work/raw/intel-wifi-24.90.zip",
+        "sizeBytes": 64545271,
+        "sha256": "59E0310F2068530E9DF5CBE0C440478C69E67B974785B12F66D256616C9CB125"
+      },
+      "evidence": ["excluded-evidence/intel-wifi-license.txt", "excluded-evidence/raw-download-verification.json"],
+      "notes": ["Downloaded and hashed only for license analysis; not copied into the OfflineDrivers catalog."]
+    },
+    {
+      "id": "intel-ethernet-31.3",
+      "vendor": "Intel",
+      "name": "Intel Ethernet Adapter Complete Driver Pack (Windows 10/11 64-bit)",
+      "category": "network/ethernet",
+      "version": "31.3",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "The embedded Limited Distribution License Agreement allows distribution only of material embedded in Your Product (a product including an Intel Component) without the right to sublicense, and requires a valid corporate Intel CNDA. It is not a public redistribution license.",
+      "license": {
+        "name": "Limited Distribution License Agreement [v2022.12.20]",
+        "source": "license.txt extracted from Ethernet-complete-driver-pack_Win10_64_31.3.zip (see evidence file)",
+        "url": "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html",
+        "keyTerms": [
+          "2.1(c) distribute Material, as delivered by Intel or as modified by You, as object code (or its equivalent), in Your Product, provided Your distribution is subject to terms and conditions consistent with Your rights and obligations under this Agreement.",
+          "Your Product means a product developed or to be developed by or for you that includes an Intel Component implementing or executing Material.",
+          "This Agreement and the Material are Intel confidential information and subject to your valid corporate non-disclosure agreement with Intel (CNDA). ... This Agreement will not become effective, or will automatically terminate, in the absence of a CNDA."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html",
+        "downloadUrl": "https://downloadmirror.intel.com/931390/Ethernet-complete-driver-pack_Win10_64_31.3.zip"
+      },
+      "download": {
+        "downloaded": true,
+        "rawFile": "_work/raw/intel-wired-31.3.zip",
+        "sizeBytes": 40693420,
+        "sha256": "A37D947825012859EB30A8A2D9F5F9FD5E5FA3B1DBE2DF75272AF8AAE44B8CCB"
+      },
+      "evidence": ["excluded-evidence/intel-wired-license.txt", "excluded-evidence/raw-download-verification.json"],
+      "notes": ["Downloaded and hashed only for license analysis; not copied into the OfflineDrivers catalog."]
+    },
+    {
+      "id": "intel-rst-20.4",
+      "vendor": "Intel",
+      "name": "Intel Rapid Storage Technology (RST) Installation for 12th to 15th Gen Platforms",
+      "category": "storage",
+      "version": "20.4",
+      "status": "excluded",
+      "reasonCode": "license-conditional-not-public",
+      "reason": "The embedded Intel Software License Agreement is aimed at products integrating Intel hardware and Intel software: it allows distribution without sublicense only solely as embedded in or for execution on an Intel-based product and, to end users, under an EULA at least as restrictive as Intel's Appendix A end-user EULA. That is a conditional OEM/IHV-style grant, not a clear public redistribution license for a standalone desktop offline driver repository.",
+      "license": {
+        "name": "Intel Software License Agreement (embedded in SetupRST.exe)",
+        "source": "Extracted from SetupRST.exe 20.4; cleaned text in evidence file",
+        "url": "https://downloadmirror.intel.com/930430/SetupRST.exe",
+        "keyTerms": [
+          "Section 1: ... Software solely for Your efforts to develop and distribute products integrating Intel hardware and Intel software.",
+          "Section 2 grants ... without the right to sublicense; 2(iii) distribute an object code representation of the Software ... solely as embedded in or for execution on an Intel-based product, and if to an end user, pursuant to a license agreement with terms and conditions at least as restrictive as those contained in the Intel End User Software License Agreement in Appendix A hereto.",
+          "Section 3: You will not ... use, copy, distribute, sell or offer to sell the Software ...; use or make the Software available for the use or benefit of third parties."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/930427/intel-rapid-storage-technology-intel-rst-installation-for-12th-to-15th-gen-platforms.html",
+        "downloadUrl": "https://downloadmirror.intel.com/930430/SetupRST.exe"
+      },
+      "download": {
+        "downloaded": true,
+        "rawFile": "_work/raw/intel-rst-20.4.exe",
+        "sizeBytes": 8518384,
+        "sha256": "C9044A36BD3EEE3B4247380231E41BF87DFE177B92A95FCEB198F05953542204",
+        "authenticode": "Valid; signer CN=Intel Corporation, O=Intel Corporation, S=California, C=US"
+      },
+      "evidence": ["excluded-evidence/intel-rst-license.txt", "excluded-evidence/raw-download-verification.json"],
+      "notes": ["Downloaded and hashed only for license analysis; not copied into the OfflineDrivers catalog."]
+    },
+    {
+      "id": "intel-chipset-10.1.20658.8883",
+      "vendor": "Intel",
+      "name": "Intel Chipset INF Utility (Chipset Device Software)",
+      "category": "chipset",
+      "version": "10.1.20658.8883",
+      "status": "excluded",
+      "reasonCode": "license-ambiguous",
+      "reason": "The embedded end-user license is an Intel Alpha/Beta Organizational Use agreement that prohibits copying, distribution and sublicensing. The README in the same package instead references an Intel OEM / IHV / ISV Distribution & Single User agreement, whose public PDF returned HTTP 403 and could not be verified. The package thus carries conflicting/ambiguous license terms and no clear public redistribution grant; excluded under the strict rule.",
+      "license": {
+        "name": "INTEL SOFTWARE LICENSE AGREEMENT (Alpha / Beta, Organizational Use) [embedded] and referenced OEM / IHV / ISV Distribution & Single User agreement",
+        "source": "Embedded EULA at byte offset 8562851 of SetupChipset.exe plus README reference; see evidence file",
+        "url": "https://www.intel.com/content/www/us/en/download/19347/intel-rapid-storage-technology-intel-rst-user-interface-and-driver.html",
+        "keyTerms": [
+          "INTEL SOFTWARE LICENSE AGREEMENT (Alpha / Beta, Organizational Use): The Software contains pre-release 'alpha' or 'beta' code...; This Software is licensed for use only in conjunction with Intel component products.",
+          "You may not copy, modify, rent, sell, distribute or transfer any part of the Software, except as provided in this Agreement...; You may not sublicense the Software.",
+          "README: The Intel(R) SOFTWARE LICENSE AGREEMENT (OEM / IHV / ISV Distribution & Single User) completely defines the licensed use of this software. (The referenced PDF at intel.com/content/dam/support/us/en/documents/server-products/intel-eula-(distribution-only).pdf returned HTTP 403; no verified text.)"
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/19347/intel-rapid-storage-technology-intel-rst-user-interface-and-driver.html",
+        "downloadUrl": "https://downloadmirror.intel.com/925343/SetupChipset.exe"
+      },
+      "download": {
+        "downloaded": true,
+        "rawFile": "_work/raw/intel-chipset-10.1.20658.exe",
+        "sizeBytes": 102896464,
+        "sha256": "F20B9F97E9A81E613D4D529AAD5D3948F5E449998CD118C6DEF4037CA6536446",
+        "authenticode": "Valid; signer CN=Intel Corporation, O=Intel Corporation, S=California, C=US"
+      },
+      "evidence": ["excluded-evidence/intel-chipset-license-evidence.txt", "excluded-evidence/raw-download-verification.json"],
+      "notes": ["Downloaded and hashed only for license analysis; not copied into the OfflineDrivers catalog."]
+    },
+    {
+      "id": "intel-mei-2618.9.30.0",
+      "vendor": "Intel",
+      "name": "Intel Management Engine (ME) Drivers for Windows 10/11",
+      "category": "chipset/mei",
+      "version": "2618.9.30.0",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "The official page license is an Intel Alpha, Beta, Prototype Site License that permits copying only for the organization's internal evaluation and testing and expressly prohibits distribution and sublicensing. Not downloaded (1.27 GB) because the license alone rules it out.",
+      "license": {
+        "name": "INTEL SOFTWARE LICENSE AGREEMENT (Alpha, Beta, Prototype Site License)",
+        "source": "Official Intel download page 682431 license text; see evidence file",
+        "url": "https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html",
+        "keyTerms": [
+          "Intel hereby grants you a limited, nontransferable, non-sublicensable, nonexclusive, royalty-free, fullypaid license under Intel's copyrights to copy the Software on your organization's computers solely for your organization's internal evaluation and testing.",
+          "You may not copy, modify, rent, sell, distribute, externally display, externally perform or transfer any part of the Software except as provided in this Agreement.",
+          "You may not sublicense the Software."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html",
+        "downloadUrl": "https://downloadmirror.intel.com/922262/intel_security_engine_software_ME_2618.9.30.0.zip"
+      },
+      "download": {
+        "downloaded": false,
+        "rawFile": null,
+        "sizeBytes": null,
+        "sha256": null,
+        "note": "Approximately 1.27 GB; not downloaded because license prohibits redistribution."
+      },
+      "evidence": ["excluded-evidence/intel-mei-license.txt"],
+      "notes": ["No package bytes were downloaded; license review based on the official download page."]
+    },
+    {
+      "id": "intel-serial-io-30.100.2129.8",
+      "vendor": "Intel",
+      "name": "Intel Serial IO Driver for Intel NUC 13 Pro / NUC13VY (SetupSerialIO.exe)",
+      "category": "chipset/serial-io",
+      "version": "30.100.2129.8",
+      "status": "excluded",
+      "reasonCode": "no-public-package-or-license",
+      "reason": "Intel's support article points to a Serial IO driver inside an Intel NUC M15 driver pack; the NUC13VY download page had no download link or standalone package, and no public redistribution license for the Serial IO driver was found. Nothing downloadable and clearly licensed was available.",
+      "license": {
+        "name": "Not found / no public standalone license",
+        "source": "Intel support article 000059615 and NUC13VY download page 778045",
+        "url": "https://www.intel.com/content/www/us/en/support/articles/000059615/intel-nuc.html",
+        "keyTerms": []
+      },
+      "officialSource": {
+        "pageUrl": "https://www.intel.com/content/www/us/en/download/778045/intel-serial-io-driver-for-windows-10-iot-enterprise-and-windows-11-for-intel-nuc-13-pro-desk-edition-kits-mini-pcs-nuc13vy.html",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": [],
+      "notes": ["No package downloaded; no redistribution right established."]
+    },
+    {
+      "id": "amd-raid",
+      "vendor": "AMD",
+      "name": "AMD RAID / RAIDXpert2 Driver and Installer",
+      "category": "storage",
+      "version": "not pinned (AMD support download)",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "The AMD RAID EULA grants distribution rights only to an Authorized Distributor (OEM, distributor, reseller, integrator or other expressly authorized entity) and only for one AMD product purchased through authorized AMD channels; it expressly prohibits copying and distributing the Software in whole or in part, and the end-user license is limited to one AMD product and prohibits distribution. We are not an AMD Authorized Distributor, so redistribution is not permitted.",
+      "license": {
+        "name": "End User License Agreement for RAID Driver",
+        "source": "https://www.amd.com/en/legal/eula/raid-eula.html (captured text in evidence file)",
+        "url": "https://www.amd.com/en/legal/eula/raid-eula.html",
+        "keyTerms": [
+          "If you are an OEM, distributor, reseller, integrator or other entity ... and if you have been expressly authorized to distribute copies of the Software to End User(s), you are an 'Authorized Distributor.'",
+          "Except as specifically stated in this Section, Authorized Distributors are expressly prohibited from: copying and/or distributing the Software in whole or in part; ... and distributing the Software in any form or format.",
+          "The End User license is limited to one AMD product purchased through authorized AMD sales channels; End Users shall not ... distribute the Software or any part thereof; ... publicly display."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.amd.com/en/support/downloads/drivers.html",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/amd-raid-eula.md"],
+      "notes": ["No package downloaded; license does not permit third-party redistribution."]
+    },
+    {
+      "id": "amd-chipset",
+      "vendor": "AMD",
+      "name": "AMD Chipset Drivers (AMD Chipset Software)",
+      "category": "chipset",
+      "version": "not pinned (AMD support download)",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "The AMD Chipset Drivers EULA grants only a limited right to use the Software in conjunction with systems or components that include AMD processors, and expressly prohibits reproducing, distributing, publishing, displaying, sublicensing, assigning or otherwise transferring the Software. There is no redistribution grant.",
+      "license": {
+        "name": "End User License Agreement for AMD Chipset Drivers",
+        "source": "https://www.amd.com/en/legal/eula/chipset-eula.html (captured text in evidence file)",
+        "url": "https://www.amd.com/en/legal/eula/chipset-eula.html",
+        "keyTerms": [
+          "AMD hereby grants You a non-exclusive, royalty-free, revocable, non-transferable, non-sublicensable, limited, copyright license to use the Software solely in conjunction with systems or components that include or incorporate AMD processors, as applicable.",
+          "You may not: modify or create derivative works of the Software; reproduce, distribute, publish, display, sublicense, assign or otherwise transfer the Software..."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.amd.com/en/support/downloads/drivers.html",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/amd-chipset-eula.txt"],
+      "notes": ["No package downloaded; license does not permit redistribution."]
+    },
+    {
+      "id": "realtek-lan",
+      "vendor": "Realtek",
+      "name": "Realtek PCIe/USB Ethernet (LAN) Drivers",
+      "category": "network/ethernet",
+      "version": "not pinned (download portal)",
+      "status": "excluded",
+      "reasonCode": "license-not-found-and-captcha",
+      "reason": "No official Realtek EULA or redistribution statement was found: Realtek terms-of-use/legal URLs redirect to the homepage, and the download agreement modal exposes only a generic audio-driver disclaimer, not driver redistribution terms. Download links are behind a captcha-gated flow. Without an explicit redistribution permission the LAN package was not staged.",
+      "license": {
+        "name": "None found (no public redistribution terms on realtek.com)",
+        "source": "Realtek Download portal category cate_id=584; ToDownload agreement modal (captcha-gated)",
+        "url": "https://www.realtek.com/Download/List?cate_id=584",
+        "keyTerms": []
+      },
+      "officialSource": {
+        "pageUrl": "https://www.realtek.com/Download/List?cate_id=584",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/realtek-agree-3621.html"],
+      "notes": ["The captcha flow was verified on representative WLAN download entries (3621/3616); LAN entries were not individually downloaded because no license or redistribution permission was found."]
+    },
+    {
+      "id": "realtek-wlan",
+      "vendor": "Realtek",
+      "name": "Realtek WLAN PCIe/USB Drivers (RTL8xxx, Windows 7/8.1/10 era)",
+      "category": "network/wifi",
+      "version": "2023.56.0502.2017 (PCIe, 32 MB, 2018-08-22); 1030.25.0701.2017 (USB, 50 MB, 2018-10-30)",
+      "status": "excluded",
+      "reasonCode": "license-not-found-and-captcha",
+      "reason": "No official Realtek EULA or redistribution permission was found. The download modal only shows a generic audio-driver disclaimer with 'I accept to the above'; the actual download requires a captcha token and the ToDownload page prints only 'Your file has started downloading.' The listed WLAN packages are old (Windows 7/8.1/10), not a modern Windows 10/11 x64 solution. Because no redistribution license could be established, the packages were not staged.",
+      "license": {
+        "name": "None found (no public redistribution terms on realtek.com)",
+        "source": "Realtek WLAN categories cate_id=666 (PCIe) and cate_id=660 (USB); ToDownload agreement modal; captcha page in evidence",
+        "url": "https://www.realtek.com/Download/List?cate_id=666",
+        "keyTerms": []
+      },
+      "officialSource": {
+        "pageUrl": "https://www.realtek.com/Download/List?cate_id=666",
+        "downloadUrl": "https://www.realtek.com/Download/ToDownload?mode=second&type=agree&downloadid=3621"
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/realtek-agree-3621.html"],
+      "notes": ["Download IDs: 3621 (PCIe WLAN), 3616 (USB WLAN). Captcha token flow was tested and did not yield a downloadable file; hard-captcha bypass was not attempted."]
+    },
+    {
+      "id": "mediatek-wifi-rt2870",
+      "vendor": "MediaTek",
+      "name": "MediaTek RT2870 / RT2770 / RT307x USB Wi-Fi Drivers",
+      "category": "network/wifi",
+      "version": "RTUSB_D2870-4.2.9.2_UI-4.0.9.6_2013_11_29 (RT2870); RT2770_2870_RT307x.zip",
+      "status": "excluded",
+      "reasonCode": "business-partner-only",
+      "reason": "The official MediaTek RT2870 page offers the downloads only as business-partner drivers ('The driver downloads offered below for the RT2870 are designated for business partner use') and provides no redistribution license; these are legacy 2013 USB Wi-Fi drivers, not current Windows 10/11 x64 Wi-Fi 7/6E hardware drivers. Excluded for lack of redistribution permission and obsolescence.",
+      "license": {
+        "name": "No public redistribution license; 'business partner use' designation",
+        "source": "MediaTek RT2870 product page (captured text in evidence file)",
+        "url": "https://www.mediatek.com/products/broadband-wifi/rt2870",
+        "keyTerms": [
+          "The driver downloads offered below for the RT2870 are designated for business partner use.",
+          "Please contact your device manufacturer website for product driver downloads."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.mediatek.com/products/broadband-wifi/rt2870",
+        "downloadUrl": "https://d86o2zu8ugzlg.cloudfront.net/mediatek-craft/drivers/RTUSB_D2870-4.2.9.2_UI-4.0.9.6_2013_11_29.zip"
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/mediatek-rt2870.md"],
+      "notes": ["Not downloaded; page explicitly designates the downloads for business partners and defers end users to device manufacturers."]
+    },
+    {
+      "id": "qualcomm-wifi-fastconnect",
+      "vendor": "Qualcomm",
+      "name": "Qualcomm FastConnect 7800 / Wi-Fi 7 Windows Drivers",
+      "category": "network/wifi",
+      "version": "not publicly published",
+      "status": "excluded",
+      "reasonCode": "oem-only-no-public-package",
+      "reason": "No public Qualcomm Wi-Fi driver package or public redistribution license was found. The Qualcomm support forum thread for FastConnect 7800 Windows drivers is login-gated and the answer states that Windows FastConnect drivers are available through the OEM/purchase channel, not by public download.",
+      "license": {
+        "name": "None found / no public driver license",
+        "source": "Qualcomm support forum thread (redirects to account.qualcomm.com login); captured evidence",
+        "url": "https://mysupport.qualcomm.com/supportforums/s/question/0D5dK00000HHVtMSAX/hi-is-anyone-able-to-help-me-source-windows-server-2022-drivers-for-qualcomm-fastconnect-7800thanksmat",
+        "keyTerms": []
+      },
+      "officialSource": {
+        "pageUrl": "https://www.qualcomm.com/products/technology/wi-fi/fastconnect",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/qualcomm-forum.md"],
+      "notes": ["OEM channel only; no public package to stage."]
+    },
+    {
+      "id": "broadcom-wifi",
+      "vendor": "Broadcom",
+      "name": "Broadcom Wi-Fi (802.11) Windows Drivers",
+      "category": "network/wifi",
+      "version": "not publicly published",
+      "status": "excluded",
+      "reasonCode": "oem-only-no-public-package",
+      "reason": "Broadcom does not publish end-user Windows Wi-Fi driver packages publicly: its wireless product/download pages mark OEM-qualified downloads as available only to OEMs through Broadcom direct sales, and no public redistribution license was found. The only public Broadcom EULA located (docs.broadcom.com/doc/12398250) is for EFOS switch software, not Wi-Fi drivers. Drivers reach end users through OEM/Windows Update only.",
+      "license": {
+        "name": "None found for Wi-Fi drivers / OEM-only distribution; EFOS EULA is unrelated",
+        "source": "Broadcom wireless product and support/download pages; EFOS EULA captured separately as unrelated",
+        "url": "https://www.broadcom.com/products/wireless",
+        "keyTerms": [
+          "OEM Qualified Downloads / only available to OEMs through Broadcom direct sales (Broadcom support/download page text)."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.broadcom.com/products/wireless",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/broadcom-eula-efos.txt"],
+      "notes": ["The EFOS EULA in evidence is explicitly NOT a Wi-Fi driver license; it is included only to document that Broadcom's public EULA found was unrelated."]
+    },
+    {
+      "id": "nvidia-display-drivers",
+      "vendor": "NVIDIA",
+      "name": "NVIDIA GeForce / Quadro Windows Display Driver",
+      "category": "graphics",
+      "version": "not downloaded",
+      "status": "excluded",
+      "reasonCode": "license-prohibits-redistribution",
+      "reason": "NVIDIA's driver license Section 2.7 prohibits selling, renting, sublicensing, distributing or transferring the SOFTWARE, or providing commercial hosting services with it, except as expressly granted in the agreement. There is no redistribution grant, so the package was not staged.",
+      "license": {
+        "name": "NVIDIA Driver License Agreement",
+        "source": "https://www.nvidia.com/en-us/drivers/nvidia-license/ (Section 2.7 excerpt in evidence file)",
+        "url": "https://www.nvidia.com/en-us/drivers/nvidia-license/",
+        "keyTerms": [
+          "2.7 Except as expressly granted in this Agreement, you may not sell, rent, sublicense, distribute or transfer the SOFTWARE or provide commercial hosting services with the SOFTWARE."
+        ]
+      },
+      "officialSource": {
+        "pageUrl": "https://www.nvidia.com/en-us/drivers/",
+        "downloadUrl": null
+      },
+      "download": {"downloaded": false, "rawFile": null, "sizeBytes": null, "sha256": null},
+      "evidence": ["excluded-evidence/nvidia-license-excerpt.txt"],
+      "notes": ["Optional NVIDIA class; excluded on license grounds."]
+    }
+  ]
+}
