@@ -86,10 +86,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1 -Configu
 используется стандартный `dotnet test`. Локально перед коммитом запускать
 `TestRunner` в Debug и Release.
 
-Актуальный результат 0.1.3: Debug/Release — 0 ошибок и 0 предупреждений;
-`TestRunner` — **143 passed, 0 skipped, 0 failed** в Debug и Release;
-Windows 10 VM-проверка выполнена, итоги — в
-`docs/19-release-0.1.3-final-report.md`.
+Актуальный результат 0.1.3 после микро-исправления: Debug/Release — 0 ошибок и
+0 предупреждений; `TestRunner` — **145 passed, 7 skipped (HKCU-тесты без доступа
+к реестру), 0 failed** в Debug и Release (всего 152 теста). Windows 10
+VM-проверка выполнена, итоги — в `docs/19-release-0.1.3-final-report.md`.
+Микро-исправление опубликовано через PR #7 (merge-коммит
+`2f046aa3e6699b36eb1ef274f30d5d18236232cc`); ассеты Release `v0.1.3` заменены
+на установщик 81 849 736 байт с SHA-256
+`3CA65CCD2A4D0C81DF689716D18DA29C5B231175CCE0F0084986B36BF60C5D60`.
 
 ## Где смотреть детали
 

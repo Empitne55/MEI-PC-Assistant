@@ -39,7 +39,7 @@ SHA-256: **3CA65CCD2A4D0C81DF689716D18DA29C5B231175CCE0F0084986B36BF60C5D60**
   TestRunner — 145 passed / 7 skipped (HKCU-тесты без доступа к реестру) /
   0 failed. UI-проверка: после «Проверить драйверы» кандидатов нет, ошибок нет.
 
-## Проверка
+## Проверка (первичная публикация)
 
 ### Сборка и unit-тесты
 
@@ -101,9 +101,27 @@ SHA-256: **3CA65CCD2A4D0C81DF689716D18DA29C5B231175CCE0F0084986B36BF60C5D60**
 - GitHub Release `v0.1.3` опубликован 2026-12-22 14:36:44 UTC:
   https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.3
   (id `492994973`).
-- Ассеты: `MEI-PC-Assistant-Setup-0.1.3.exe` (81 842 420 байт) и
-  `SHA256SUMS.txt`. Оба скачаны обратно из Release; SHA-256 установщика
-  совпадает с `1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B`,
-  размер совпадает.
+- Первичные ассеты: `MEI-PC-Assistant-Setup-0.1.3.exe` (81 842 420 байт,
+  SHA-256 `1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B`)
+  и `SHA256SUMS.txt`. Они были скачаны обратно и проверены при первичной
+  публикации; затем заменены микро-исправлением (см. ниже).
 - Локальная резервная копия вне репозитория:
   `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.3-20261222-183826`.
+
+### Публикация микро-исправления 0.1.3 (2026-12-22)
+
+- Коммит исправления: `7242a00bd859b73cc0adc1e66351e255044696a8`
+  («Fix driver center install validation and hide installed drivers»).
+- PR: https://github.com/Empitne55/MEI-PC-Assistant/pull/7; CI pull_request
+  (run `51096532559`) — успешно. PR объединён merge-коммитом
+  `2f046aa3e6699b36eb1ef274f30d5d18236232cc`; CI main (run `51096957471`) —
+  успешно.
+- В существующем GitHub Release `v0.1.3` (id `492994973`) заменены ассеты:
+  `MEI-PC-Assistant-Setup-0.1.3.exe` — **81 849 736 байт**, SHA-256
+  **3CA65CCD2A4D0C81DF689716D18DA29C5B231175CCE0F0084986B36BF60C5D60**;
+  `SHA256SUMS.txt` обновлён. Новые ассеты скачаны из Release и проверены по
+  размеру и SHA-256. Версия релиза не менялась.
+- Обновлённый установщик установлен в Windows 10 VM в тихом режиме:
+  `DisplayVersion=0.1.3`; SHA-256 установленного helper —
+  `1CA9E287669A217FED48D5A8265B2EF5C5EAD612489E9814D5450961B8FD64EF`,
+  совпадает с `artifacts/publish/MeiPcAssistant.Elevated.exe`.
