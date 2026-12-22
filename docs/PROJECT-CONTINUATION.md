@@ -6,16 +6,19 @@
 ## Текущее состояние
 
 - Репозиторий: `Empitne55/MEI-PC-Assistant` (публичный, MIT).
-- Текущий публичный релиз: `v0.1.2` (исправление загрузки AMD, дубля текста ASUS
-  и нумерации 1.0.1 → 0.1.1 → 0.1.2):
-  `https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.2`.
-  Готовится версия 0.1.3 в ветке `feature/stage-12-driver-center`.
-- Предыдущие публичные релизы: `v0.1.1` и `v0.1.0`.
-- Ветка подготовки 0.1.3: `feature/stage-12-driver-center` (ответвлена от
-  `release/0.1.2`, HEAD `5579ae0`); до завершения проверок не сливать в `main`.
+- Текущий публичный релиз: `v0.1.3` (Stage 12: офлайн-центр драйверов,
+  пакетные обновления, VPN-каталог, запуск с правами администратора):
+  `https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.3`.
+  PR #5 объединён в `main` (merge-коммит
+  `a6b3054d27c0f5fc24227b44eb183532c7168304`); CI main успешно.
+- Предыдущие публичные релизы: `v0.1.2`, `v0.1.1` и `v0.1.0`.
+- Ветка подготовки 0.1.3: `feature/stage-12-driver-center` (коммит
+  `2f0b88a6d5e8df40824394ef0b00daa24626ce04`) объединена в `main`; для
+  следующей работы создавать новую ветку от актуального `main`.
 - Локальная резервная копия вне репозитория:
-  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.2-20261222-002509`.
-  Старые копии `mei-pc-assistant-1.0.1-20261221-204347` и
+  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.3-20261222-183826`.
+  Старые копии `mei-pc-assistant-0.1.2-20261222-002509`,
+  `mei-pc-assistant-1.0.1-20261221-204347` и
   `mei-pc-assistant-1.0.1-20261221-204740` сохранены без изменений.
 - Реализованы: диагностика ПК, мониторинг LibreHardwareMonitor, 17 обратимых
   настроек Windows, автозагрузка, фоновый планировщик, каталог программ,
@@ -29,7 +32,10 @@
   пакетные онлайн-обновления, 4 VPN-приложения в каталоге, запуск с правами
   администратора через понятное подтверждение и безопасный fallback для
   ASUS ZIP с вложенным установщиком. Драйверы Intel/AMD/Realtek и др. не
-  включены в офлайн-пакет из-за лицензий.
+  включены в офлайн-пакет из-за лицензий. В Windows 10 VM пройдены
+  UAC-сценарий, UI-проверка и `--self-test-offline-install`; итоговый
+  установщик 0.1.3 — 81 842 420 байт, SHA-256
+  `1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B`.
 
 ## Архитектура
 
@@ -77,9 +83,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer/build.ps1 -Configu
 используется стандартный `dotnet test`. Локально перед коммитом запускать
 `TestRunner` в Debug и Release.
 
-Актуальный результат 0.1.3: Debug — 0 ошибок и 0 предупреждений;
-`TestRunner` — **143 passed, 0 skipped, 0 failed**. Release-сборка и проверка в
-Windows 10 VM выполняются перед релизом.
+Актуальный результат 0.1.3: Debug/Release — 0 ошибок и 0 предупреждений;
+`TestRunner` — **143 passed, 0 skipped, 0 failed** в Debug и Release;
+Windows 10 VM-проверка выполнена, итоги — в
+`docs/19-release-0.1.3-final-report.md`.
 
 ## Где смотреть детали
 
@@ -93,7 +100,7 @@ Windows 10 VM выполняются перед релизом.
 - `docs/10-background-monitoring.md`, `docs/11-app-update-and-integrations.md` —
   планировщик и обновления.
 
-## Идеи следующего этапа (не входит в 0.1.2)
+## Идеи следующего этапа (не входит в 0.1.3)
 
 - Продолжить GPU Tuning: NVIDIA voltage/frequency curve, undervolting с
   проверкой стабильности, профили Stock/Eco/Balanced/Performance (только после
@@ -102,5 +109,5 @@ Windows 10 VM выполняются перед релизом.
   NVIDIA/AMD EXE, ASUS ZIP с `pnputil`, откат при сбое, журнал WUA.
 - Автоматизировать проверку GitHub Actions и подпись установщика (Authenticode
   сертификат), если появится сертификат.
-- Добавить smoke-тест интерфейса на AMD GPU; Windows 10 VM-проверка выполняется
-  в рамках 0.1.3.
+- Добавить smoke-тест интерфейса на AMD GPU; базовая Windows 10 VM-проверка
+  выполнена в рамках 0.1.3.

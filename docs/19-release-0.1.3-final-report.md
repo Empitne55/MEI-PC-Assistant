@@ -77,6 +77,18 @@ SHA-256: **1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B**
 ## Публикация
 
 - Ветка разработки: `feature/stage-12-driver-center`.
-- Коммит: _будет добавлен после commit_.
-- GitHub Release `v0.1.3`: _будет добавлен после публикации и проверки_.
-- Локальная резервная копия: _будет добавлена после создания_.
+- Коммит с изменениями: `2f0b88a6d5e8df40824394ef0b00daa24626ce04`
+  («Add Stage 12 offline driver center and 0.1.3 release fixes»).
+- PR: https://github.com/Empitne55/MEI-PC-Assistant/pull/5; CI pull_request
+  (run `51083685106`) — успешно. PR объединён в `main` merge-коммитом
+  `a6b3054d27c0f5fc24227b44eb183532c7168304`; CI main (run `51084117503`) —
+  успешно.
+- GitHub Release `v0.1.3` опубликован 2026-12-22 14:36:44 UTC:
+  https://github.com/Empitne55/MEI-PC-Assistant/releases/tag/v0.1.3
+  (id `492994973`).
+- Ассеты: `MEI-PC-Assistant-Setup-0.1.3.exe` (81 842 420 байт) и
+  `SHA256SUMS.txt`. Оба скачаны обратно из Release; SHA-256 установщика
+  совпадает с `1EEF50AEEBA93D3B3F4CDC6BC0C8B3D309B7E50E78F25F16C0D6D5CDFC0F053B`,
+  размер совпадает.
+- Локальная резервная копия вне репозитория:
+  `C:\Users\lebus\OneDrive\Documents\deepseek-harness\backups\mei-pc-assistant-0.1.3-20261222-183826`.
